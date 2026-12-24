@@ -74,7 +74,12 @@ for(const section of sections){
  sectionOption(section,section,people.filter(p=>p.group===section));
 }
 for(const key of Object.keys(byDuty))get('service').add(new Option(key,key));
-get('size').textContent=count(people)+' персонажей и '+people.filter(p=>p.image).length+' портретов';
+const plural=new Intl.PluralRules('ru');
+const portraitCount=people.filter(p=>p.image).length;
+const personWord={one:'персонаж',few:'персонажа',many:'персонажей'};
+const portraitWord={one:'портрет',few:'портрета',many:'портретов'};
+get('size').textContent=count(people)+' '+personWord[plural.select(count(people))]+' и '+
+ portraitCount+' '+portraitWord[plural.select(portraitCount)];
 
 function render(){
  const section=get('section').value,tag=get('service').value,status=get('portraits').value;
