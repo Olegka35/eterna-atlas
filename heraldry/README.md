@@ -4,7 +4,7 @@
 
 *знатных родов Талига*
 
-<img src="./media/image1.jpg" style="width:6.10236in;height:4.53318in" alt="Древний Зверь Раканов" />
+<img src="./media/Раканы-древний-зверь-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Древний Зверь Раканов" />
 
 Королевские династии и Великие Дома
 
@@ -25,68 +25,68 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><img src="./media/image2.jpg" style="width:0.55118in;height:0.55118in" alt="Раканы" /></th>
+<th><img src="./media/Раканы-древний-зверь-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Раканы" /></th>
 <th><p><a href="#leaf4"><strong>Раканы</strong> <strong>4</strong></a></p>
 <p>Древний Зверь</p></th>
-<th><img src="./media/image10.jpg" style="width:0.55118in;height:0.55118in" alt="Алва" /></th>
+<th><img src="./media/Алва-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Алва" /></th>
 <th><p><a href="#leaf12"><strong>Алва</strong> <strong>12</strong></a></p>
 <p>Дом Ветра</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><img src="./media/image3.jpg" style="width:0.55118in;height:0.55118in" alt="Раканы" /></td>
+<td><img src="./media/Раканы-Эрнани-Святой-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Раканы" /></td>
 <td><p><a href="#leaf5"><strong>Раканы</strong> <strong>5</strong></a></p>
 <p>Со времён Эрнани Святого</p></td>
-<td><img src="./media/image11.jpg" style="width:0.55118in;height:0.55118in" alt="Придд" /></td>
+<td><img src="./media/Придд-спрут-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Придд" /></td>
 <td><p><a href="#leaf13"><strong>Придд</strong> <strong>13</strong></a></p>
 <p>Дом Волн</p></td>
 </tr>
 <tr class="even">
-<td><img src="./media/image4.jpg" style="width:0.55118in;height:0.55118in" alt="Оллары" /></td>
+<td><img src="./media/Оллары-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Оллары" /></td>
 <td><p><a href="#leaf6"><strong>Оллары</strong> <strong>6</strong></a></p>
 <p>Победитель Дракона</p></td>
-<td><img src="./media/image12.jpg" style="width:0.55118in;height:0.55118in" alt="Придд" /></td>
+<td><img src="./media/Придд-коронованный-спрут-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Придд" /></td>
 <td><p><a href="#leaf14"><strong>Придд</strong> <strong>14</strong></a></p>
 <p>392–399 годы круга Молний</p></td>
 </tr>
 <tr class="odd">
-<td><img src="./media/image5.jpg" style="width:0.55118in;height:0.55118in" alt="Окделл" /></td>
+<td><img src="./media/Окделл-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Окделл" /></td>
 <td><p><a href="#leaf7"><strong>Окделл</strong> <strong>7</strong></a></p>
 <p>Дом Скал</p></td>
-<td><img src="./media/image13.jpg" style="width:0.55118in;height:0.55118in" alt="Фок Варзов" /></td>
+<td><img src="./media/Фок-Варзов-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Фок Варзов" /></td>
 <td><p><a href="#leaf15"><strong>Фок Варзов</strong> <strong>15</strong></a></p>
 <p>Дом Волн</p></td>
 </tr>
 <tr class="even">
-<td><img src="./media/image6.jpg" style="width:0.55118in;height:0.55118in" alt="Рокслей" /></td>
+<td><img src="./media/Рокслей-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Рокслей" /></td>
 <td><p><a href="#leaf8"><strong>Рокслей</strong> <strong>8</strong></a></p>
 <p>Дом Скал</p></td>
-<td><img src="./media/image14.jpg" style="width:0.55118in;height:0.55118in" alt="Гонт" /></td>
+<td><img src="./media/Гонт-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Гонт" /></td>
 <td><p><a href="#leaf16"><strong>Гонт</strong> <strong>16</strong></a></p>
 <p>Дом Волн</p></td>
 </tr>
 <tr class="odd">
-<td><img src="./media/image7.jpg" style="width:0.55118in;height:0.55118in" alt="Тристрам" /></td>
+<td><img src="./media/Тристрам-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Тристрам" /></td>
 <td><p><a href="#leaf9"><strong>Тристрам</strong> <strong>9</strong></a></p>
 <p>Дом Скал</p></td>
-<td><img src="./media/image15.jpg" style="width:0.55118in;height:0.55118in" alt="Эпинэ" /></td>
+<td><img src="./media/Эпинэ-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Эпинэ" /></td>
 <td><p><a href="#leaf17"><strong>Эпинэ</strong> <strong>17</strong></a></p>
 <p>Дом Молний</p></td>
 </tr>
 <tr class="even">
-<td><img src="./media/image8.jpg" style="width:0.55118in;height:0.55118in" alt="Карлион" /></td>
+<td><img src="./media/Карлион-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Карлион" /></td>
 <td><p><a href="#leaf10"><strong>Карлион</strong> <strong>10</strong></a></p>
 <p>Дом Скал</p></td>
-<td><img src="./media/image16.jpg" style="width:0.55118in;height:0.55118in" alt="Ариго" /></td>
+<td><img src="./media/Ариго-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Ариго" /></td>
 <td><p><a href="#leaf18"><strong>Ариго</strong> <strong>18</strong></a></p>
 <p>Дом Молний</p></td>
 </tr>
 <tr class="odd">
-<td><img src="./media/image9.jpg" style="width:0.55118in;height:0.55118in" alt="Берхайм" /></td>
+<td><img src="./media/Берхайм-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Берхайм" /></td>
 <td><p><a href="#leaf11"><strong>Берхайм</strong> <strong>11</strong></a></p>
 <p>Дом Скал</p></td>
-<td><img src="./media/image17.jpg" style="width:0.55118in;height:0.55118in" alt="Дорак" /></td>
+<td><img src="./media/Дорак-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Дорак" /></td>
 <td><p><a href="#leaf19"><strong>Дорак</strong> <strong>19</strong></a></p>
 <p>Дом Молний</p></td>
 </tr>
@@ -112,68 +112,68 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><img src="./media/image18.jpg" style="width:0.55118in;height:0.55118in" alt="Савиньяк" /></th>
+<th><img src="./media/Савиньяк-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Савиньяк" /></th>
 <th><p><a href="#leaf20"><strong>Савиньяк</strong> <strong>20</strong></a></p>
 <p>Дом Молний</p></th>
-<th><img src="./media/image26.jpg" style="width:0.55118in;height:0.55118in" alt="Рафиано" /></th>
+<th><img src="./media/Рафиано-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Рафиано" /></th>
 <th><p><a href="#leaf28"><strong>Рафиано</strong> <strong>28</strong></a></p>
 <p>Графские роды</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><img src="./media/image19.jpg" style="width:0.55118in;height:0.55118in" alt="Ноймаринен" /></td>
+<td><img src="./media/Ноймаринен-пёс-Лита-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Ноймаринен" /></td>
 <td><p><a href="#leaf21"><strong>Ноймаринен</strong> <strong>21</strong></a></p>
 <p>Первоначальный герб</p></td>
-<td><img src="./media/image27.jpg" style="width:0.55118in;height:0.55118in" alt="Штанцлер" /></td>
+<td><img src="./media/Штанцлер-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Штанцлер" /></td>
 <td><p><a href="#leaf29"><strong>Штанцлер</strong> <strong>29</strong></a></p>
 <p>Графские роды</p></td>
 </tr>
 <tr class="even">
-<td><img src="./media/image20.jpg" style="width:0.55118in;height:0.55118in" alt="Ноймаринен" /></td>
+<td><img src="./media/Ноймаринен-волк-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Ноймаринен" /></td>
 <td><p><a href="#leaf22"><strong>Ноймаринен</strong> <strong>22</strong></a></p>
 <p>С конца круга Волн</p></td>
-<td><img src="./media/image28.jpg" style="width:0.55118in;height:0.55118in" alt="Надорэа" /></td>
+<td><img src="./media/Надорэа-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Надорэа" /></td>
 <td><p><a href="#leaf30"><strong>Надорэа</strong> <strong>30</strong></a></p>
 <p>Предки Окделлов</p></td>
 </tr>
 <tr class="odd">
-<td><img src="./media/image21.jpg" style="width:0.55118in;height:0.55118in" alt="Колиньяр" /></td>
+<td><img src="./media/Колиньяр-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Колиньяр" /></td>
 <td><p><a href="#leaf23"><strong>Колиньяр</strong> <strong>23</strong></a></p>
 <p>Герцогские роды</p></td>
-<td><img src="./media/image29.jpg" style="width:0.55118in;height:0.55118in" alt="Пенья-Придд" /></td>
+<td><img src="./media/Пенья-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Пенья-Придд" /></td>
 <td><p><a href="#leaf31"><strong>Пенья-Придд</strong> <strong>31</strong></a></p>
 <p>Ранний знак Повелителей Волн</p></td>
 </tr>
 <tr class="even">
-<td><img src="./media/image22.jpg" style="width:0.55118in;height:0.55118in" alt="Борн" /></td>
+<td><img src="./media/Борн-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Борн" /></td>
 <td><p><a href="#leaf24"><strong>Борн</strong> <strong>24</strong></a></p>
 <p>Графские роды</p></td>
-<td><img src="./media/image30.jpg" style="width:0.55118in;height:0.55118in" alt="Марикьяре" /></td>
+<td><img src="./media/Марикьяре-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Марикьяре" /></td>
 <td><p><a href="#leaf32"><strong>Марикьяре</strong> <strong>32</strong></a></p>
 <p>Предки Эпинэ</p></td>
 </tr>
 <tr class="odd">
-<td><img src="./media/image23.jpg" style="width:0.55118in;height:0.55118in" alt="Валмон" /></td>
+<td><img src="./media/Валмон-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Валмон" /></td>
 <td><p><a href="#leaf25"><strong>Валмон</strong> <strong>25</strong></a></p>
 <p>Графские роды</p></td>
-<td><img src="./media/image31.png" style="width:0.55118in;height:0.55118in" alt="Борраска" /></td>
+<td><img src="./media/Борраска-щит.png" style="width:0.55118in;height:0.55118in" alt="Борраска" /></td>
 <td><p><a href="#leaf33"><strong>Борраска</strong> <strong>33</strong></a></p>
 <p>Древние Повелители Ветра</p></td>
 </tr>
 <tr class="even">
-<td><img src="./media/image24.jpg" style="width:0.55118in;height:0.55118in" alt="Креденьи" /></td>
+<td><img src="./media/Креденьи-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Креденьи" /></td>
 <td><p><a href="#leaf26"><strong>Креденьи</strong> <strong>26</strong></a></p>
 <p>Графские роды</p></td>
-<td><img src="./media/image32.jpg" style="width:0.55118in;height:0.55118in" alt="Карнэа" /></td>
+<td><img src="./media/Карнэа-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Карнэа" /></td>
 <td><p><a href="#leaf34"><strong>Карнэа</strong> <strong>34</strong></a></p>
 <p>Предки Рокслеев</p></td>
 </tr>
 <tr class="odd">
-<td><img src="./media/image25.jpg" style="width:0.55118in;height:0.55118in" alt="Манрик" /></td>
+<td><img src="./media/Манрик-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Манрик" /></td>
 <td><p><a href="#leaf27"><strong>Манрик</strong> <strong>27</strong></a></p>
 <p>Графские роды</p></td>
-<td><img src="./media/image33.jpg" style="width:0.55118in;height:0.55118in" alt="Ричард Окделл" /></td>
+<td><img src="./media/Ричард-Горик-щит.jpg" style="width:0.55118in;height:0.55118in" alt="Ричард Окделл" /></td>
 <td><p><a href="#leaf35"><strong>Ричард Окделл</strong> <strong>35</strong></a></p>
 <p>Герб Горика</p></td>
 </tr>
@@ -194,7 +194,7 @@
 
 *Древний Зверь*
 
-<img src="./media/image1.jpg" style="width:6.10236in;height:4.53318in" alt="Раканы — Древний Зверь, парадный герб" />
+<img src="./media/Раканы-древний-зверь-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Раканы — Древний Зверь, парадный герб" />
 
 *«Сердце мое в руке моей»*
 
@@ -205,7 +205,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image2.jpg" style="width:1.81102in;height:1.81102in" alt="Раканы — Древний Зверь, простой щит" /></p>
+<th><p><img src="./media/Раканы-древний-зверь-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Раканы — Древний Зверь, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Белое поле. У Зверя птичье тело и крылья, у основания крыльев растут щупальца спрута. На четырёх змеиных шеях две конские головы, чёрная и белая, и две кабаньи, золотая и серебряная.</p>
@@ -225,7 +225,7 @@
 
 *Со времён Эрнани Святого*
 
-<img src="./media/image34.jpg" style="width:6.10236in;height:4.53318in" alt="Раканы — Со времён Эрнани Святого, парадный герб" />
+<img src="./media/Раканы-Эрнани-Святой-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Раканы — Со времён Эрнани Святого, парадный герб" />
 
 *«Во имя Создателя и именем Его»*
 
@@ -236,7 +236,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image3.jpg" style="width:1.81102in;height:1.81102in" alt="Раканы — Со времён Эрнани Святого, простой щит" /></p>
+<th><p><img src="./media/Раканы-Эрнани-Святой-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Раканы — Со времён Эрнани Святого, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На белом поле крылатый Зверь с одной конской головой на змеиной шее.</p>
@@ -256,7 +256,7 @@
 
 *Победитель Дракона*
 
-<img src="./media/image35.jpg" style="width:6.10236in;height:4.53318in" alt="Оллары — Победитель Дракона, парадный герб" />
+<img src="./media/Оллары-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Оллары — Победитель Дракона, парадный герб" />
 
 *«Именем Талига и во имя его»*
 
@@ -267,7 +267,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image4.jpg" style="width:1.81102in;height:1.81102in" alt="Оллары — Победитель Дракона, простой щит" /></p>
+<th><p><img src="./media/Оллары-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Оллары — Победитель Дракона, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На пунцовом поле всадник на белом коне поражает мечом чёрного дракона.</p>
@@ -287,7 +287,7 @@
 
 *Повелители Скал*
 
-<img src="./media/image36.jpg" style="width:6.10236in;height:4.53318in" alt="Окделл — Повелители Скал, парадный герб" />
+<img src="./media/Окделл-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Окделл — Повелители Скал, парадный герб" />
 
 *«Тверд и незыблем»*
 
@@ -298,7 +298,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image5.jpg" style="width:1.81102in;height:1.81102in" alt="Окделл — Повелители Скал, простой щит" /></p>
+<th><p><img src="./media/Окделл-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Окделл — Повелители Скал, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На багряном поле золотой вепрь на фоне чёрной скалы.</p>
@@ -318,7 +318,7 @@
 
 *Кровные вассалы Скал*
 
-<img src="./media/image37.jpg" style="width:6.10236in;height:4.53318in" alt="Рокслей — Кровные вассалы Скал, парадный герб" />
+<img src="./media/Рокслей-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Рокслей — Кровные вассалы Скал, парадный герб" />
 
 *«Верность незыблема!»*
 
@@ -329,7 +329,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image6.jpg" style="width:1.81102in;height:1.81102in" alt="Рокслей — Кровные вассалы Скал, простой щит" /></p>
+<th><p><img src="./media/Рокслей-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Рокслей — Кровные вассалы Скал, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На багряном поле чёрный лось с опущенной головой. За ним возвышается золотая скала.</p>
@@ -349,7 +349,7 @@
 
 *Кровные вассалы Скал*
 
-<img src="./media/image38.jpg" style="width:6.10236in;height:4.53318in" alt="Тристрам — Кровные вассалы Скал, парадный герб" />
+<img src="./media/Тристрам-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Тристрам — Кровные вассалы Скал, парадный герб" />
 
 *«Мощь незыблема»*
 
@@ -360,7 +360,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image7.jpg" style="width:1.81102in;height:1.81102in" alt="Тристрам — Кровные вассалы Скал, простой щит" /></p>
+<th><p><img src="./media/Тристрам-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Тристрам — Кровные вассалы Скал, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На багряном поле чёрный замок на фоне золотой скалы.</p>
@@ -380,7 +380,7 @@
 
 *Кровные вассалы Скал*
 
-<img src="./media/image39.jpg" style="width:6.10236in;height:4.53318in" alt="Карлион — Кровные вассалы Скал, парадный герб" />
+<img src="./media/Карлион-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Карлион — Кровные вассалы Скал, парадный герб" />
 
 *«Незыблемо стоек»*
 
@@ -391,7 +391,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image8.jpg" style="width:1.81102in;height:1.81102in" alt="Карлион — Кровные вассалы Скал, простой щит" /></p>
+<th><p><img src="./media/Карлион-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Карлион — Кровные вассалы Скал, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На багряном поле золотой дуб на фоне чёрной скалы.</p>
@@ -411,7 +411,7 @@
 
 *Кровные вассалы Скал*
 
-<img src="./media/image40.jpg" style="width:6.10236in;height:4.53318in" alt="Берхайм — Кровные вассалы Скал, парадный герб" />
+<img src="./media/Берхайм-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Берхайм — Кровные вассалы Скал, парадный герб" />
 
 *«Незыблемо верую!»*
 
@@ -422,7 +422,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image9.jpg" style="width:1.81102in;height:1.81102in" alt="Берхайм — Кровные вассалы Скал, простой щит" /></p>
+<th><p><img src="./media/Берхайм-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Берхайм — Кровные вассалы Скал, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На багряном поле золотой бык на фоне чёрной скалы.</p>
@@ -442,7 +442,7 @@
 
 *Повелители Ветра*
 
-<img src="./media/image41.jpg" style="width:6.10236in;height:4.53318in" alt="Алва — Повелители Ветра, парадный герб" />
+<img src="./media/Алва-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Алва — Повелители Ветра, парадный герб" />
 
 *«Против ветра!»*
 
@@ -453,7 +453,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image10.jpg" style="width:1.81102in;height:1.81102in" alt="Алва — Повелители Ветра, простой щит" /></p>
+<th><p><img src="./media/Алва-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Алва — Повелители Ветра, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На синем поле летит чёрный ворон, преодолевающий встречный ветер.</p>
@@ -473,7 +473,7 @@
 
 *Повелители Волн*
 
-<img src="./media/image42.jpg" style="width:6.10236in;height:4.53318in" alt="Придд — Повелители Волн, парадный герб" />
+<img src="./media/Придд-спрут-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Придд — Повелители Волн, парадный герб" />
 
 *«Из глубин»*
 
@@ -484,7 +484,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image11.jpg" style="width:1.81102in;height:1.81102in" alt="Придд — Повелители Волн, простой щит" /></p>
+<th><p><img src="./media/Придд-спрут-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Придд — Повелители Волн, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На лиловом поле серебряная волна возносит золотого спрута.</p>
@@ -504,7 +504,7 @@
 
 *392–399 годы круга Молний*
 
-<img src="./media/image43.jpg" style="width:6.10236in;height:4.53318in" alt="Придд — 392–399 годы круга Молний, парадный герб" />
+<img src="./media/Придд-коронованный-спрут-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Придд — 392–399 годы круга Молний, парадный герб" />
 
 *«Из глубин»*
 
@@ -515,7 +515,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image12.jpg" style="width:1.81102in;height:1.81102in" alt="Придд — 392–399 годы круга Молний, простой щит" /></p>
+<th><p><img src="./media/Придд-коронованный-спрут-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Придд — 392–399 годы круга Молний, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На лиловом поле серебряная волна возносит коронованного золотого спрута.</p>
@@ -535,7 +535,7 @@
 
 *Кровные вассалы Волн*
 
-<img src="./media/image44.jpg" style="width:6.10236in;height:4.53318in" alt="Фок Варзов — Кровные вассалы Волн, парадный герб" />
+<img src="./media/Фок-Варзов-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Фок Варзов — Кровные вассалы Волн, парадный герб" />
 
 *«Живу, сражаясь, сражаясь – живу!»*
 
@@ -546,7 +546,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image13.jpg" style="width:1.81102in;height:1.81102in" alt="Фок Варзов — Кровные вассалы Волн, простой щит" /></p>
+<th><p><img src="./media/Фок-Варзов-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Фок Варзов — Кровные вассалы Волн, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На лиловом поле чёрная косатка между серебряными волнами.</p>
@@ -566,7 +566,7 @@
 
 *Кровные вассалы Волн*
 
-<img src="./media/image45.jpg" style="width:6.10236in;height:4.53318in" alt="Гонт — Кровные вассалы Волн, парадный герб" />
+<img src="./media/Гонт-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Гонт — Кровные вассалы Волн, парадный герб" />
 
 *«Честью – сила, силой – честь!»*
 
@@ -577,7 +577,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image14.jpg" style="width:1.81102in;height:1.81102in" alt="Гонт — Кровные вассалы Волн, простой щит" /></p>
+<th><p><img src="./media/Гонт-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Гонт — Кровные вассалы Волн, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На лиловом поле золотой дельфин несёт серебряный меч.</p>
@@ -597,7 +597,7 @@
 
 *Повелители Молний*
 
-<img src="./media/image46.jpg" style="width:6.10236in;height:4.53318in" alt="Эпинэ — Повелители Молний, парадный герб" />
+<img src="./media/Эпинэ-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Эпинэ — Повелители Молний, парадный герб" />
 
 *«Предвещает победу»*
 
@@ -608,7 +608,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image15.jpg" style="width:1.81102in;height:1.81102in" alt="Эпинэ — Повелители Молний, простой щит" /></p>
+<th><p><img src="./media/Эпинэ-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Эпинэ — Повелители Молний, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На алом поле, рассечённом золотой молнией, дерутся два жеребца, чёрный и белый.</p>
@@ -628,7 +628,7 @@
 
 *Кровные вассалы Молний*
 
-<img src="./media/image47.jpg" style="width:6.10236in;height:4.53318in" alt="Ариго — Кровные вассалы Молний, парадный герб" />
+<img src="./media/Ариго-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Ариго — Кровные вассалы Молний, парадный герб" />
 
 *«Предвещает битву!»*
 
@@ -639,7 +639,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image16.jpg" style="width:1.81102in;height:1.81102in" alt="Ариго — Кровные вассалы Молний, простой щит" /></p>
+<th><p><img src="./media/Ариго-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Ариго — Кровные вассалы Молний, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Золотой леопард на алом поле, рассечённом золотой молнией.</p>
@@ -659,7 +659,7 @@
 
 *Кровные вассалы Молний*
 
-<img src="./media/image48.jpg" style="width:6.10236in;height:4.53318in" alt="Дорак — Кровные вассалы Молний, парадный герб" />
+<img src="./media/Дорак-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Дорак — Кровные вассалы Молний, парадный герб" />
 
 *«Предвещает удачу!»*
 
@@ -670,7 +670,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image17.jpg" style="width:1.81102in;height:1.81102in" alt="Дорак — Кровные вассалы Молний, простой щит" /></p>
+<th><p><img src="./media/Дорак-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Дорак — Кровные вассалы Молний, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Две золотые борзые на алом поле, рассечённом золотой молнией.</p>
@@ -690,7 +690,7 @@
 
 *Кровные вассалы Молний*
 
-<img src="./media/image49.jpg" style="width:6.10236in;height:4.53318in" alt="Савиньяк — Кровные вассалы Молний, парадный герб" />
+<img src="./media/Савиньяк-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Савиньяк — Кровные вассалы Молний, парадный герб" />
 
 *«Предвещает погоню!»*
 
@@ -701,7 +701,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image18.jpg" style="width:1.81102in;height:1.81102in" alt="Савиньяк — Кровные вассалы Молний, простой щит" /></p>
+<th><p><img src="./media/Савиньяк-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Савиньяк — Кровные вассалы Молний, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Чёрный олень в прыжке на алом поле, рассечённом золотой молнией.</p>
@@ -721,7 +721,7 @@
 
 *Первоначальный герб*
 
-<img src="./media/image50.jpg" style="width:6.10236in;height:4.53318in" alt="Ноймаринен — Первоначальный герб, парадный герб" />
+<img src="./media/Ноймаринен-пёс-Лита-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Ноймаринен — Первоначальный герб, парадный герб" />
 
 *На ленте — имя рода*
 
@@ -732,7 +732,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image19.jpg" style="width:1.81102in;height:1.81102in" alt="Ноймаринен — Первоначальный герб, простой щит" /></p>
+<th><p><img src="./media/Ноймаринен-пёс-Лита-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Ноймаринен — Первоначальный герб, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На бордовом «закатном» поле оскалившийся пёс Лита стоит на плоском чёрном камне и попирает лапой сломанную стрелу.</p>
@@ -752,7 +752,7 @@
 
 *С конца круга Волн*
 
-<img src="./media/image51.jpg" style="width:6.10236in;height:4.53318in" alt="Ноймаринен — С конца круга Волн, парадный герб" />
+<img src="./media/Ноймаринен-волк-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Ноймаринен — С конца круга Волн, парадный герб" />
 
 *«Сколько бы вас ни было!»*
 
@@ -763,7 +763,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image20.jpg" style="width:1.81102in;height:1.81102in" alt="Ноймаринен — С конца круга Волн, простой щит" /></p>
+<th><p><img src="./media/Ноймаринен-волк-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Ноймаринен — С конца круга Волн, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На бордовом «закатном» поле серебряный коронованный волк.</p>
@@ -783,7 +783,7 @@
 
 *Герцогский род*
 
-<img src="./media/image52.jpg" style="width:6.10236in;height:4.53318in" alt="Колиньяр — Герцогский род, парадный герб" />
+<img src="./media/Колиньяр-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Колиньяр — Герцогский род, парадный герб" />
 
 *«Сила. Верность. Справедливость»*
 
@@ -794,7 +794,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image21.jpg" style="width:1.81102in;height:1.81102in" alt="Колиньяр — Герцогский род, простой щит" /></p>
+<th><p><img src="./media/Колиньяр-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Колиньяр — Герцогский род, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На зелёном поле коронованный бурый медведь.</p>
@@ -814,7 +814,7 @@
 
 *Графский род*
 
-<img src="./media/image53.jpg" style="width:6.10236in;height:4.53318in" alt="Борн — Графский род, парадный герб" />
+<img src="./media/Борн-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Борн — Графский род, парадный герб" />
 
 *«Жизнью и сталью!»*
 
@@ -825,7 +825,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image22.jpg" style="width:1.81102in;height:1.81102in" alt="Борн — Графский род, простой щит" /></p>
+<th><p><img src="./media/Борн-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Борн — Графский род, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На коричневом поле зелёная дубовая ветвь и золотой меч.</p>
@@ -845,7 +845,7 @@
 
 *Графский род*
 
-<img src="./media/image54.jpg" style="width:6.10236in;height:4.53318in" alt="Валмон — Графский род, парадный герб" />
+<img src="./media/Валмон-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Валмон — Графский род, парадный герб" />
 
 *«Мы быстрее!»*
 
@@ -856,7 +856,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image23.jpg" style="width:1.81102in;height:1.81102in" alt="Валмон — Графский род, простой щит" /></p>
+<th><p><img src="./media/Валмон-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Валмон — Графский род, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>По зелёному полю бегут две чёрные борзые.</p>
@@ -876,7 +876,7 @@
 
 *Графский род*
 
-<img src="./media/image55.jpg" style="width:6.10236in;height:4.53318in" alt="Креденьи — Графский род, парадный герб" />
+<img src="./media/Креденьи-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Креденьи — Графский род, парадный герб" />
 
 *«Вовремя и навсегда!»*
 
@@ -887,7 +887,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image24.jpg" style="width:1.81102in;height:1.81102in" alt="Креденьи — Графский род, простой щит" /></p>
+<th><p><img src="./media/Креденьи-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Креденьи — Графский род, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На синем поле коронованная золотая белка держит в лапках орех. Под ней горка золотых орехов.</p>
@@ -907,7 +907,7 @@
 
 *Графский род*
 
-<img src="./media/image56.jpg" style="width:6.10236in;height:4.53318in" alt="Манрик — Графский род, парадный герб" />
+<img src="./media/Манрик-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Манрик — Графский род, парадный герб" />
 
 *«Славлю Создателя и Государя!»*
 
@@ -918,7 +918,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image25.jpg" style="width:1.81102in;height:1.81102in" alt="Манрик — Графский род, простой щит" /></p>
+<th><p><img src="./media/Манрик-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Манрик — Графский род, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На изумрудном поле три розовых фламинго.</p>
@@ -938,7 +938,7 @@
 
 *Графский род*
 
-<img src="./media/image57.jpg" style="width:6.10236in;height:4.53318in" alt="Рафиано — Графский род, парадный герб" />
+<img src="./media/Рафиано-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Рафиано — Графский род, парадный герб" />
 
 *«Не спеша, поспешаю!»*
 
@@ -949,7 +949,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image26.jpg" style="width:1.81102in;height:1.81102in" alt="Рафиано — Графский род, простой щит" /></p>
+<th><p><img src="./media/Рафиано-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Рафиано — Графский род, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Бык со звездой во лбу выходит из моря.</p>
@@ -969,7 +969,7 @@
 
 *Графский род*
 
-<img src="./media/image58.jpg" style="width:6.10236in;height:4.53318in" alt="Штанцлер — Графский род, парадный герб" />
+<img src="./media/Штанцлер-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Штанцлер — Графский род, парадный герб" />
 
 *«Неподвластны злу!»*
 
@@ -980,7 +980,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image27.jpg" style="width:1.81102in;height:1.81102in" alt="Штанцлер — Графский род, простой щит" /></p>
+<th><p><img src="./media/Штанцлер-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Штанцлер — Графский род, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Дубовые ростки пробиваются сквозь серый камень.</p>
@@ -1000,7 +1000,7 @@
 
 *Предки Окделлов*
 
-<img src="./media/image59.jpg" style="width:6.10236in;height:4.53318in" alt="Надорэа — Предки Окделлов, парадный герб" />
+<img src="./media/Надорэа-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Надорэа — Предки Окделлов, парадный герб" />
 
 *На ленте — имя рода*
 
@@ -1011,7 +1011,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image28.jpg" style="width:1.81102in;height:1.81102in" alt="Надорэа — Предки Окделлов, простой щит" /></p>
+<th><p><img src="./media/Надорэа-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Надорэа — Предки Окделлов, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Чёрный бык с человеческой головой опирается передними ногами на багряный камень.</p>
@@ -1031,7 +1031,7 @@
 
 *Ранний знак Повелителей Волн*
 
-<img src="./media/image60.jpg" style="width:6.10236in;height:4.53318in" alt="Пенья-Придд — Ранний знак Повелителей Волн, парадный герб" />
+<img src="./media/Пенья-Придд-герб-исходник.jpg" style="width:6.10236in;height:4.53318in" alt="Пенья-Придд — Ранний знак Повелителей Волн, парадный герб" />
 
 *На ленте — имя рода*
 
@@ -1042,7 +1042,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image29.jpg" style="width:1.81102in;height:1.81102in" alt="Пенья-Придд — Ранний знак Повелителей Волн, простой щит" /></p>
+<th><p><img src="./media/Пенья-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Пенья-Придд — Ранний знак Повелителей Волн, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Лазоревая волна поднимает сверкающее серебряное сердце.</p>
@@ -1062,7 +1062,7 @@
 
 *Предки Эпинэ*
 
-<img src="./media/image61.jpg" style="width:6.10236in;height:4.53318in" alt="Марикьяре — Предки Эпинэ, парадный герб" />
+<img src="./media/Марикьяре-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Марикьяре — Предки Эпинэ, парадный герб" />
 
 *На ленте — имя рода*
 
@@ -1073,7 +1073,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image30.jpg" style="width:1.81102in;height:1.81102in" alt="Марикьяре — Предки Эпинэ, простой щит" /></p>
+<th><p><img src="./media/Марикьяре-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Марикьяре — Предки Эпинэ, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Астрапова молния на алом поле.</p>
@@ -1093,7 +1093,7 @@
 
 *Древние Повелители Ветра*
 
-<img src="./media/image62.jpg" style="width:6.10236in;height:4.53318in" alt="Борраска — Древние Повелители Ветра, парадный герб" />
+<img src="./media/Борраска-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Борраска — Древние Повелители Ветра, парадный герб" />
 
 *На ленте — имя рода*
 
@@ -1104,7 +1104,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image31.png" style="width:1.81102in;height:1.81102in" alt="Борраска — Древние Повелители Ветра, простой щит" /></p>
+<th><p><img src="./media/Борраска-щит.png" style="width:1.81102in;height:1.81102in" alt="Борраска — Древние Повелители Ветра, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Белая ласточка в скрещении солнечных лучей. В 273 году круга Молний титул Повелителей Ветров перешёл к Алва, которые сохранили своим гербом ворона.</p>
@@ -1124,7 +1124,7 @@
 
 *Предки Рокслеев*
 
-<img src="./media/image63.jpg" style="width:6.10236in;height:4.53318in" alt="Карнэа — Предки Рокслеев, парадный герб" />
+<img src="./media/Карнэа-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Карнэа — Предки Рокслеев, парадный герб" />
 
 *На ленте — имя рода*
 
@@ -1135,7 +1135,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image32.jpg" style="width:1.81102in;height:1.81102in" alt="Карнэа — Предки Рокслеев, простой щит" /></p>
+<th><p><img src="./media/Карнэа-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Карнэа — Предки Рокслеев, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>На раннем гербе присутствовал пёс Лита. Полный состав герба неизвестен.</p>
@@ -1155,7 +1155,7 @@
 
 *Личный герб будущего графа Горика*
 
-<img src="./media/image64.jpg" style="width:6.10236in;height:4.53318in" alt="Ричард Окделл — Личный герб будущего графа Горика, парадный герб" />
+<img src="./media/Ричард-Горик-герб.jpg" style="width:6.10236in;height:4.53318in" alt="Ричард Окделл — Личный герб будущего графа Горика, парадный герб" />
 
 *«Верен!»*
 
@@ -1166,7 +1166,7 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th><p><img src="./media/image33.jpg" style="width:1.81102in;height:1.81102in" alt="Ричард Окделл — Личный герб будущего графа Горика, простой щит" /></p>
+<th><p><img src="./media/Ричард-Горик-щит.jpg" style="width:1.81102in;height:1.81102in" alt="Ричард Окделл — Личный герб будущего графа Горика, простой щит" /></p>
 <p><strong>ПРОСТОЙ ЩИТ</strong></p></th>
 <th><p><strong>ОПИСАНИЕ ПО ИСТОЧНИКУ</strong></p>
 <p>Меч, обвитый золотым плющом.</p>
