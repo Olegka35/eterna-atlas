@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персонажи · Атлас Кэртианы</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+body{max-width:1120px}
+img{width:100%;height:auto;display:block;margin-bottom:14px}
+a:has(img){cursor:zoom-in}
+h2{font-size:24px;margin-bottom:6px}
+figcaption{color:#465958}
+</style>
+</head>
+<body id="top">
+<script src="../assets/navigation.js"></script>
+<main>
+ <div class="lead"><h1>Персонажи</h1><p>Портретная галерея «Отблесков Этерны». В подписях встречаются спойлеры. Нажмите на портрет, чтобы открыть его в полном размере.</p></div>
+ <div class="grid"></div>
+</main>
+<footer><span>Портреты героев Кэртианы</span><a href="#top">Наверх ↑</a></footer>
+<script src="../assets/portraits.js"></script>
+<script>
+for(const [file,caption] of portraits){
+ const figure=document.createElement('figure'),a=document.createElement('a'),img=new Image(1024,1536);
+ const text=document.createElement('figcaption'),title=document.createElement('h2');
+ const [name,...info]=caption.split(' — ');
+ title.textContent=name;
+ img.alt=name;img.loading='lazy';img.src=a.href='media/'+file;
+ a.append(img);text.append(title,info.join(' — '));figure.append(a,text);
+ document.querySelector('.grid').append(figure);
+}
+</script>
+</body>
+</html>

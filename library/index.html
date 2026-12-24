@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книги · Атлас Кэртианы</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+#volumes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+#volumes a{padding:14px;border:1px solid #c7bdab;text-decoration:none;font:21px Georgia}
+#volumes a:hover{background:#eee9dc}
+#volumes [aria-current]{background:#19363b;color:#fff8e6}
+#volumes b{color:#ae8345;margin-right:10px}
+header{margin:30px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#115761}
+#counts{font-size:15px;margin-bottom:12px}
+h3{margin:30px 0 12px}
+.row{display:grid;grid-template-columns:1fr 2fr 3fr;gap:12px;padding:10px 6px;border-bottom:1px solid #dcd5c7;scroll-margin-top:12px}
+.row:target{background:#f9e6ae}
+.row a:last-child{color:#115761}
+@media(max-width:680px){
+ #volumes a{font-size:18px;padding:9px}
+ .row{grid-template-columns:6em 1fr;gap:4px;font-size:15px}
+ .row a:last-child{grid-column:2}
+}
+</style>
+</head>
+<body id="top">
+<script src="../assets/navigation.js"></script>
+<main>
+ <div class="lead"><h1>Книги</h1><p>Выберите роман. Номер подглавы даёт ссылку на неё, название локации открывает карту с выбранными частью и POV.</p></div>
+ <nav id="volumes" aria-label="Романы"></nav>
+ <header><h2></h2><a id="map">Весь роман на карте →</a></header>
+ <p id="counts"></p>
+ <div id="entries"></div>
+</main>
+<footer><span>Книги I–VI · В порядке чтения</span><a href="#volumes">К выбору книги ↑</a></footer>
+<script src="../assets/books.js"></script>
+<script>
+const volumes=document.querySelector('#volumes'), entries=document.querySelector('#entries');
+function link(href,text){
+ const a=document.createElement('a');
+ a.href=href;a.textContent=text;return a;
+}
+books.forEach(({title,number},i)=>{
+ const a=link('#book-'+(i+1),title);
+ const b=document.createElement('b');b.textContent=number;
+ a.prepend(b);volumes.append(a);
+});
+let current=-1;
+function render(){
+ const hash=decodeURI(location.hash.slice(1));
+ if(hash==='volumes'&&current>=0)return;
+ const index=books.findIndex((b,i)=>hash==='book-'+(i+1)||b.entries.some(e=>e[0]===hash));
+ const i=Math.max(0,index);
+ if(i!==current){
+  current=i;
+  const book=books[i],base='../maps/index.html#book='+(i+1);
+  [...volumes.children].forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  document.querySelector('h2').textContent=book.title;
+  document.querySelector('#map').href=base;
+  const counts=new Map();
+  entries.replaceChildren();
+  let prev=-1;
+  for(const [id,part,title,chapter,section,pov,locationName,place,key] of book.entries){
+   counts.set(pov,(counts.get(pov)||0)+1);
+   if(part!==prev){
+    const h=document.createElement('h3');h.textContent=title;entries.append(h);prev=part;
+   }
+   const row=document.createElement('div');row.className='row';row.id=id;
+   const number=(chapter?'Гл. '+chapter+' · ':'')+'§ '+section;
+   row.append(link('#'+id,number),document.createTextNode(pov),
+    link(base+'&part='+part+'&pov='+encodeURIComponent(key)+'&place='+place,locationName+' ↗'));
+   entries.append(row);
+  }
+  document.querySelector('#counts').textContent='Подглав — '+book.entries.length+'. '+[...counts].sort((a,b)=>b[1]-a[1]).map(([name,n])=>name+' — '+n).join(' · ');
+ }
+ if(hash.startsWith('book-'))document.querySelector('h2').scrollIntoView();
+ else if(index>=0)document.getElementById(hash).scrollIntoView();
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

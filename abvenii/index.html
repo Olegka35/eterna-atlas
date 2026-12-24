@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Абвении и астэры · Атлас Кэртианы</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,1190px);background:#faf8f1;color:#2d302c;font:18px/1.6 Georgia,serif}
+header,footer,.title,.aster,nav a{display:flex;align-items:center;gap:18px}
+header,footer{justify-content:space-between;font:14px/1.5 system-ui,sans-serif;color:#605c50;padding:18px 0}
+header{border-top:4px solid;border-image:linear-gradient(to right,#992333 0 25%,#b49047 25% 50%,#376ca3 50% 75%,#9568b5 75%) 1;border-bottom:1px solid #d5cdbb}
+a{color:inherit;text-underline-offset:4px}
+header a,footer a{color:#115761;white-space:nowrap}
+.intro{text-align:center;margin:36px auto 28px;max-width:850px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{line-height:1.08}
+h1{font-size:clamp(38px,5vw,68px);color:#163d41;letter-spacing:-.03em}
+p{margin-top:.8em}
+nav,article{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+nav a{padding:10px 6px;justify-content:center;text-decoration:none;border-block:1px solid currentColor;font-size:23px}
+nav a,article{color:var(--ink)}
+nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+svg{width:37px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+small,.cycle,.form{font:14px/1.5 system-ui,sans-serif}
+small{display:block;font-size:11px;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+article{grid-template-columns:36% 1fr;gap:5%;padding:48px 0;border-bottom:1px solid #d5cdbb;align-items:center}
+h2{font-size:clamp(42px,5vw,68px)}
+.title{flex-wrap:wrap;gap:10px 24px}
+.title span{background:var(--ink);color:white;font:600 14px/1.4 system-ui,sans-serif;padding:6px 13px;border-radius:3px}
+.cycle{margin:10px 0 20px;letter-spacing:.06em}
+article p{color:#302e29}
+.portrait{display:block;cursor:zoom-in;outline:1px solid #bba97e;outline-offset:4px;margin:5px}
+img{display:block;width:100%;height:auto}
+.portrait:hover{outline-color:var(--ink)}
+.aster{border-top:1px solid #d5cdbb;padding-top:24px;margin-top:24px;gap:26px}
+.aster a{flex:0 0 30%}
+h3{font-size:34px;margin-top:4px}
+.aster p{font-size:17px;margin:8px 0}
+.form b{font:italic 19px Georgia}
+.note{max-width:800px;margin:34px auto;text-align:center}
+footer{border-top:1px solid #d5cdbb}
+dialog{background:#121719;border:0;padding:0;max-width:96vw;max-height:96dvh}
+dialog::backdrop{background:#11191aed}
+dialog img{max-height:95dvh;width:auto;max-width:95vw;object-fit:contain}
+dialog button{position:absolute;right:8px;top:8px;background:#111b;color:white;border:1px solid #fff9;border-radius:50%;font:26px/38px system-ui;width:42px;cursor:pointer}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:950px){
+ article{grid-template-columns:38% 1fr;gap:20px 4%;align-items:start}
+ .details{display:contents}
+ .aster{grid-column:1/-1;margin:0}
+ .aster a{flex-basis:24%}
+ body{font-size:17px}
+}
+@media(max-width:680px){
+ header,footer{font-size:12px;gap:10px;flex-wrap:wrap}
+ .intro{margin:24px auto}
+ nav{grid-template-columns:1fr 1fr;gap:10px}
+ nav a{font-size:20px;gap:12px}
+ article{grid-template-columns:1fr;padding:32px 0;gap:16px}
+ article>.portrait{width:min(85%,330px);margin:5px auto;grid-row:2}
+ .bio{display:contents}
+ .heading{grid-row:1;text-align:center}
+ .title{justify-content:center}
+ .cycle,article p{margin:0}
+ .aster{display:block;overflow:auto}
+ .aster a{float:left;width:39%;margin:5px 20px 10px 5px}
+ h3{font-size:27px}
+ .form{clear:both}
+}
+</style>
+</head>
+<body id="top">
+<script src="../assets/navigation.js"></script>
+<header><span>Книга II　/　От войны до войны</span></header>
+<main>
+<div class="intro">
+ <h1>Абвении и астэры</h1>
+ <p>По древним преданиям, Кэртиану создали четверо братьев-близнецов. Они могли менять облик и чаще всего являлись людям знатными охотниками. Когда братья покинули мир, их стали называть Абвениями — Ушедшими.</p>
+ <p>Четверых сопровождали астэры. Древние верили, что самые достойные из смертных после смерти могут войти в чертоги богов и присоединиться к их свите.</p>
+</div>
+<nav aria-label="Четверо и их стихии">
+ <a href="#lit" style="--ink:#655032"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 28 14 8l6 10 5-7 9 17H2Zm7 0 8-11 3 4 3-2 5 9M10 15l4 2 3-4"/></svg><span>Лит<small>Скалы</small></span></a>
+ <a href="#anem" style="--ink:#255c88"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 13h16a5 5 0 1 0-5-5M6 18h23a4 4 0 1 0-4-4M2 23h18a5 5 0 1 1-5 5"/></svg><span>Анэм<small>Ветра</small></span></a>
+ <a href="#und" style="--ink:#12695f"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 11q4-6 8 0t8 0 8 0 8 0M2 18q4-6 8 0t8 0 8 0 8 0M2 25q4-6 8 0t8 0 8 0 8 0"/></svg><span>Унд<small>Волны</small></span></a>
+ <a href="#astrap" style="--ink:#982f2a"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M22 2 6 21h11l-4 13 17-21H19Z"/></svg><span>Астрап<small>Молнии</small></span></a>
+</nav>
+<article id="lit" style="--ink:#655032">
+ <a class="portrait" href="media/image1.jpg" title="Открыть портрет"><img src="media/image1.jpg" alt="Могучий сероглазый охотник в чёрных с золотом доспехах" width="1024" height="1536"></a>
+ <div class="details">
+  <div class="bio">
+   <div class="heading">
+    <div class="title"><h2>Лит</h2><span>Владыка Скал</span></div>
+    <div class="cycle">Зима　✦　Полночь　✦　Север</div>
+   </div>
+   <p>Лита представляли могучим мужчиной с резкими чертами лица, серыми глазами, русыми волосами и бородой. Он редко присоединялся к забавам братьев, а к людям выходил ещё реже. Больше всего Лит любил размышлять в одиночестве.</p>
+   <p>На охоту он надевал чёрные с золотом доспехи, брал палицу и пращу. По пятам за ним шёл огромный молчаливый пёс, способный стать быком, медведем или вепрем.</p>
+  </div>
+  <section class="aster">
+   <a class="portrait" href="media/image5.jpg" title="Открыть портрет"><img src="media/image5.jpg" alt="Каменный бык с человеческой головой" width="627" height="627"></a>
+   <div>
+    <small>Астэры · Скалы</small>
+    <h3>Литтэны</h3>
+    <p>В спутниках Лита соединялись черты человека и зверя. На плечах могучего каменного быка покоилась человеческая голова.</p>
+    <div class="form">Женское человеческое обличье — <b>литто</b></div>
+   </div>
+  </section>
+ </div>
+</article>
+<article id="anem" style="--ink:#255c88">
+ <a class="portrait" href="media/image2.jpg" title="Открыть портрет"><img src="media/image2.jpg" alt="Голубоглазый Анэм в синем с серебром" width="1024" height="1536"></a>
+ <div class="details">
+  <div class="bio">
+   <div class="heading">
+    <div class="title"><h2>Анэм</h2><span>Владыка Ветров</span></div>
+    <div class="cycle">Весна　✦　Рассвет　✦　Восток</div>
+   </div>
+   <p>Самый весёлый из братьев любил подшутить над смертными и в игре порой забывал о своей силе. Анэма узнавали по голубым глазам, чёрным усам и вечно растрёпанным чёрным волосам.</p>
+   <p>Высокий и стройный, он носил лёгкие синие доспехи с серебром. Его оружием были дротики и лук со стрелами. Белая ласточка Анэма могла обернуться стрекозой, коршуном или летучей мышью.</p>
+  </div>
+  <section class="aster">
+   <a class="portrait" href="media/image6.jpg" title="Открыть портрет"><img src="media/image6.jpg" alt="Крылатый спутник Анэма, полуптица-получеловек" width="627" height="627"></a>
+   <div>
+    <small>Астэры · Ветра</small>
+    <h3>Эвроты</h3>
+    <p>Эвротов представляли наполовину людьми, наполовину птицами. В преданиях они, как и их покровитель, полны веселья. Смех эвротов никогда не смолкает.</p>
+    <div class="form">Женское человеческое обличье — <b>эвро</b></div>
+   </div>
+  </section>
+ </div>
+</article>
+<article id="und" style="--ink:#12695f">
+ <a class="portrait" href="media/image3.jpg" title="Открыть портрет"><img src="media/image3.jpg" alt="Зеленоглазый Унд с каштановыми локонами" width="1024" height="1536"></a>
+ <div class="details">
+  <div class="bio">
+   <div class="heading">
+    <div class="title"><h2>Унд</h2><span>Владыка Волн</span></div>
+    <div class="cycle">Лето　✦　Полдень　✦　Юг</div>
+   </div>
+   <p>Унда изображали то у самого прибоя, то высоко над морем, на краю обрыва. Каштановые локоны обрамляли гладко выбритое лицо. Зелёные одежды оттеняли цвет глаз, а на солнце блестели золотые украшения.</p>
+   <p>Доспехов Унд не носил. Копью и кинжалу он предпочитал кифару. В странствиях за ним следовал лебедь, принимавший облик чайки, дельфина или летучей рыбы.</p>
+  </div>
+  <section class="aster">
+   <a class="portrait" href="media/image7.jpg" title="Открыть портрет"><img src="media/image7.jpg" alt="Длинноволосая найери со змеиным хвостом" width="627" height="627"></a>
+   <div>
+    <small>Астэры · Волны</small>
+    <h3>Найеры</h3>
+    <p>У берегов, по преданию, можно было услышать плач и пение найеров. Их рисовали длинноволосыми женщинами с рыбьим или змеиным хвостом. Здесь изображена змеехвостая найери.</p>
+    <div class="form">Женское человеческое обличье — <b>найери</b></div>
+   </div>
+  </section>
+ </div>
+</article>
+<article id="astrap" style="--ink:#982f2a">
+ <a class="portrait" href="media/image4.jpg" title="Открыть портрет"><img src="media/image4.jpg" alt="Золотоволосый Астрап в алом плаще" width="1024" height="1536"></a>
+ <div class="details">
+  <div class="bio">
+   <div class="heading">
+    <div class="title"><h2>Астрап</h2><span>Владыка Молний</span></div>
+    <div class="cycle">Осень　✦　Закат　✦　Запад</div>
+   </div>
+   <p>Астрап казался моложе братьев. У него были длинные золотые волосы, тёмные брови и чёрные глаза. Ещё мгновение назад он улыбался, а теперь уже тянулся за мечом. Больше всего Астрап любил бешеную скачку и охоту на крупного зверя.</p>
+   <p>Золотые доспехи он надевал изредка, чаще выбирал алую тунику и плащ с золотыми молниями. Его золотистый конь мог стать леопардом, ловчим соколом или гончей.</p>
+  </div>
+  <section class="aster">
+   <a class="portrait" href="media/image8.jpg" title="Открыть портрет"><img src="media/image8.jpg" alt="Крылатый фульгат с головой леопарда" width="627" height="627"></a>
+   <div>
+    <small>Астэры · Молнии</small>
+    <h3>Фульгаты</h3>
+    <p>Спутников Астрапа изображали крылатыми юношами и девушками с головами кошек или леопардов. Их тела словно сотканы из огня. На портрете у фульгата голова леопарда.</p>
+    <div class="form">Женское человеческое обличье — <b>фульга</b></div>
+   </div>
+  </section>
+ </div>
+</article>
+<div class="note">
+ <h3>Четверо и смена Кругов</h3>
+ <p>Братья считались равными. Каждый правил Кэртианой один Круг — четыреста лет. На Великий Излом ждали возвращения богов к людям. В это время прекращали войны и оказывали особый почёт любому незнакомцу.</p>
+ <p>Хотя за каждым из братьев закрепились своё время года, час и сторона света, у каждого были все четыре ипостаси — зимняя, весенняя, летняя и осенняя.</p>
+ <p>Астэры тоже меняли облик. Каждый мог по своей воле стать мужчиной или женщиной. Литто, эвро, найери и фульга — названия их женских обличий.</p>
+</div>
+</main>
+<footer><span>Вера Камша, «От войны до войны». Приложение «Религии золотых земель. Краткий очерк», раздел «Культ Четверых».</span><a href="#top">Наверх ↑</a></footer>
+<dialog aria-label="Портрет"><button aria-label="Закрыть">×</button><img alt=""></dialog>
+<script>
+const viewer=document.querySelector('dialog');
+for(const link of document.querySelectorAll('.portrait')){
+ link.onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey)return;
+  event.preventDefault();
+  viewer.querySelector('img').src=link.href;
+  viewer.querySelector('img').alt=link.firstElementChild.alt;
+  viewer.showModal();
+ };
+}
+viewer.onclick=()=>viewer.close();
+</script>
+</body>
+</html>
