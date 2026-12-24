@@ -5,32 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Персонажи · Атлас Кэртианы</title>
 <link rel="stylesheet" href="../assets/site.css">
-<style>
-body{max-width:1120px}
-img{width:100%;height:auto;display:block;margin-bottom:14px}
-a:has(img){cursor:zoom-in}
-h2{font-size:24px;margin-bottom:6px}
-figcaption{color:#465958}
-</style>
+<link rel="stylesheet" href="characters.css">
 </head>
 <body id="top">
 <script src="../assets/navigation.js"></script>
 <main>
- <div class="lead"><h1>Персонажи</h1><p>Портретная галерея «Отблесков Этерны». В подписях встречаются спойлеры. Нажмите на портрет, чтобы открыть его в полном размере.</p></div>
- <div class="grid"></div>
+ <header class="lead">
+  <small>Отблески Этерны　✦　Книги I–VI</small>
+  <h1>Персонажи Кэртианы</h1>
+  <p>В справочнике <span id="size"></span>. Братьям Катершванц посвящена одна карточка. В описаниях есть спойлеры до «Шара судеб» включительно.</p>
+ </header>
+ <div class="directory">
+  <aside>
+   <h2>Указатель</h2>
+   <nav id="sections" aria-label="Страны и разделы"></nav>
+  </aside>
+  <div class="content">
+   <div class="filters" role="search">
+    <input type="search" id="search" aria-label="Поиск по имени, прозвищу, семье и занятию" placeholder="Имя, прозвище, семья или занятие">
+    <select id="section" aria-label="Страны и разделы"></select>
+    <select id="family-filter" aria-label="Семьи и группы"><option value="">Все семьи и группы</option></select>
+    <select id="service" aria-label="По службе и родству"><option value="">Служба и родство</option></select>
+    <select id="portraits" aria-label="Наличие портрета"><option value="">Все карточки</option><option value="ready">С портретом</option><option value="missing">Без портрета</option></select>
+   </div>
+   <div class="bar">
+    <span id="total" role="status"></span>
+    <button id="reset" hidden>Сбросить</button>
+    <label><input id="alpha" type="checkbox"> По алфавиту</label>
+    <div class="view">
+     <button id="tiles" aria-pressed="true">Галерея</button>
+     <button id="list" aria-pressed="false">Список</button>
+    </div>
+   </div>
+   <div id="results"></div>
+  </div>
+ </div>
+ <details>
+  <summary>Об источниках и датах</summary>
+  <p>Группы и биографии взяты из справочника «Отблески Этерны» от «Красного на красном» до «Шара судеб» (версия 10). Годы рождения указаны по Кругу Скал и сверены с указателем «Дома Талига и Высокий Совет Талигойи». Там, где год не удалось установить, стоит прочерк.</p>
+  <p>Даты Хайнриха Бербрудера и Бааты приведены по справочнику. Сведения о Шандоре Карои требуют уточнения.</p>
+  <p>Родовые щиты взяты из <a href="../heraldry/index.html">гербовника Талига</a>. Гербы других стран — из раздела «Гербы государств и династий» справочника. Вместо отсутствующего портрета показана монограмма.</p>
+ </details>
 </main>
-<footer><span>Портреты героев Кэртианы</span><a href="#top">Наверх ↑</a></footer>
-<script src="../assets/portraits.js"></script>
-<script>
-for(const [file,caption] of portraits){
- const figure=document.createElement('figure'),a=document.createElement('a'),img=new Image(1024,1536);
- const text=document.createElement('figcaption'),title=document.createElement('h2');
- const [name,...info]=caption.split(' — ');
- title.textContent=name;
- img.alt=name;img.loading='lazy';img.src=a.href='media/'+file;
- a.append(img);text.append(title,info.join(' — '));figure.append(a,text);
- document.querySelector('.grid').append(figure);
-}
-</script>
+<footer><a href="../index.html">← Атлас Кэртианы</a><a href="#top">Наверх ↑</a></footer>
+<dialog id="profile" aria-labelledby="name">
+ <div class="controls">
+  <button id="prev" aria-label="Предыдущий персонаж">←</button>
+  <span id="position"></span>
+  <button id="next" aria-label="Следующий персонаж">→</button>
+  <button id="close" aria-label="Закрыть карточку" autofocus>×</button>
+ </div>
+ <article>
+  <div id="art"></div>
+  <div class="story">
+   <small id="family"></small>
+   <h2 id="name"></h2>
+   <p id="year"></p>
+   <p id="bio"></p>
+   <div id="devices"></div>
+   <section id="relations"><h3>Связанные персонажи</h3><div></div></section>
+   <section id="maps"><h3>Карта POV по книгам</h3><div></div></section>
+   <div class="footnote"><a id="direct">Ссылка на карточку</a><span id="source"></span></div>
+  </div>
+ </article>
+</dialog>
+<script src="people.js"></script>
+<script src="../heraldry/arms.js"></script>
+<script src="../assets/books.js"></script>
+<script src="characters.js"></script>
 </body>
 </html>

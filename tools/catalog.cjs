@@ -1,4 +1,4 @@
-// Run with node tools/catalog.cjs after changing the map or the portrait guide.
+// Run with node tools/catalog.cjs after changing the map or the chapter data.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 process.chdir(require('node:path').resolve(__dirname,'..'));
 const read=file=>fs.readFileSync(file,'utf8');
@@ -23,9 +23,7 @@ const books=map.volumes.map((b,i)=>{
  })};
 });
 assert.equal(n,rows.length);
-const portraits=[...read('characters/README.md').matchAll(/<img [^>]*?media\/(image\d+\.png)"[^>]*?alt="([^"]+)"/g)]
- .filter(([,file])=>parseInt(file.slice(5))<=20).map(([,file,caption])=>[file,caption]);
 const stats=[books.length,n,povs.size,places.size];
-for(const [file,data] of Object.entries({stats,books,portraits})){
+for(const [file,data] of Object.entries({stats,books})){
  fs.writeFileSync('assets/'+file+'.js','// node tools/catalog.cjs\nconst '+file+' = '+JSON.stringify(data)+';\n');
 }
