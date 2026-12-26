@@ -15,7 +15,7 @@
  @media(max-width:1120px){#atlas-bar{justify-content:center;gap:9px 16px;font-size:14px}#atlas-bar a:first-child{width:100%;margin:0;justify-content:center}}
  @media print{#atlas-bar{display:none}}`;
  document.head.append(style);
- for(const [key,title] of Object.entries({home:'Атлас Кэртианы',library:'Книги',maps:'Карта POV',characters:'Персонажи',heraldry:'Дворянство Талига',abvenii:'Абвении',astronomy:'Звёздная система'})){
+ for(const [key,title] of Object.entries({home:'Атлас Кэртианы',library:'Книги',maps:'Карта POV',states:'Государства',characters:'Персонажи',heraldry:'Дворянство Талига',abvenii:'Абвении',astronomy:'Звёздная система'})){
   const a=document.createElement('a');
   a.href=new URL((key==='home'?'':key+'/')+'index.html',root);
   a.textContent=title;

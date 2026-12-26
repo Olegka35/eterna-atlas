@@ -1,0 +1,87 @@
+header{
+ background:linear-gradient(95deg,#08282df5,#102f35bd 48%,#102f3526),url(../assets/map.jpg) center 51%/cover;
+ padding:clamp(36px,5vw,72px) 6%;color:#fff8e6;outline:1px solid #edcf8f99;outline-offset:-9px
+}
+header h1{font-size:clamp(36px,4.6vw,70px);max-width:15ch;text-wrap:balance}
+header p{font:italic 20px/1.4 Georgia,serif;margin-top:16px;max-width:36ch}
+h1:focus{outline:none}
+.grid{margin-top:28px;gap:16px}
+.card,.title{display:flex;align-items:center;gap:clamp(14px,1.6vw,26px)}
+.card{background:#fffdf7;border:1px solid #dcd3c1;padding:24px 5%;text-decoration:none;position:relative}
+.card:after{content:'↗';position:absolute;top:8px;right:12px;color:#946a2a}
+.card:hover,.card:focus-visible{border-color:var(--ink);background:#f5efdf}
+.seal{
+ flex:none;display:grid;place-items:center;width:1.9em;aspect-ratio:1;border-radius:50%;
+ font:clamp(30px,3vw,46px) Georgia,serif;color:#ffebbe;background:var(--ink);
+ border:4px double #f3dbab;outline:1px solid var(--ink);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px #ffecb766
+}
+.card h2,.title h1{color:var(--ink);margin:3px 0 6px}
+.card p{font-size:14px;color:#495953}
+.card small{font-size:11px;letter-spacing:.09em}
+nav{border-top:1px solid #cfc5b2;padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+article,section{width:min(100%,1120px);margin:20px auto}
+article{display:grid;grid-template-columns:1fr 33%;gap:26px 6%;align-items:start}
+.title h1{font-size:clamp(44px,5vw,74px)}
+aside{grid-column:2;grid-row:1/3;background:#f0ebde;border-top:4px solid var(--ink);padding:24px}
+dt{margin:16px 0 3px;font-weight:600}
+dt:first-child{margin-top:0}
+.periods p{margin:8px 0}
+.periods strong{display:block;font-size:15px;color:var(--ink)}
+.periods em{font-size:14px}
+.story p{font:20px/1.6 Georgia,serif}
+.story .intro{font-size:24px;line-height:1.45;margin-bottom:16px}
+.story h2,section h2{margin:32px 0 12px}
+.story h3{margin:24px 0 10px;font-size:23px;color:var(--ink)}
+.dynasty,.houses,.timeline,.council{list-style:none;padding:0;margin:18px 0}
+.dynasty,.houses{display:flex;align-items:stretch;gap:36px}
+.dynasty li,.houses li{position:relative;flex:1;text-align:center;font:21px/1.3 Georgia,serif}
+.dynasty li{padding:16px 8px;color:var(--ink);border:1px solid #cfc5b2;background:#f0ebde}
+.dynasty li:last-child{background:var(--ink);color:#fffaf0}
+.dynasty span{display:block;font:14px/1.5 system-ui;margin-top:4px}
+.dynasty li+li:before,.houses li+li:before{content:'→';position:absolute;left:-37px;width:36px;top:calc(50% - 14px);color:#93662d}
+.houses{gap:24px}
+.houses li{font-size:18px}
+.houses span{display:block;border-radius:50%;background:var(--ink);color:#fffaf0;width:34px;line-height:34px;margin:0 auto 6px}
+.houses li+li:before{left:-24px;width:24px;top:4px}
+.timeline{margin-left:6px;border-left:1px solid #b38b46}
+.timeline li{position:relative;padding:0 0 26px 24px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:before{content:'';position:absolute;left:-6px;top:6px;width:11px;height:11px;background:var(--ink);border-radius:50%}
+.timeline strong{color:#855529;font-size:15px}
+.timeline h3{margin:4px 0 8px}
+.story p+.links{margin-top:10px;font-size:15px}
+.council{margin-top:8px}
+.council li{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 0;border-top:1px solid #dcd3c1}
+.council span{color:#495953}
+@media(max-width:1060px){
+ .houses{flex-direction:column;gap:12px}
+ .houses li{display:flex;gap:12px;align-items:center}
+ .houses span{margin:0}
+ .houses li+li:before{content:'';left:16px;top:-12px;width:1px;height:12px;background:#b38b46}
+}
+@media(max-width:540px){
+ .dynasty{flex-direction:column;gap:28px}
+ .dynasty li+li:before{content:'↓';left:calc(50% - 18px);top:-29px}
+ .council li{grid-template-columns:1fr;gap:4px}
+}
+.links,.scene{display:flex;gap:12px 22px;flex-wrap:wrap}
+section p{margin-bottom:18px}
+select{display:block;max-width:100%;margin:5px 0 18px;padding:8px;font:inherit;color:inherit;background:#fffdf7;border:1px solid #aa9979}
+details{border-top:1px solid #cfc5b2}
+summary{cursor:pointer;font:22px Georgia,serif;padding:15px 0}
+.history{margin-top:26px;border-bottom:1px solid #cfc5b2}
+.history p+p{margin-top:16px}
+.history h2{margin-top:6px}
+.history a{display:inline-block;margin:6px 0 20px;font-size:15px}
+.scene{justify-content:space-between;padding:12px 8px}
+.scene:nth-child(even){background:#f0ebde}
+button{color:inherit;background:none;border:none;font:inherit;cursor:pointer;text-decoration:underline}
+@media(max-width:760px){
+ article{grid-template-columns:100%;margin:0 auto;gap:18px}
+ aside{grid-area:auto;padding:18px}
+ .story .intro{font-size:22px}
+ .story p{font-size:18px}
+ .card{padding:18px 5%}
+ .scene{flex-direction:column;gap:6px}
+ header{background-image:linear-gradient(#08282dbb,#08282dd9),url(../assets/map.jpg)}
+}
