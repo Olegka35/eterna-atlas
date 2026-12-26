@@ -183,7 +183,7 @@ function showPerson(p){
  get('name').textContent=p.name;
  get('year').textContent=birth(p)||'Год рождения не указан';
  get('bio').textContent=p.bio;
- get('source').textContent='Справочник, с. '+p.page+(p.estimate?' · Дата по «Образам персонажей»':'');
+ get('source').textContent=p.source||('Справочник, с. '+p.page+(p.estimate?' · Дата по «Образам персонажей»':''));
  get('direct').href=hash(p);
  const image=picture(p,true);
  if(p.image){

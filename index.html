@@ -6,7 +6,7 @@
 <title>Атлас Кэртианы · Отблески Этерны</title>
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.hero{background:linear-gradient(0deg,#03181ee6,transparent 58%),url("assets/panorama.png") center 52%/cover;color:#fff8e6;display:flex;align-items:center;justify-content:end;flex-direction:column;text-align:center;padding:32px 12px;height:clamp(335px,32vw,460px);outline:1px solid #f4d38b99;outline-offset:-9px}
+.hero{background:linear-gradient(0deg,#03181ee6,transparent 58%),var(--panorama,url("assets/ollaria-sunset.png")) center 52%/cover #183338;color:#fff8e6;display:flex;align-items:center;justify-content:end;flex-direction:column;text-align:center;padding:32px 12px;height:clamp(335px,32vw,460px);outline:1px solid #f4d38b99;outline-offset:-9px}
 h1{font-size:clamp(42px,5.6vw,82px);text-shadow:0 2px 12px #061518}
 .hero p{font:italic clamp(17px,1.5vw,23px)/1.35 Georgia,serif;margin-top:8px;text-wrap:balance}
 dl{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0;border-bottom:1px solid #cfc5b2}
@@ -37,6 +37,14 @@ h2{margin:32px 0 20px}
  .art{height:176px}
 }
 </style>
+<script>
+{
+  // Исходная панорама panorama.png изображает Агарис.
+  const panoramas = ['ollaria-sunset', 'gates', 'galtara', 'nador', 'panorama'];
+  const name = panoramas[Math.floor(Math.random() * panoramas.length)];
+  document.documentElement.style.setProperty('--panorama', `url("assets/${name}.png")`);
+}
+</script>
 </head>
 <body id="top">
 <script src="assets/navigation.js" data-page="home"></script>
