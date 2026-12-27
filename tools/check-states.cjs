@@ -4,6 +4,33 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const read = path => fs.readFileSync(path,'utf8');
 const countries = vm.runInNewContext(read('states/countries.js')+'\ncountries');
+const political=vm.runInNewContext(read('states/borders.js')+'\n'+read('states/map.js')+
+ '\n({mapCountries,signatories,routes,mapLabels,svg:politicalMap()})',{countries});
+const mapped=new Set(political.mapCountries.map(c=>c.id));
+assert.equal(mapped.size,24);
+assert.deepEqual(new Set(Object.keys(political.mapLabels)),mapped);
+assert.deepEqual(new Set(Object.keys(political.routes)),new Set([...mapped,'sagranne']));
+assert.equal(political.signatories.size,16);
+assert.deepEqual([...mapped].filter(id=>!political.signatories.has(id)).sort(),
+ ['agaris','bakria','gazarea','holta','kadana','kirriak','klavia','nuhu']);
+assert.ok(political.svg.includes('Клавия · Статус в Золотом договоре не указан'));
+for(const province of ['Придда','Эпинэ','Надор','Кэналлоа','Ноймаринен','Вараста']){
+ assert.match(political.svg,new RegExp('<text class="province" [^>]*>'+province+'</text>'));
+}
+assert.doesNotMatch(political.svg,/undefined|NaN/);
+for(const c of political.mapCountries){
+ assert.ok(political.svg.includes('href="#'+c.id+'" aria-label="'+c.name+'"'));
+ if(c.capital) assert.ok(political.svg.includes('>'+c.capital+'</text>'));
+}
+const {crestIds,crestUrl}=vm.runInNewContext(read('states/crests.js')+'\n({crestIds,crestUrl})');
+assert.equal(crestIds.size,countries.filter(c=>c.arms||c.emblem).length);
+for(const c of countries.filter(c=>c.arms||c.emblem)){
+ assert.equal(crestIds.get(c.name),c.id);
+ for(const full of [false,true]){
+  const file='states/'+crestUrl(c.id,full);
+  assert.ok(fs.existsSync(file),file);
+ }
+}
 const books = vm.runInNewContext(read('assets/books.js')+'\nbooks');
 const rows = require('../data/subchapters.json');
 const places = countries.flatMap(c=>c.places || []);
@@ -30,6 +57,22 @@ books.forEach((book,index)=>{
  });
 });
 assert.equal(i,rows.length);
+const sceneIds=new Set(rows.map(r=>r.id));
+const people=vm.runInNewContext(read('characters/people.js')+'\npeople');
+const names=new Map(people.map(p=>[p.id,p.name]));
+const stateIds=new Set(countries.map(c=>c.id));
+assert.equal(stateIds.size,countries.length);
+for(const state of countries){
+ for(const id of Object.keys(state.mentions || {})) assert(names.has(Number(id)),state.name+' / '+id);
+ for(const id of state.related) assert(stateIds.has(id)&&state.id!==id,state.name+' / '+id);
+ for(const [,,,,id] of state.power || []) assert(sceneIds.has(id),state.name+' / '+id);
+ assert(state.timeline.length && state.people.length,state.name);
+ for(const [,,,links] of state.timeline){
+  assert(links.length,state.name);
+  for(const [id] of links) assert(sceneIds.has(id),state.name+' / '+id);
+ }
+ for(const [id,name] of state.people) assert.equal(names.get(id),name,state.name+' / '+id);
+}
 const kadana=countries.find(c=>c.id==='kadana');
 const scenes=rows.filter(r=>r.book===6 && kadana.places.includes(r.location));
 assert.equal(scenes.length,31);

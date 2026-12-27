@@ -2,7 +2,6 @@ const get=id=>document.getElementById(id);
 const directory=get('results'), dialog=get('profile');
 const byId=new Map(people.map(person=>[person.id,person]));
 const sections=[...new Set(people.map(person=>person.group))];
-const countries=new Set(['Дриксен','Гаунау','Кагета','Фельп','Бордон','Гайифа','Ургот','Алат']);
 const talig=sections.slice(0,sections.indexOf('Дриксен'));
 const count=items=>items.length+Number(items.some(p=>p.id===69));
 const hash=p=>'#person-'+p.id;
@@ -136,10 +135,11 @@ function devices(p){
   a.append(img,'Герб · '+arms.name);
   box.append(a);
  }
- if(countries.has(p.group)){
-  const img=new Image(),label=el('span');
-  img.src='crests/'+p.group+'.png';
-  img.alt='Герб государства';
+ const id=crestIds.get(p.group);
+ if(id && id!=='talig'){
+  const img=new Image(),label=link('','../states/index.html#'+id);
+  img.src=crestUrl(id);
+  img.alt='';
   label.append(img,p.group);
   box.append(label);
  }

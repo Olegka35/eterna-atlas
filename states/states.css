@@ -1,15 +1,60 @@
-header{
- background:linear-gradient(95deg,#08282df5,#102f35bd 48%,#102f3526),url(../assets/map.jpg) center 51%/cover;
- padding:clamp(36px,5vw,72px) 6%;color:#fff8e6;outline:1px solid #edcf8f99;outline-offset:-9px
-}
-header h1{font-size:clamp(36px,4.6vw,70px);max-width:15ch;text-wrap:balance}
-header p{font:italic 20px/1.4 Georgia,serif;margin-top:16px;max-width:36ch}
+header{border-top:1px solid #cfc5b2;padding:24px 0 18px}
+header h1{font-size:clamp(36px,4.6vw,66px);text-wrap:balance}
+header p{font:italic 19px/1.4 Georgia,serif;margin-top:10px}
+.map-tools,.map-tools div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.map-tools{justify-content:space-between;padding:10px 14px;background:#123b40;color:#fff8ea;font-size:15px}
+.map-tools button{border:1px solid #ffffff77;border-radius:4px;padding:0 10px;min-height:36px;text-decoration:none}
+.map-tools button:is(:hover,[aria-pressed=true]){background:#fff7e5;color:#153e43}
+.map-tools button:disabled{opacity:.45;cursor:default}
+.map-tools button:is([data-action=in],[data-action=out]){font-size:22px;width:38px}
+.map-tools label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.map-tools input{accent-color:#ebc15b;width:20px;height:20px;margin:0}
+.map-window{width:100%;aspect-ratio:1650/1310;overflow:auto;user-select:none;background:#d6e8e6;position:relative}
+.political{display:block;max-width:none;height:auto;cursor:grab}
+.political a{cursor:pointer;outline:none}
+.land path,.mountains{stroke:#534537;stroke-width:1.7;stroke-linejoin:round}
+.mountains{fill:#c9bca3}
+.islands{fill:#becfc4;stroke:#839c93;stroke-width:1.2}
+.treaty .islands{fill:#b7babc}
+.treaty .signed path,.gold-key i:first-child{fill:#edc054;background:#edc054}
+.treaty .other path,.treaty .mountains,.gold-key i+i{fill:#b7babc;background:#b7babc}
+.land:is(.active,:focus-visible) path{stroke:#132f37;stroke-width:5;filter:brightness(1.12)}
+.seas{font:italic 22px Georgia,serif;letter-spacing:4px;fill:#446d74;text-anchor:middle}
+.names{font:20px Georgia,serif;fill:#20272a}
+.names text{paint-order:stroke;stroke:#fff9e9;stroke-opacity:.86;stroke-width:4px;stroke-linejoin:round}
+.names .nation{font-weight:bold;letter-spacing:.055em;text-transform:uppercase}
+.names .province{font-style:italic;text-anchor:middle;letter-spacing:2px}
+.names .active text{fill:#620f0f;stroke-width:6px}
+.names .seat{fill:#fffbec;stroke:#23272c;stroke-width:2}
+.names .leader{stroke:#36474a;stroke-width:1.6;fill:none}
+.map-key,.gold-key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-key{justify-content:space-between;padding:12px 0;font-size:15px}
+.gold-key i{width:18px;height:18px;border:1px solid #776c5a}
+.gold-key i+i{margin-left:10px}
+.map-window:not(.treaty)+.map-key .gold-key,.treaty+.map-key .normal-key{display:none}
+.map-source summary{font-size:18px}
+.map-source p{margin-bottom:8px}
+.brief{max-width:720px;margin:32px auto;font:21px/1.55 Georgia,serif}
+.brief p{margin:18px 0}
+.brief p:last-child{font:15px/1.6 system-ui,sans-serif}
 h1:focus{outline:none}
 .grid{margin-top:28px;gap:16px}
 .card,.title{display:flex;align-items:center;gap:clamp(14px,1.6vw,26px)}
 .card{background:#fffdf7;border:1px solid #dcd3c1;padding:24px 5%;text-decoration:none;position:relative}
 .card:after{content:'↗';position:absolute;top:8px;right:12px;color:#946a2a}
 .card:hover,.card:focus-visible{border-color:var(--ink);background:#f5efdf}
+.crest{display:block;width:clamp(74px,8vw,122px);aspect-ratio:1;mix-blend-mode:multiply}
+.title .crest{width:clamp(82px,13vw,170px)}
+.title .enlarge{cursor:zoom-in;padding:0}
+.enlarge:hover{filter:drop-shadow(0 3px 4px #62341044)}
+.title dialog{width:min(86vw,680px);padding:14px;color:inherit;border:1px solid #b38b46}
+dialog::backdrop{background:#08282dcc}
+dialog form{display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog img{display:block;width:min(100%,68vh);aspect-ratio:1;margin:10px auto}
+@media(max-width:420px){
+ article .title h1{font-size:clamp(31px,9vw,38px)}
+ .grid .card h2{font-size:26px}
+}
 .seal{
  flex:none;display:grid;place-items:center;width:1.9em;aspect-ratio:1;border-radius:50%;
  font:clamp(30px,3vw,46px) Georgia,serif;color:#ffebbe;background:var(--ink);
@@ -53,6 +98,35 @@ dt:first-child{margin-top:0}
 .council{margin-top:8px}
 .council li{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 0;border-top:1px solid #dcd3c1}
 .council span{color:#495953}
+.power{grid-column:1/-1;min-width:0}
+.power table{width:100%;table-layout:fixed;border-collapse:collapse;margin:18px 0;background:#fffdf7}
+.power th,.power td{text-align:left;padding:14px 16px;border-bottom:1px solid #dcd3c1}
+.power thead{color:#fffaf0;background:#19363b}
+.power thead th:first-child{width:28%}
+.power thead th:nth-child(3){width:30%}
+.power thead th:last-child{width:18%;background:var(--ink)}
+.power tbody th{font-weight:500}
+.power tbody a{text-decoration-color:#b38b46}
+.power tbody tr:nth-child(even){background:#f0ebde80}
+.power .rakan{color:var(--ink);background:#842d3b0d;font-weight:600}
+.power .empty{color:#887e6a}
+.power tbody span{display:block;font-size:14px;margin-top:4px;font-weight:400}
+.power td span{color:#495953}
+#power-notes{font-size:15px;color:#495953;max-width:98ch}
+#power-notes p+p{margin-top:8px}
+.power+.story h2:first-child{margin-top:6px}
+@media(max-width:940px){
+ .power th,.power td{padding:10px 8px;font-size:14px}
+}
+@media(max-width:760px){
+ .power table,.power tbody,.power tr,.power tbody th,.power td{display:block}
+ .power thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .power tr{border-bottom:1px solid #b38b46;padding-bottom:8px}
+ .power tbody th{background:#19363b;color:#fffaf0;font-size:15px;padding:10px 12px}
+ .power td{border:none;padding:6px 12px;font-size:16px}
+ .power td:before{content:attr(data-label);display:block;font-size:13px;color:#665339;font-weight:600}
+ .power .empty{display:none}
+}
 @media(max-width:1060px){
  .houses{flex-direction:column;gap:12px}
  .houses li{display:flex;gap:12px;align-items:center}
@@ -69,10 +143,6 @@ section p{margin-bottom:18px}
 select{display:block;max-width:100%;margin:5px 0 18px;padding:8px;font:inherit;color:inherit;background:#fffdf7;border:1px solid #aa9979}
 details{border-top:1px solid #cfc5b2}
 summary{cursor:pointer;font:22px Georgia,serif;padding:15px 0}
-.history{margin-top:26px;border-bottom:1px solid #cfc5b2}
-.history p+p{margin-top:16px}
-.history h2{margin-top:6px}
-.history a{display:inline-block;margin:6px 0 20px;font-size:15px}
 .scene{justify-content:space-between;padding:12px 8px}
 .scene:nth-child(even){background:#f0ebde}
 button{color:inherit;background:none;border:none;font:inherit;cursor:pointer;text-decoration:underline}
@@ -83,5 +153,7 @@ button{color:inherit;background:none;border:none;font:inherit;cursor:pointer;tex
  .story p{font-size:18px}
  .card{padding:18px 5%}
  .scene{flex-direction:column;gap:6px}
- header{background-image:linear-gradient(#08282dbb,#08282dd9),url(../assets/map.jpg)}
+ .map-tools{font-size:14px;padding:10px;gap:10px}
+ .map-tools div{gap:5px}
+ .map-tools button{padding:0 7px}
 }
