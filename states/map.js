@@ -126,7 +126,7 @@ function politicalMap(){
 const mapView={zoom:1,x:0.5,y:0.5,treaty:false};
 function countryMap(){
  return `<div class="map-tools">
-  <label><input type="checkbox" id="treaty" ${mapView.treaty?'checked':''}>Страны Золотого договора</label>
+  <label><input type="checkbox" id="treaty" ${mapView.treaty?'checked':''}>Государства Золотого договора</label>
   <div>
    <button type="button" data-action="out" aria-label="Уменьшить карту">−</button>
    <button type="button" data-action="in" aria-label="Увеличить карту">+</button>
