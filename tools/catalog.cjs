@@ -1,9 +1,22 @@
-// Run with node tools/catalog.cjs after changing the map or the chapter data.
+// Run node tools/catalog.cjs after changing the map, chapters or POV character IDs.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 process.chdir(require('node:path').resolve(__dirname,'..'));
 const read=file=>fs.readFileSync(file,'utf8');
 const map=JSON.parse(read('maps/index.html').split('type="application/json">')[1].split('</script>')[0]);
 const exportData=JSON.parse(read('data/atlas.json'));
+assert.deepEqual(map.people,exportData.people);
+const people=require('node:vm').runInNewContext(read('characters/people.js')+'\npeople');
+const povIndex={};
+const specialLinks=new Map([['Туххуп',null],['Найери','../abvenii/index.html#nayeri']]);
+for(const [key,[name,color]] of Object.entries(map.people)){
+ if(specialLinks.has(name)){
+  povIndex[key]={color,href:specialLinks.get(name)};
+  continue;
+ }
+ const person=people.find(p=>(p.povName||p.name)===name);
+ assert(person,'Нет карточки для '+name);
+ povIndex[key]={color,href:'../characters/index.html#person-'+person.id};
+}
 const rows=JSON.parse(read('data/subchapters.json'));
 const ids=new Set(),places=new Set(),povs=new Set();
 let n=0;
@@ -24,6 +37,6 @@ const books=map.volumes.map((b,i)=>{
 });
 assert.equal(n,rows.length);
 const stats=[books.length,n,povs.size,places.size];
-for(const [file,data] of Object.entries({stats,books})){
+for(const [file,data] of Object.entries({stats,books,povIndex})){
  fs.writeFileSync('assets/'+file+'.js','// node tools/catalog.cjs\nconst '+file+' = '+JSON.stringify(data)+';\n');
 }

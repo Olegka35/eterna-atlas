@@ -24,7 +24,19 @@
 @media(max-width:1100px){#volumes{grid-template-columns:1fr;gap:12px}}
 header{margin:30px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header a{color:#115761}
-#counts{font-size:15px;margin-bottom:12px}
+#counts{display:flex;align-items:center;gap:16px;font-size:15px;margin:10px 0;flex-wrap:wrap}
+#reset{font:inherit;color:#115761;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:12px 24px;align-items:start}
+#filters table{border-collapse:collapse;width:100%;font-size:15px;background:#fffdf7}
+#filters th{background:#f1e9da;font-size:13px;text-align:left}
+#filters :is(th,td){padding:6px 8px;border-bottom:1px solid #ded6c7}
+#filters :is(th,td):last-child{text-align:right;font-variant-numeric:tabular-nums;width:1%}
+#filters td:first-child{width:40px;padding:0}
+#filters label{display:grid;place-items:center;min-height:44px;cursor:pointer}
+#filters input{width:18px;height:18px;accent-color:#115761;cursor:pointer}
+#filters tr:has(:checked){background:#e2eeea}
+a.pov:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+a.pov:focus-visible{outline:2px solid #115761;outline-offset:3px}
 h3{margin:30px 0 12px}
 .row{display:grid;grid-template-columns:1fr 2fr 3fr;gap:12px;padding:10px 6px;border-bottom:1px solid #dcd5c7;scroll-margin-top:12px}
 .row:target,tr:target{background:#f9e6ae}
@@ -32,15 +44,30 @@ h3{margin:30px 0 12px}
 .chapters{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;table-layout:fixed}
 .chapters th,.chapters td{padding:12px 10px;text-align:left;vertical-align:top}
 .chapters thead th{font:600 13px system-ui;color:#586965}
-.chapters thead th:nth-child(-n+2){width:10%}
-.chapters thead th:nth-child(3),.chapters thead th:nth-child(4){width:15%}
-.chapters thead th:nth-child(5){width:18%}
+@media(min-width:961px){
+ .chapters thead th:first-child{width:96px}
+ .chapters thead th:nth-child(2){width:78px}
+ .chapters thead th:nth-child(2),.chapters tbody td:first-of-type{text-align:center;padding-inline:4px}
+ .chapters thead th:nth-child(3){width:min(15vw,170px)}
+ .chapters thead th:nth-child(4){width:min(13vw,150px)}
+ .chapters thead th:nth-child(5){width:min(16vw,190px)}
+}
 .chapters tbody{background:#fffdf7}
 .chapters tbody tr:first-child>*{border-top:2px solid #b69868}
 .chapters tbody tr+tr td{border-top:1px solid #e6dfd0}
 .chapters tbody th{background:#f1e9da;color:#802331;font:20px Georgia,serif}
 .chapters a{color:#115761}
+:is(#filters,#entries) .pov{
+ display:inline-block;max-width:100%;padding:5px 6px;border-left:4px solid var(--pov);
+ border-radius:4px 8px 8px 4px;box-shadow:0 0 0 1px #19363b26;
+ background:color-mix(in srgb,var(--pov) 13%,white);color:#19363b;
+ font:600 14px/1.35 system-ui,sans-serif;text-decoration-line:none;text-wrap:balance;
+}
+:is(#filters,#entries) a.pov:is(:hover,:focus-visible){
+ background:color-mix(in srgb,var(--pov) 22%,white);text-decoration-line:underline;
+}
 .chapters tr{scroll-margin-top:12px}
+.epilogue{padding:14px 16px;background:#fffdf7;border-top:2px solid #b69868;font-size:15px}
 .date{color:#52605b;background:#f6f2e8}
 @media(max-width:960px){
  .chapters,.chapters tbody{display:block}
@@ -69,13 +96,22 @@ h3{margin:30px 0 12px}
  <div class="lead"><h1>Книги</h1><p>Выберите роман. Номер подглавы даёт ссылку на неё, название локации открывает карту с выбранными частью и POV.</p></div>
  <nav id="volumes" aria-label="Романы"></nav>
  <header><h2></h2><a id="map">Весь роман на карте →</a></header>
- <p id="counts"></p>
+ <p>Отметьте один или несколько POV, чтобы отобрать подглавы.</p>
+ <div id="counts"><span role="status"></span><button id="reset" hidden>Показать все</button></div>
+ <div id="filters"></div>
  <div id="entries"></div>
 </main>
 <footer><span>Книги I–VI · В порядке чтения</span><a href="#volumes">К выбору книги ↑</a></footer>
 <script src="../assets/books.js"></script>
+<script src="../assets/povIndex.js"></script>
 <script src="book1.js"></script>
+<script src="book2.js"></script>
+<script src="book3.js"></script>
+<script src="book4.js"></script>
+<script src="book5.js"></script>
+<script src="book6.js"></script>
 <script>
+const bookDetails=[{chapterDates,summaries},book2Details,book3Details,book4Details,book5Details,book6Details];
 const volumes=document.querySelector('#volumes'), entries=document.querySelector('#entries');
 function link(href,text){
  const a=document.createElement('a');
@@ -110,8 +146,97 @@ function chapterTable(title){
  return table;
 }
 let current=-1;
+const filters=document.querySelector('#filters'),reset=document.querySelector('#reset');
+function povLabel(key,name){
+ const {href,color}=povIndex[key];
+ const label=href?link(href,name):element('span',name);
+ label.className='pov';
+ label.style.setProperty('--pov',color);
+ return label;
+}
+function renderFilters(book){
+ const counts=new Map();
+ for(const row of book.entries){
+  const key=row[8];
+  if(!counts.has(key))counts.set(key,{key,name:row[5],count:0});
+  counts.get(key).count++;
+ }
+ filters.replaceChildren();
+ const sorted=[...counts.values()].sort((a,b)=>b.count-a.count);
+ // Разделяем длинный список на равные по высоте таблицы.
+ const size=Math.ceil(sorted.length/Math.min(3,Math.ceil(sorted.length/5)));
+ let body;
+ sorted.forEach(({key,name,count},i)=>{
+  if(i%size===0){
+   const table=element('table');
+   const head=table.createTHead().insertRow();
+   const title=element('th','POV');title.colSpan=2;
+   head.append(title,element('th','Подглав'));
+   body=table.createTBody();filters.append(table);
+  }
+  const row=body.insertRow(),label=element('label'),box=element('input');
+  box.type='checkbox';box.value=key;box.setAttribute('aria-label',name);
+  label.append(box);row.insertCell().append(label);
+  row.insertCell().append(povLabel(key,name));
+  row.insertCell().textContent=count;
+ });
+}
+function renderEntries(){
+  const i=current,book=books[i],base='../maps/index.html#book='+(i+1);
+  const details=bookDetails[i];
+  const selected=new Set([...filters.querySelectorAll(':checked')].map(box=>box.value));
+  const rows=selected.size?book.entries.filter(row=>selected.has(row[8])):book.entries;
+  reset.hidden=!selected.size;
+  document.querySelector('#counts span').textContent='Показано подглав — '+rows.length+' из '+book.entries.length;
+  entries.replaceChildren();
+  let prev=-1,table,group,lastChapter;
+  for(const [id,part,title,chapter,section,pov,locationName,place,key] of rows){
+   if(part!==prev){
+    const h=document.createElement('h3');h.textContent=title;entries.append(h);prev=part;
+    if(details){table=chapterTable(title);entries.append(table);lastChapter=null}
+   }
+   const mapLink=link(base+'&part='+part+'&pov='+encodeURIComponent(key)+'&place='+place,locationName+' ↗');
+   if(details){
+    const first=chapter!==lastChapter;
+    if(first){group=table.createTBody();lastChapter=chapter}
+    const row=group.insertRow();row.id=id;
+    if(first){
+     const th=element('th',chapter?'Глава '+chapter:'Пролог');th.scope='rowgroup';th.rowSpan=0;row.append(th);
+    }
+    row.insertCell().append(link('#'+id,'§ '+section));
+    row.insertCell().append(povLabel(key,pov));
+    row.insertCell().append(mapLink);
+    if(first){
+     const date=row.insertCell();date.className='date';date.rowSpan=0;
+     date.textContent=details.chapterDates[part][chapter];
+    }
+    row.insertCell().textContent=details.summaries[id];
+    continue;
+   }
+   const row=document.createElement('div');row.className='row';row.id=id;
+   const number=(chapter?'Гл. '+chapter+' · ':'')+'§ '+section;
+   row.append(link('#'+id,number),key==='N'?povLabel(key,pov):pov,mapLink);
+   entries.append(row);
+  }
+  if(details?.epilogue&&!selected.size){
+   const text=element('p',details.epilogue);
+   text.className='epilogue';
+   entries.append(element('h3','Эпилог'),text);
+  }
+}
+function clearFilters(){
+ for(const box of filters.querySelectorAll(':checked'))box.checked=false;
+ renderEntries();
+}
+filters.onchange=renderEntries;
+reset.onclick=clearFilters;
 function render(){
- const hash=decodeURI(location.hash.slice(1));
+ let hash=decodeURI(location.hash.slice(1));
+ // Старые закладки на две подглавы с повторным номером в «Лике победы».
+ if(/^03-02-11-2[аб]$/.test(hash)){
+  hash=hash.endsWith('а')?'03-02-11-02':'03-02-11-03';
+  location.replace('#'+hash);
+ }
  if(hash==='volumes'&&current>=0)return;
  const index=books.findIndex((b,i)=>hash==='book-'+(i+1)||b.entries.some(e=>e[0]===hash));
  const i=Math.max(0,index);
@@ -121,42 +246,12 @@ function render(){
   volumes.querySelectorAll('a').forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   document.querySelector('header h2').textContent=book.title;
   document.querySelector('#map').href=base;
-  const counts=new Map();
-  entries.replaceChildren();
-  let prev=-1,table,group,lastChapter;
-  for(const [id,part,title,chapter,section,pov,locationName,place,key] of book.entries){
-   counts.set(pov,(counts.get(pov)||0)+1);
-   if(part!==prev){
-    const h=document.createElement('h3');h.textContent=title;entries.append(h);prev=part;
-    if(i===0){table=chapterTable(title);entries.append(table);lastChapter=null}
-   }
-   const mapLink=link(base+'&part='+part+'&pov='+encodeURIComponent(key)+'&place='+place,locationName+' ↗');
-   if(i===0){
-    const first=chapter!==lastChapter;
-    if(first){group=table.createTBody();lastChapter=chapter}
-    const row=group.insertRow();row.id=id;
-    if(first){
-     const th=element('th','Глава '+chapter);th.scope='rowgroup';th.rowSpan=0;row.append(th);
-    }
-    row.insertCell().append(link('#'+id,'§ '+section));
-    row.insertCell().textContent=pov;
-    row.insertCell().append(mapLink);
-    if(first){
-     const date=row.insertCell();date.className='date';date.rowSpan=0;
-     date.textContent=chapterDates[part][chapter];
-    }
-    row.insertCell().textContent=summaries[id];
-    continue;
-   }
-   const row=document.createElement('div');row.className='row';row.id=id;
-   const number=(chapter?'Гл. '+chapter+' · ':'')+'§ '+section;
-   row.append(link('#'+id,number),document.createTextNode(pov),mapLink);
-   entries.append(row);
-  }
-  document.querySelector('#counts').textContent='Подглав — '+book.entries.length+'. '+[...counts].sort((a,b)=>b[1]-a[1]).map(([name,n])=>name+' — '+n).join(' · ');
+  renderFilters(book);
+  renderEntries();
+ }else if(index>=0&&!hash.startsWith('book-')&&!document.getElementById(hash)){
+  clearFilters();
  }
- if(hash.startsWith('book-'))document.querySelector('header h2').scrollIntoView();
- else if(index>=0)document.getElementById(hash).scrollIntoView();
+ if(index>=0&&!hash.startsWith('book-'))document.getElementById(hash).scrollIntoView();
 }
 window.addEventListener('hashchange',render);
 render();

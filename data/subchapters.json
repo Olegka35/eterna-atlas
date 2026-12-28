@@ -5536,13 +5536,13 @@
     "approximate": false
   },
   {
-    "id": "03-02-11-2а",
+    "id": "03-02-11-02",
     "book": 3,
     "title": "Лик победы",
     "part": 2,
     "partTitle": "Папесса",
     "chapter": 11,
-    "section": "2а",
+    "section": "2",
     "pov": "Луиджи Джильди",
     "location": "Фельп",
     "coordinates": [
@@ -5552,13 +5552,13 @@
     "approximate": false
   },
   {
-    "id": "03-02-11-2б",
+    "id": "03-02-11-03",
     "book": 3,
     "title": "Лик победы",
     "part": 2,
     "partTitle": "Папесса",
     "chapter": 11,
-    "section": "2б",
+    "section": "3",
     "pov": "Марсель Валме",
     "location": "Фельп",
     "coordinates": [
