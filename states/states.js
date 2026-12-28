@@ -121,6 +121,93 @@ function source([id,label]){
  return `<a href="../library/index.html#${id}" title="${sceneTitles.get(id)}">${label} ↗</a>`;
 }
 
+function houseFamily(house,years){
+ const person=(name,label=name)=>`<b>${label}</b>${years[name]?`<em>${years[name]}</em>`:''}`;
+ function branch({name,label,role,spouse,house:origin,marriage,children}){
+  const ruler=name===house.head;
+  return `<li>
+   <div class="kin-person${ruler?' kin-ruler':''}">
+    ${person(name,label)}
+    ${ruler||role?`<small>${ruler?house.title:role}</small>`:''}
+    ${spouse?`<div class="kin-spouse"><i aria-label="в браке с">×</i>${person(spouse)}
+     ${origin||marriage?`<small>${origin?'из дома '+origin:marriage}</small>`:''}</div>`:''}
+   </div>
+   ${children?`<ul class="kin-children" aria-label="Дети">${children.map(branch).join('')}</ul>`:''}
+  </li>`;
+ }
+ return `<div class="kin-tree ${house.id}">
+  <ul aria-label="Родословная дома ${house.name}">${house.family.map(branch).join('')}</ul>
+  ${house.note?`<div class="kin-notes">${house.note}</div>`:''}
+ </div>`;
+}
+
+function greatHouseTable(houses,years){
+ const columns=['Дом и герб','Глава дома','Семья и родственные связи','Орден'];
+ const orders=countries.find(c=>c.id==='agaris').orders;
+ return `<div class="power great-houses">
+  <h2 id="great-houses-heading">Три Великих Дома Дриксен</h2>
+  <p>На великом гербе кесарии лебедь представляет правящий дом, а два скрещённых меча — герцогов Штарквинд и Фельсенбург. Оба носят титул «брат кесаря». Родных братьев кесаря называют «младшими братьями государя».</p>
+  <p class="kin-key">Цветом герба выделен глава дома. Знак × обозначает брак. Каждое следующее поколение показано с отступом вправо. Годы указаны по Кругу Скал.</p>
+  <dialog class="house-preview" aria-labelledby="house-caption">
+   <form method="dialog"><strong id="house-caption"></strong><button>Закрыть ×</button></form>
+   <img alt=""><p></p>
+  </dialog>
+  <table aria-labelledby="great-houses-heading">
+   <thead><tr>${columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+   <tbody>${houses.map(house=>{
+    const {id,name,arms,title,head,order}=house;
+    const [,sign]=orders.find(([title])=>title===order);
+    return `<tr>
+     <th scope="row"><button type="button" class="enlarge house-crest" aria-label="Увеличить герб дома ${name}" aria-haspopup="dialog"><img src="${crestUrl(id)}" alt=""></button><div>${name}<span>${arms}</span></div></th>
+     <td data-label="${columns[1]}">${title} ${head}<br><span>${years[head]}</span></td>
+     <td data-label="${columns[2]}">${houseFamily(house,years)}</td>
+     <td data-label="${columns[3]}"><a href="#agaris" class="house-order"><img src="${orderFigures[sign]}" alt="">${order}</a></td>
+    </tr>`;
+   }).join('')}</tbody>
+  </table>
+  <p>Через Элизу и Шарлотту все три дома сходятся в родословной <a href="../characters/index.html#person-80">Руперта Фельсенбурга</a>. Герцогиня Элиза — его бабушка по матери, Иоганн — дядя, а кесарь Готфрид — брат бабушки.</p>
+  <div class="links">${source(['06-07-01-02','Руперт вспоминает мать'])}
+   ${source(['06-09-01-01','Письмо герцогини Элизы'])}
+   ${source(['06-11-01-02','Хайнрих о правах Иоганна'])}</div>
+  <h3>Коронный совет</h3>
+  <p>Первоначально важнейшие дела решал Совет Троих и Семнадцати, куда наряду с кесарем и двумя герцогами входили семнадцать великих баронов. Со временем бо́льшая часть полномочий перешла к троим главам домов — Коронному совету. После Двадцатилетней войны в нём получили совещательный голос и высшие сановники.</p>
+  <p class="house-sources">В «Лике Победы» год рождения Ольгерда — 394-й, в родословной из «Заката» — 394-й или 395-й. Год рождения Мартина неизвестен. Многоточие означает, что на момент описываемых событий человек жив.</p>
+  <p class="house-sources">О титулах и советах см. «Шар судеб», примечания 24 и 27. Родственные связи и рисунки щитов взяты из родословных в приложении к «Закату». Цвета гербов Штарквиндов и Фельсенбургов подобраны для атласа. В последнем столбце указаны ордена, которым дома традиционно отдавали предпочтение.</p>
+ </div>`;
+}
+
+function orderTable(orders){
+ const columns=['Орден и знак','Основатель','Чем ведал орден','Магнусы в годы действия книг'];
+ function magnus([name,dead,id]){
+  const person=id?`<a href="../characters/index.html#person-${id}">${name}</a>`:name;
+  return dead?`<s>${person}</s>`:person;
+ }
+ return `<div class="power orders">
+  <h2 id="orders-heading">Семь эсператистских орденов</h2>
+  <p>Все семь орденов равны. Их перечисляют по кругу, начиная с ордена действующего Эсперадора. При Адриане первой называли Славу, при Юннии — Милосердие.</p>
+  <p id="orders-key">Стрелка показывает смену магнусов. Зачёркнуты те, кто умер или погиб к событиям «Заката».</p>
+  <dialog class="order-preview" aria-labelledby="order-caption">
+   <form method="dialog"><strong id="order-caption"></strong><button>Закрыть ×</button></form>
+   <img alt="">
+  </dialog>
+  <table aria-labelledby="orders-heading" aria-describedby="orders-key">
+   <thead><tr>${columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+   <tbody>${orders.map(([name,sign,founder,work,heads,note])=>`<tr>
+    <th scope="row"><div class="order-name">${orderIcon(sign)}<div>${name}<span>${sign} со свечой</span></div></div></th>
+    <td data-label="${columns[1]}">Святой ${founder}</td>
+    <td data-label="${columns[2]}">${work}</td>
+    <td data-label="${columns[3]}">${heads.map(magnus).join(' → ')}${note?`<span>${note}</span>`:''}</td>
+   </tr>`).join('')}</tbody>
+  </table>
+  <p>Из семи магнусов, возглавлявших ордена при падении Агариса, уцелел только <a href="../characters/index.html#person-106">Аристид</a>. Он вывел «львов» из города, а когда попытался разделить участь конклава, мориски его отпустили.</p>
+  <div class="links">${source(['01-03-05-02','Шествие магнусов'])}
+   ${source(['03-02-08-02','Смена магнуса Истины'])}
+   ${source(['06-01-03-02','Гибель конклава'])}
+   ${source(['06-01-03-03','Аристид и Тергэллах'])}</div>
+  <p class="order-sources">Об основателях, символах и порядке орденов см. «От войны до войны», приложение «Религия Ожидания». О распределении наук см. «Из глубин», очерк «Наука и образование в Талиге».</p>
+ </div>`;
+}
+
 function regencyCouncil(c){
  return `<h2>Регентский совет Катарины</h2>
   <p>7-го дня Весенних Ветров королева объявила состав совета. Алва и Ноймаринен находились вдали от столицы. Для управления городом Катарина расширила совет, включив в него тех, кто оставался в Олларии.</p>
@@ -154,8 +241,10 @@ function article(c){
   <div class="story">
    <p class="intro">${c.intro}</p><p>${c.text}</p>
    ${successionChart(c.succession)}
+   ${c.greatHouses?`</div>${greatHouseTable(c.greatHouses,c.lifeYears)}<div class="story">`:''}
    ${reign(c)}
    ${(c.sections||[]).map(([title,text])=>`<h2>${title}</h2><p>${text}</p>`).join('')}
+   ${c.orders?`</div>${orderTable(c.orders)}<div class="story">`:''}
    ${c.power?`</div>${powerTable(c.power)}<div class="story">${regencyCouncil(c)}`:''}
    ${c.people?`<h2>Персонажи</h2><div class="links">${c.people.map(([id,name])=>`<a href="../characters/index.html#person-${id}">${name} ↗</a>`).join('')}
    ${c.id==='talig'?'<a href="../heraldry/index.html">Дворянство Талига ↗</a>':''}</div>`:''}
@@ -172,7 +261,7 @@ function linkMentions(mentions){
  const forms=[...ids.keys()].sort((a,b)=>b.length-a.length)
   .map(name=>name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
  const pattern=new RegExp('(?<![\\p{L}-])(?:'+forms.join('|')+')(?![\\p{L}-])','gu');
- for(const node of main.querySelectorAll('.power td,.power th span,#power-notes p,.periods p,.periods strong,.dynasty li,.story>p,.timeline p')){
+ for(const node of main.querySelectorAll('.power:not(.orders) td,.kin-person b,.kin-person small,.kin-notes,.orders td:nth-child(3),.power th span,#power-notes p,.periods p,.periods strong,.dynasty li,.story>p,.timeline p,.timeline h3')){
   for(const child of [...node.childNodes]){
    if(child.nodeType!==Node.TEXT_NODE) continue;
    const text=child.data, parts=[];
@@ -196,13 +285,25 @@ function render(){
  document.title = (c ? c.title+' '+c.name : heading)+' · Атлас Кэртианы';
  main.innerHTML = c ? (c.brief?briefArticle(c):article(c)) : gallery();
  unmountMap=c?null:mountMap();
- const dialog=main.querySelector('dialog');
- if(dialog){
-  main.querySelector('.enlarge').onclick=()=>{
-   dialog.querySelector('img').src=crestUrl(c.id,true);
+ for(const dialog of main.querySelectorAll('dialog')){
+  dialog.onclick=e=>{if(e.target===dialog) dialog.close()};
+ }
+ for(const button of main.querySelectorAll('.enlarge')){
+  button.onclick=()=>{
+   const order=button.classList.contains('order-icon');
+   const house=button.classList.contains('house-crest')?c.greatHouses[button.closest('tr').sectionRowIndex]:null;
+   const dialog=main.querySelector(order?'.order-preview':house?'.house-preview':'.title dialog');
+   if(order){
+    const [name,sign]=c.orders[button.closest('tr').sectionRowIndex];
+    dialog.querySelector('strong').textContent=name+' · '+sign+' со свечой';
+   }
+   if(house){
+    dialog.querySelector('strong').textContent='Дом '+house.name;
+    dialog.querySelector('p').textContent=house.arms;
+   }
+   dialog.querySelector('img').src=order?button.querySelector('img').src:crestUrl(house?.id||c.id,true);
    dialog.showModal();
   };
-  dialog.onclick=e=>{if(e.target===dialog) dialog.close()};
  }
  if(c?.mentions) linkMentions(c.mentions);
  const select=main.querySelector('select');

@@ -45,9 +45,11 @@ h1:focus{outline:none}
 .card:hover,.card:focus-visible{border-color:var(--ink);background:#f5efdf}
 .crest{display:block;width:clamp(74px,8vw,122px);aspect-ratio:1;mix-blend-mode:multiply}
 .title .crest{width:clamp(82px,13vw,170px)}
-.title .enlarge{cursor:zoom-in;padding:0}
+.enlarge{cursor:zoom-in;padding:0}
 .enlarge:hover{filter:drop-shadow(0 3px 4px #62341044)}
-.title dialog{width:min(86vw,680px);padding:14px;color:inherit;border:1px solid #b38b46}
+.title dialog,.order-preview,.house-preview{width:min(86vw,680px);padding:14px;color:inherit;border:1px solid #b38b46}
+.order-preview{max-width:460px;background:#faf8f1}
+.order-preview img{object-fit:contain;max-width:360px}
 dialog::backdrop{background:#08282dcc}
 dialog form{display:flex;align-items:center;justify-content:space-between;gap:10px}
 dialog img{display:block;width:min(100%,68vh);aspect-ratio:1;margin:10px auto}
@@ -115,6 +117,71 @@ dt:first-child{margin-top:0}
 #power-notes{font-size:15px;color:#495953;max-width:98ch}
 #power-notes p+p{margin-top:8px}
 .power+.story h2:first-child{margin-top:6px}
+.great-houses h2{margin-bottom:12px}
+.great-houses h3{margin:24px 0 8px;color:var(--ink)}
+.great-houses p{font:19px/1.55 Georgia,serif;max-width:88ch}
+.great-houses .links,.great-houses .house-sources{margin-top:12px;font:15px/1.5 system-ui,sans-serif;color:#495953}
+.great-houses th,.great-houses td{vertical-align:top;overflow-wrap:anywhere}
+.great-houses thead th:first-child{width:24%}
+.great-houses thead th:nth-child(3){width:44%}
+.great-houses thead th:last-child{width:16%}
+.great-houses tbody th{font-weight:650}
+.house-crest{display:block;width:98px;margin:0 auto 8px}
+.house-crest img{display:block;width:100%;mix-blend-mode:multiply;aspect-ratio:1}
+.house-preview form{flex-wrap:wrap}
+.house-preview p{text-align:center}
+.great-houses .kin-key{font:15px/1.5 system-ui,sans-serif;color:#495953}
+.kin-tree{--line:1px solid #b49561;--indent:clamp(12px,1.3vw,20px);font:14px/1.4 system-ui,sans-serif}
+.kin-tree.silberschwanflosse{--house:#182f50}
+.kin-tree.starkwind{--house:#006467}
+.kin-tree.felsenburg{--house:#255434}
+.kin-tree ul{margin:0;padding:0;list-style:none}
+.kin-tree li{position:relative;padding-top:5px}
+.kin-tree>ul>li:first-child{padding-top:0}
+.kin-tree .kin-children,.kin-tree.felsenburg>ul{padding-left:var(--indent);margin-left:7px}
+.kin-children>li:before,.kin-tree.felsenburg>ul>li:before{content:"";position:absolute;left:calc(-1 * var(--indent));top:0;bottom:0;border-left:var(--line)}
+.kin-children>li:after,.kin-tree.felsenburg>ul>li:after{content:"";position:absolute;left:calc(-1 * var(--indent));top:20px;width:var(--indent);border-top:var(--line)}
+.kin-children>li:last-child:before,.kin-tree.felsenburg>ul>li:last-child:before{height:20px}
+.kin-tree.felsenburg>ul>li:first-child:before{top:20px}
+.kin-person,.kin-spouse{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px}
+.kin-person{padding:5px 8px;border:1px solid #ddd1bb;border-radius:5px;background:#fffaf0}
+.kin-person em,.kin-person small{font:13px/1.35 system-ui,sans-serif;color:#495953;letter-spacing:normal;text-transform:none}
+.kin-person em{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kin-spouse{width:100%;font-size:13px}
+.kin-spouse b{font-weight:550}
+.kin-spouse i{font:17px Georgia,serif}
+.kin-ruler{background:var(--house);border-color:#b69455}
+.kin-ruler,.kin-ruler a,.kin-ruler small,.kin-ruler em{color:#fffaf0}
+.kin-notes{margin-top:10px;padding-top:7px;border-top:1px dotted #c1b299;color:#495953;font-size:14px}
+@media(max-width:760px){
+ .great-houses tbody tr th{display:flex;align-items:center;gap:12px}
+ .house-crest{margin:0;width:68px;flex:none}
+ .house-crest img{mix-blend-mode:normal;clip-path:polygon(50% 1%,81% 6%,90% 4%,90% 47%,86% 64%,79% 77%,67% 90%,50% 99%,33% 90%,21% 77%,14% 64%,10% 47%,10% 4%,19% 6%)}
+ .kin-tree{margin-top:8px}
+}
+.house-order{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
+.house-order img{width:42px;height:42px;object-fit:contain}
+@media(min-width:761px){
+ .house-order{display:flex;flex-direction:column;align-items:center}
+ .great-houses tbody th{text-align:center}
+ .great-houses thead th:last-child{text-align:center}
+}
+.orders h2{margin-bottom:12px}
+.orders h3{font-size:23px;color:var(--ink);margin:22px 0 6px}
+.orders p{font:19px/1.55 Georgia,serif;max-width:88ch}
+.orders .links,.orders #orders-key,.orders .order-sources{margin-top:12px;font:15px/1.5 system-ui,sans-serif;color:#495953}
+.order-name{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.order-icon{width:56px;flex:none}
+.order-icon img{width:100%;aspect-ratio:1;object-fit:contain;display:block;filter:drop-shadow(0 1px 1px #452a1845)}
+.orders thead th:first-child{width:23%}
+.orders thead th:nth-child(3){width:31%}
+.orders thead th:last-child{width:31%}
+.orders th,.orders td{vertical-align:top}
+.orders tbody th{font-weight:650}
+.orders s{text-decoration-color:#884a32}
+@media(min-width:761px) and (max-width:1080px){
+ .order-name{flex-direction:column;align-items:flex-start;gap:5px}
+}
 @media(max-width:940px){
  .power th,.power td{padding:10px 8px;font-size:14px}
 }

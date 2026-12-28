@@ -10,11 +10,27 @@
 
 - Агарис представлен Эсперой на белом поле. Семилучевая серебряная звезда описана в примечании 18 к «Красному на красном» и в приложении к «От войны до войны». Свеча в центре выбрана для атласа в память о храме Семи Свечей.
 
+### Великие Дома Дриксен
+
+Рисунки гербов взяты с родословных «Дом Зильбершванфлоссе» и «Дома Штарквинд и Фельсенбург» из приложения к «Закату». Лебедь без мечей соответствует родовому щиту. Цвета Штарквиндов и Фельсенбургов выбраны для атласа.
+
 ## Запросы к ImageGen
 
 Общая часть запроса и дополнения для каждого щита приведены ниже.
 
 A single, publication-quality heraldic shield for an illustrated fantasy atlas. The LAST input (Ollars shield) is a STYLE AND OUTLINE TEMPLATE ONLY. Replicate its slightly peaked upper edge, proportions, gold foliate narrow engraved rim with little corner ornaments, matching finely painted embossed relief with delicate etching, rich pigments, subtle texture. No horse, knight or dragon. Portrait of just the arms, orthographic front view, white #FFFFFF uniform background, no ground or cast shadow. Entire shield vertically centered in SQUARE frame, nearly filling height, thin white margin on all sides. No text or letters, scroll, inscription, supporters, helm, exterior crown, scenery or extra devices.
+
+### Зильбершванфлоссе
+
+The FIRST input is a genealogy page. Recreate ONLY the shield at its top center. A single regal pure silver swan with a small golden open crown resting directly on its head, facing LEFT, long curved neck, one tall uplifted wing to the right, floating on a single narrow rippling silver wave at the bottom, against a solid very dark ink navy almost black field. Absolutely no swords, no subdivisions. Let the swan fill the field gracefully.
+
+### Штарквинд
+
+The FIRST input is a genealogy page. Recreate ONLY the small shield at UPPER RIGHT. Rich sea teal field with silver waves at the bottom. Four EQUAL identical separate tall upright heraldic winged serpents in a precise horizontal row, each rearing out of its own silver wave crest. Exactly FOUR slender silver snakes in parallel S curves, all facing LEFT, each bearing one clearly visible raised small golden feathered wing behind its head. Count four heads in a row and four wings. Wave and snake form one flowing line. All four equally tall and widely spaced. No legs, no limbs, no other motif.
+
+### Фельсенбург
+
+The FIRST input is a genealogy page. Recreate ONLY the heraldic shield at BOTTOM LEFT. Plain bright ivory silver field with exactly TWO symmetrical tall full dark forest green evergreen fir trees side by side in lower two thirds of shield. Above the firs are EXACTLY FIVE separate identical six-pointed metallic gold stars: one single six-pointed star centered high at the apex and a second row of FOUR stars across the width directly below it. 1 + 4 = five visible stars. No star anywhere else. No landscape, no ground line, snow, flowers or mountains. White field behind both trees.
 
 ### Агарис
 

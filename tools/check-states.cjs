@@ -73,6 +73,38 @@ for(const state of countries){
  }
  for(const [id,name] of state.people) assert.equal(names.get(id),name,state.name+' / '+id);
 }
+const orders=countries.find(c=>c.id==='agaris').orders;
+const {greatHouses:houses,lifeYears}=countries.find(c=>c.id==='driksen');
+assert.deepEqual(Array.from(houses,row=>row.name),['Зильбершванфлоссе','Штарквинд','Фельсенбург']);
+function descendants(family){
+ return family.flatMap(member=>[member,...descendants(member.children||[])]);
+}
+const sons=houses[0].family[0].children;
+assert.ok(sons.find(p=>p.name==='Зигмунд').children.some(p=>p.name==='Бруно'));
+assert.ok(sons.find(p=>p.name==='Ольгерд Старший').children.some(p=>p.name==='Готфрид'));
+for(const {id,name,arms,head,family,order} of houses){
+ const members=descendants(family);
+ assert.ok(arms&&members.filter(person=>person.name===head).length===1,name);
+ for(const person of members){
+  assert.match(lifeYears[person.name],/^(?:\d{3}|\?)–(?:\d{3}|…)$/,person.name);
+  if(person.house) assert.ok(descendants(houses.find(h=>h.name===person.house).family)
+   .some(other=>other.name===person.spouse&&other.spouse===person.name),person.name);
+ }
+ for(const full of [false,true]) assert.ok(fs.existsSync('states/'+crestUrl(id,full)),id);
+ assert.ok(orders.some(row=>row[0]===order),name+' / '+order);
+}
+const figures=vm.runInNewContext(read('states/order-icons.js')+'\norderFigures');
+assert.deepEqual(new Set(Object.keys(figures)),new Set(orders.map(row=>row[1])));
+for(const file of Object.values(figures)) assert.ok(fs.existsSync('states/'+file),file);
+assert.equal(orders.length,7);
+for(const column of [0,1,2]) assert.equal(new Set(orders.map(row=>row[column])).size,7);
+for(const [order,,,work,heads] of orders){
+ assert.ok(work&&heads.length,order);
+ for(const [name,dead,id] of heads){
+  assert.equal(typeof dead,'boolean');
+  if(id) assert.ok(names.get(id).includes(name),name);
+ }
+}
 const kadana=countries.find(c=>c.id==='kadana');
 const scenes=rows.filter(r=>r.book===6 && kadana.places.includes(r.location));
 assert.equal(scenes.length,31);
