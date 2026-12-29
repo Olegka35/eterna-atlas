@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эории Кэртианы · Атлас Кэртианы</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="eorii.css">
+<script defer src="data.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body id="top">
+<script src="../assets/navigation.js" data-page="eorii"></script>
+<main>
+<header>
+ <div><h1>Эории Кэртианы</h1><p class="warning">Возможны спойлеры к книгам I–VI, включая сведения о происхождении героев.</p></div>
+ <div class="modes" role="group" aria-label="Версия иерархии">
+  <button aria-pressed="true">Фактическая</button><button aria-pressed="false">Общепринятая</button>
+ </div>
+</header>
+<section class="time" aria-label="Временная шкала">
+ <div id="dock" role="group" aria-label="Смена состава" hidden>
+  <button id="firstDay" aria-label="К началу шкалы" title="К началу шкалы">«</button>
+  <button id="backEvent" aria-label="Предыдущая смена состава" title="Предыдущая смена состава (←)">‹</button>
+  <button id="dockDate" aria-live="polite" aria-haspopup="dialog" title="Выбрать дату"></button>
+  <button id="forwardEvent" aria-label="Следующая смена состава" title="Следующая смена состава (→)">›</button>
+  <button id="lastDay" aria-label="К концу шкалы" title="К концу шкалы">»</button>
+  <div class="dock-modes" role="group" aria-label="Версия иерархии">
+   <button aria-pressed="true" aria-label="Фактическая" title="Фактическая">Ф<span>актическая</span></button>
+   <button aria-pressed="false" aria-label="Общепринятая" title="Общепринятая">О<span>бщепринятая</span></button>
+  </div>
+ </div>
+ <div class="controls">
+  <span class="booktitle"></span>
+  <div class="datepick"><button id="prev" aria-label="Предыдущая смена состава">‹</button><button id="date" aria-haspopup="dialog" title="Выбрать точную дату"></button><button id="next" aria-label="Следующая смена состава">›</button></div>
+  <div class="options"><button id="zoom" aria-pressed="false">Увеличить</button><button id="reset">К началу</button><button id="end">К концу</button></div>
+ </div>
+ <div id="scale">
+  <div id="books"></div>
+  <div id="rail" role="slider" tabindex="0" aria-label="Дата по календарю Кэртианы" aria-valuemin="0" aria-valuemax="850"><div id="bar"></div><span id="cursor"></span></div>
+  <div id="ticks"></div><output id="hoverDate" hidden></output>
+ </div>
+ <div id="event" aria-live="polite"></div>
+</section>
+<dialog id="picker">
+ <form id="pick"><h3>Круг Скал</h3><div class="selects"><select aria-label="День"></select><select aria-label="Месяц"></select><select aria-label="Год"></select></div>
+ <p>С 1 Весенних Волн 398 года до 11 Летних Ветров 400 года</p>
+ <button type="button" id="cancel">Отмена</button> <button class="primary">Показать</button></form>
+</dialog>
+<section id="hierarchy" aria-label="Ракан и четыре Дома">
+ <div id="crown"></div>
+ <div id="houses"></div>
+</section>
+<aside class="legend">
+ <div><strong>Бывший Кровный Вассал</strong><b class="former">Бывший Повелитель</b><s>Умерший</s><em>Особый случай наследования</em><span class="female">Дочери эориев</span></div>
+ <p>Розовым отмечены все дочери эориев. Согласно приложению к «Яду минувшего», сама дочь становится эорией, только если оба родителя — эории. По одной лишь материнской линии эорийность не передаётся.</p>
+</aside>
+<section class="learn">
+ <small>По приложению к «Яду минувшего»</small>
+ <h2>Эорийность и Повелительство</h2>
+ <details><summary>Как наследуется эорийность?</summary>
+  <div class="lesson">
+   <div class="familyTree">
+    <div class="parents"><label><input type="checkbox" id="father" checked> Отец — эорий</label><label><input type="checkbox" id="mother" checked> Мать — эория</label></div>
+    <div class="children" aria-live="polite"><div>Сын<strong></strong></div><div>Дочь<strong></strong></div></div>
+   </div>
+   <div><p>Измените происхождение родителей и проследите, как оно влияет на детей. В модели, изложенной в лекции, законность брака значения не имеет.</p>
+   <p id="result"></p>
+   <details><summary>Как это объясняют в Марагоне?</summary>
+   <p>По гипотезе лектора, способность к активной связи с Абсолютом обусловлена генами Y-хромосомы. Часть вспомогательных генов комплекса «А» находится в X-хромосоме. Лектор предполагает, что у сына эория и обычной женщины недостающая часть комплекса восстанавливается при участии Абсолюта.</p></details></div>
+  </div>
+ </details>
+ <details><summary>Кто станет следующим Повелителем?</summary>
+  <div class="lesson">
+   <div class="succession">
+    <svg viewBox="0 0 320 211" aria-hidden="true"><path d="M80 98H240 M80 98V137H166V178 M80 137H48V178" class="kin"/><path id="bond"/></svg>
+    <strong>Стихия</strong>
+    <button>Повелитель</button><button>Брат</button><button>Старший сын</button><button>Младший сын</button>
+   </div>
+   <div><p>Все четверо в этой семье — эории. Выберите одного из них, чтобы увидеть возможные пути передачи Повелительства.</p>
+    <p id="successionText" aria-live="polite"></p>
+    <p>Обычно связь сохраняется до смерти, но может перейти к другому эорию и при жизни Повелителя. По гипотезе лектора, роль могут сыграть сходство с предшественником, степень развития способностей и личные качества.</p>
+    <details><summary>Пример из «Лика победы» · спойлер</summary><p><span data-character="B94">Робер Эпинэ</span> наследует своему деду Анри-Гийому. Отец Робера и трое его братьев погибли ещё до начала цикла. <a href="../library/index.html#03-02-03-05">Сон в Сакаци</a> Робер позднее <a href="../library/index.html#06-08-06-03">связывает с ночью смерти деда</a>.</p><button data-jump="481">Показать смену Повелителя Молний ↑</button></details>
+   </div>
+  </div>
+ </details>
+ <details><summary>Почему Ракан стоит над четырьмя Домами?</summary>
+  <div class="lesson">
+   <div id="elements"><div class="orbit" aria-hidden="true"><span>Ракан</span></div>
+    <button>Скалы</button><button>Ветры</button><button>Волны</button><button>Молнии</button>
+    <button>Все четыре стихии</button></div>
+   <div><p id="elementText" aria-live="polite"></p><p>В лекции рассматривается и другая возможность. У Ракана могут быть собственные связи с Абсолютом.</p>
+    <p>Лектор допускает, что при исчезновении всех потенциальных Повелителей одной стихии Ракан мог бы пробудить эту способность у эория соответствующего Дома. Пресечение отдельного рода ещё не означает, что таких носителей больше нет.</p></div>
+  </div>
+ </details>
+ <details><summary>Проклятие Повелителей</summary>
+  <div class="curse"><p>Почему Повелитель порой переживает почти всех своих близких? По наблюдениям хронистов, сам он словно находится под защитой, а его родные особенно уязвимы на Изломе. Лектор объясняет это стремлением Абсолюта сохранять установившуюся связь. Обстоятельства каждой отдельной гибели требуют своего объяснения.</p>
+  <details><summary>Эпинэ · три поколения</summary><p>Анри-Гийом пережил сына Мориса и троих внуков. Из четырёх сыновей Мориса, ушедших на войну, уцелел Робер. В родовом замке он <a href="../library/index.html#03-03-08-03">вспоминает Мишеля, Арсена и Сержа</a>.</p>
+  <div class="lineage"><b>Анри-Гийом</b><s>Морис</s><div><s>Мишель</s><s>Арсен</s><s>Серж</s><b data-character="B94">Робер</b></div></div></details>
+  <details><summary>Алва · сыновья Алваро</summary><p>К началу цикла из сыновей Алваро жив только Рокэ. Карлос погиб при Хексберге, заслонив собой будущего Первого маршала Талига. Рамон умер ещё до рождения Рокэ. Связывать его смерть с судьбой младшего брата нет оснований.</p>
+  <div class="lineage"><b>Алваро Алва</b><div><span>Рамон<br>348–359</span><span>Рубен<br>351–369</span><span>Карлос<br>355–376</span><b><span data-character="B47">Рокэ</span><br>род. 362</b></div></div></details></div>
+ </details>
+</section>
+</main>
+<dialog id="profile"><button aria-label="Закрыть" id="close">×</button><div></div></dialog>
+<footer><span>По циклу Веры Камши «Отблески Этерны»</span><a href="#top">Наверх ↑</a></footer>
+</body></html>
