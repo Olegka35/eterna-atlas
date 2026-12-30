@@ -4,19 +4,49 @@ const signatories=new Set([
  'yerna','kageta','norueg','talig','urgot','ulapp','felp','flavion'
 ]);
 
-// Государства, для которых пока есть только краткая географическая справка.
-const neighbours=[
- ['gazarea','Газарея','Королевство','Газарея','На восточном побережье между Кир-Риаком и Нуху. В странах Золотого договора о королевстве известно мало.'],
- ['yerna','Йерна','Королевство','Йерна','Занимает полуостров между Кагетой и Гайифой на юго-востоке Золотых Земель. Через Йерну гайифские купцы торгуют с <a href="#driksen">Дриксен</a> и <a href="#gaunau">Гаунау</a>. На западе империи сходную роль играет <a href="#klavia">Клавия</a>.'],
- ['kirriak','Кир-Риак','Великое герцогство','Кир-Риак','Лежит на северо-востоке материка. На западе граничит с Норуэгом и Каданой, на юге — с Холтой и Газареей.'],
- ['klavia','Клавия','Приморское государство','Клавия','Клавию можно назвать младшей сестрой <a href="#yerna">Йерны</a>. У Йерны, граничащей и с Гайифой, и с Кагетой, давно сложились собственные обычаи. Клавии же <a href="#gayifa">Гайифа</a> дала независимость ради торговли. Единственным сухопутным соседом Клавии осталась сама империя.'],
- ['norueg','Норуэг','Королевство','Норгэ','Королевство на берегу Полночного моря между Каданой и Кир-Риаком. Время заселения этих земель варитами неизвестно.'],
- ['nuhu','Нуху','Султанат','Нуху','Владения султана тянутся узкой полосой вдоль побережья Холтийского моря от Газареи до Кагеты.'],
- ['ulapp','Улапп','Великое герцогство','Улапп','Приморское герцогство к югу от Ардоры. Оба государства сохранили независимость и вошли в число участников Золотого договора.'],
- ['flavion','Флавион','Великое герцогство','Гросс-Флавион','Герцогство на берегу Полночного моря между Дриксен и Гаунау.'],
- ['holta','Холта','Канство','Кан-Кульбабе','Холтийцы пришли с востока по перешейку, который позднее ушёл под воду. Вера запрещает им приближаться к морю, и прибрежные земли заняли другие государства.']
-].map(([id,name,title,capital,text])=>({id,name,title,capital,text,brief:true}));
-const mapCountries=[...countries,...neighbours];
+// На схеме соприкосновение в одной точке не считается общей границей.
+function findLandNeighbours(){
+ const borders=new Map();
+ const neighbours=new Map(mapCountries.map(c=>[c.id,new Set()]));
+ for(const {id} of mapCountries){
+  const points=routes[id].join(' ').split(' ');
+  let prev=points.at(-1);
+  for(const point of points){
+   if(point===prev) continue;
+   const edge=prev<point?prev+' '+point:point+' '+prev;
+   const other=borders.get(edge);
+   if(other && other!==id){
+    neighbours.get(id).add(other);
+    neighbours.get(other).add(id);
+   }else borders.set(edge,id);
+   prev=point;
+  }
+ }
+ return neighbours;
+}
+const landNeighbours=findLandNeighbours();
+
+function pact(c){
+ if(c.id==='klavia') return ['unknown','Статус не указан'];
+ return signatories.has(c.id)?['signed','Участник']:['outside','Вне договора'];
+}
+
+function relationRows(c){
+ const [key,status]=pact(c);
+ const neighbours=landNeighbours.get(c.id);
+ const links=(label,ids)=>{
+  const items=mapCountries.filter(other=>ids.has(other.id))
+   .sort((a,b)=>a.name.localeCompare(b.name,'ru'))
+   .map(other=>`<a href="#${other.id}">${other.name}</a>`);
+  return items.length?`<div><dt>${label}</dt><dd>${items.join(', ')}</dd></div>`:'';
+ };
+ return `<dl class="relations">
+  <div class="pact ${key}"><dt>Золотой договор</dt><dd>${status}</dd></div>
+  ${links('Сухопутные соседи',neighbours)}
+  ${links('Другие связи',new Set(c.related))}
+ </dl>`;
+}
+
 
 // Цвет поля, центр подписи страны, точка столицы и начало подписи столицы.
 // Если подпись вынесена за береговую линию, добавляется линия-выноска.
@@ -52,16 +82,7 @@ const taligTowns=[
 
 function treatyStatus(c){
  if(c.id==='klavia') return 'Статус в Золотом договоре не указан';
- return signatories.has(c.id)?'Участник Золотого договора':'Золотой договор не подписан';
-}
-
-function briefArticle(c){
- const trade=c.id==='klavia'?`<p>Через Йерну гайифские негоцианты торгуют с <a href="#driksen">Дриксен</a> и <a href="#gaunau">Гаунау</a>, а через Клавию — с <a href="#talig">Талигом</a>. Из Клавии товары идут через <a href="#bordon">Бордон</a>, <a href="#felp">Фельп</a> и <a href="#urgot">Ургот</a>. Даже когда Гайифа и Талиг воюют, купцы могут обойти торговые запреты, а империя — формально их соблюсти.</p>`:'';
- return `<nav><a href="#all">← К карте государств</a></nav>
- <div class="brief"><small>${c.title}</small><h1>${c.name}</h1>
- <p>Столица — ${c.capital}.</p><p>${c.text}</p>${trade}
- <p>${c.id==='klavia'?'В приложении к «Лику Победы» Клавия не названа ни среди участников Золотого договора 293 г. К.С., ни среди государств, которые его не подписали.':treatyStatus(c)+' (293 г. К.С.).'}</p>
- <p>Границы и столица показаны по физической карте Золотых Земель. Сведения о договоре взяты из приложения I к «Лику Победы».</p></div>`;
+ return signatories.has(c.id)?'Участник Золотого договора':'Вне Золотого договора';
 }
 
 function mapLabel(c){
@@ -78,12 +99,29 @@ function mapLabel(c){
  </a>`;
 }
 
+function landPath(id){
+ const island=id==='talig'?'M341 1034L361 1027 372 1005 390 1014 411 1006 394 1036 403 1060 374 1055 364 1061 348 1051Z':'';
+ return 'M'+routes[id].join(' ')+'Z'+island;
+}
+
+function countryLocator(c,href='#map-'+c.id){
+ const lands=Object.keys(routes).filter(id=>id!==c.id)
+  .map(id=>`<path d="${landPath(id)}"/>`).join('');
+ return `<a class="locator" href="${href}" aria-label="Показать на карте — ${c.name}">
+  <svg viewBox="170 90 1650 1280" aria-hidden="true">
+   <g stroke="#a99f86" stroke-width="6" fill="#fbf3dd">${lands}</g>
+   <path d="${landPath(c.id)}" stroke="#892637" stroke-width="12" fill="#ab3044" stroke-linejoin="round"/>
+  </svg>
+  <span>${c.name}<br><span>На карте ↗</span></span>
+ </a>`;
+}
+
 function politicalMap(){
  const lands=mapCountries.map(c=>{
-  const signed=signatories.has(c.id);
-  return `<a href="#${c.id}" aria-label="${c.name}" class="land ${signed?'signed':'other'}">
+  const [status]=pact(c);
+  return `<a href="#${c.id}" aria-label="${c.name}" class="land ${status}">
    <title>${c.name}${c.capital&&c.capital!==c.name?' · '+c.capital:''} · ${treatyStatus(c)}</title>
-   <path fill="${mapLabels[c.id][0]}" d="M${routes[c.id].join(' ')}Z${c.id==='talig'?'M341 1034L361 1027 372 1005 390 1014 411 1006 394 1036 403 1060 374 1055 364 1061 348 1051Z':''}"/>
+   <path fill="${mapLabels[c.id][0]}" d="${landPath(c.id)}"/>
   </a>`;
  }).join('');
  return `<svg class="political" viewBox="170 70 1650 1310" xmlns="http://www.w3.org/2000/svg" aria-label="Политическая карта Золотых Земель">
@@ -138,7 +176,7 @@ function countryMap(){
  </div>
  <div class="map-key">
   <span class="normal-key">◉ Столица &nbsp; ● Город &nbsp; <em>Курсивом обозначены области</em></span>
-  <span class="gold-key"><i></i>Подписали · 16 <i></i>Не подписали · 7 <span>Клавия также показана серым. Её статус не указан.</span></span>
+  <span class="gold-key"><i></i>Участники · 16 <i></i>Вне договора · 7 <i></i>Статус не указан · 1</span>
   <a href="#list">К списку государств ↓</a>
  </div>
  <details class="map-source"><summary>О карте и Золотом договоре</summary>
@@ -146,10 +184,19 @@ function countryMap(){
  <p>Основные цвета взяты с полей щитов. Для стран без гербов в атласе цвета условны. У городов-государств и одноимённых столиц название указано один раз.</p></details>`;
 }
 
-function mountMap(){
+function mountMap(selectedHref){
  const frame=main.querySelector('.map-window'),paper=frame.firstElementChild;
  const buttons=main.querySelector('.map-tools div'),toggle=main.querySelector('#treaty');
  const view=mapView;
+ if(selectedHref){
+  const links=[...paper.querySelectorAll('a')].filter(a=>a.getAttribute('href')===selectedHref);
+  for(const a of links) a.classList.add('selected');
+  const {x,y,width,height}=links.find(a=>a.classList.contains('land')).getBBox();
+  const box=paper.viewBox.baseVal;
+  view.x=(x+width/2-box.x)/box.width;
+  view.y=(y+height/2-box.y)/box.height;
+  view.zoom=Math.max(1,Math.min(frame.clientWidth<760?3.375:2.25,.82*box.width/width,.82*box.height/height));
+ }
  let drag;
  function layout(){
   const width=frame.clientWidth*view.zoom;
@@ -205,6 +252,10 @@ function mountMap(){
  const observer=new ResizeObserver(layout);
  observer.observe(frame);
  layout();
+ if(selectedHref) requestAnimationFrame(()=>{
+  const rect=paper.querySelector('.land.selected').getBoundingClientRect();
+  if(rect.top<0||rect.bottom>innerHeight) frame.scrollIntoView({block:'center'});
+ });
  frame.onscroll=remember;
  return ()=>{remember();observer.disconnect();frame.onscroll=null};
 }

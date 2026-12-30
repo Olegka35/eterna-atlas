@@ -3,9 +3,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const read = path => fs.readFileSync(path,'utf8');
-const countries = vm.runInNewContext(read('states/countries.js')+'\ncountries');
+const countries = vm.runInNewContext(read('states/catalog.js')+'\nmapCountries');
 const political=vm.runInNewContext(read('states/borders.js')+'\n'+read('states/map.js')+
- '\n({mapCountries,signatories,routes,mapLabels,svg:politicalMap()})',{countries});
+ '\n({mapCountries,signatories,routes,mapLabels,svg:politicalMap(),countryLocator,landPath,landNeighbours,relationRows})',{mapCountries:countries});
 const mapped=new Set(political.mapCountries.map(c=>c.id));
 assert.equal(mapped.size,24);
 assert.deepEqual(new Set(Object.keys(political.mapLabels)),mapped);
@@ -18,18 +18,35 @@ for(const province of ['Придда','Эпинэ','Надор','Кэналло�
  assert.match(political.svg,new RegExp('<text class="province" [^>]*>'+province+'</text>'));
 }
 assert.doesNotMatch(political.svg,/undefined|NaN/);
+const borders=political.landNeighbours;
+assert.deepEqual([...borders.get('felp')],['urgot']);
+assert.deepEqual([...borders.get('bergmark')].sort(),['gaunau','talig']);
+assert.deepEqual([...borders.get('bakria')].sort(),['gayifa','kageta','talig']);
+assert.deepEqual([...borders.get('alat')].sort(),['agaria','gayifa','talig']);
 for(const c of political.mapCountries){
+ const adjacent=borders.get(c.id);
+ assert(adjacent.size>0);
+ for(const id of adjacent) assert(borders.get(id).has(c.id),c.id+' / '+id);
+ const links=[...adjacent,...c.related];
+ assert.equal(new Set(links).size,links.length,c.id);
+ for(const id of links) assert(mapped.has(id)&&c.id!==id,c.id+' / '+id);
+ const relations=political.relationRows(c);
+ const status=c.id==='klavia'?'Статус не указан':political.signatories.has(c.id)?'Участник':'Вне договора';
+ assert(relations.includes('<dd>'+status+'</dd>'));
+ assert.equal((relations.match(/href=/g)||[]).length,adjacent.size+c.related.length);
+ assert.match(c.color,/^#[0-9a-f]{6}$/i);
+ const locator=political.countryLocator(c);
+ assert.ok(locator.includes('href="#map-'+c.id+'"'));
+ const outline='d="'+political.landPath(c.id)+'"';
+ assert.ok(political.svg.includes(outline) && locator.includes(outline+' stroke='));
  assert.ok(political.svg.includes('href="#'+c.id+'" aria-label="'+c.name+'"'));
  if(c.capital) assert.ok(political.svg.includes('>'+c.capital+'</text>'));
 }
 const {crestIds,crestUrl}=vm.runInNewContext(read('states/crests.js')+'\n({crestIds,crestUrl})');
-assert.equal(crestIds.size,countries.filter(c=>c.arms||c.emblem).length);
-for(const c of countries.filter(c=>c.arms||c.emblem)){
- assert.equal(crestIds.get(c.name),c.id);
- for(const full of [false,true]){
-  const file='states/'+crestUrl(c.id,full);
-  assert.ok(fs.existsSync(file),file);
- }
+assert.equal(crestIds.size,14);
+for(const [name,id] of crestIds){
+ assert.ok(countries.some(c=>c.id===id && c.name===name),name);
+ for(const full of [false,true]) assert.ok(fs.existsSync('states/'+crestUrl(id,full)),id);
 }
 const books = vm.runInNewContext(read('assets/books.js')+'\nbooks');
 const rows = require('../data/subchapters.json');
@@ -60,53 +77,123 @@ assert.equal(i,rows.length);
 const sceneIds=new Set(rows.map(r=>r.id));
 const people=vm.runInNewContext(read('characters/people.js')+'\npeople');
 const names=new Map(people.map(p=>[p.id,p.name]));
-const stateIds=new Set(countries.map(c=>c.id));
-assert.equal(stateIds.size,countries.length);
-for(const state of countries){
- for(const id of Object.keys(state.mentions || {})) assert(names.has(Number(id)),state.name+' / '+id);
- for(const id of state.related) assert(stateIds.has(id)&&state.id!==id,state.name+' / '+id);
- for(const [,,,,id] of state.power || []) assert(sceneIds.has(id),state.name+' / '+id);
- assert(state.timeline.length && state.people.length,state.name);
- for(const [,,,links] of state.timeline){
-  assert(links.length,state.name);
-  for(const [id] of links) assert(sceneIds.has(id),state.name+' / '+id);
+const articles=vm.runInNewContext(read('states/articles.js')+'\nstateArticles',{
+ countryLocator:political.countryLocator,relationRows:political.relationRows
+});
+assert.deepEqual(new Set(Object.keys(articles)),mapped);
+for(const c of political.mapCountries){
+ const html=articles[c.id](c);
+ assert.ok(html.includes('<h1>'+c.name+'</h1>'),c.id);
+ assert.ok(html.includes(political.countryLocator(c)),c.id);
+ assert.ok(html.includes(political.relationRows(c)),c.id);
+ assert.doesNotMatch(html,/undefined|NaN|reference\/previews/);
+ const anchors=Array.from(html.matchAll(/\sid="([^"]+)"/g),m=>m[1]);
+ assert.equal(new Set(anchors).size,anchors.length,c.id);
+ for(const [,href] of html.matchAll(/href="([^"]+)"/g)){
+  const [file,target]=href.split('#');
+  const label=c.id+' / '+href;
+  if(file==='../library/index.html') assert.ok(sceneIds.has(target),label);
+  else if(file==='../characters/index.html'){
+   assert.match(target,/^person-\d+$/);
+   assert.ok(names.has(Number(target.slice(7))),label);
+  }else{
+   assert.equal(file,'',label);
+   if(target.startsWith(c.id+'/')) assert.ok(anchors.includes(target.slice(c.id.length+1)),label);
+   else assert.ok(mapped.has(target)||target==='map-'+c.id,label);
+  }
  }
- for(const [id,name] of state.people) assert.equal(names.get(id),name,state.name+' / '+id);
-}
-const orders=countries.find(c=>c.id==='agaris').orders;
-const {greatHouses:houses,lifeYears}=countries.find(c=>c.id==='driksen');
-assert.deepEqual(Array.from(houses,row=>row.name),['Зильбершванфлоссе','Штарквинд','Фельсенбург']);
-function descendants(family){
- return family.flatMap(member=>[member,...descendants(member.children||[])]);
-}
-const sons=houses[0].family[0].children;
-assert.ok(sons.find(p=>p.name==='Зигмунд').children.some(p=>p.name==='Бруно'));
-assert.ok(sons.find(p=>p.name==='Ольгерд Старший').children.some(p=>p.name==='Готфрид'));
-for(const {id,name,arms,head,family,order} of houses){
- const members=descendants(family);
- assert.ok(arms&&members.filter(person=>person.name===head).length===1,name);
- for(const person of members){
-  assert.match(lifeYears[person.name],/^(?:\d{3}|\?)–(?:\d{3}|…)$/,person.name);
-  if(person.house) assert.ok(descendants(houses.find(h=>h.name===person.house).family)
-   .some(other=>other.name===person.spouse&&other.spouse===person.name),person.name);
+ for(const [,file] of html.matchAll(/(?:src|data-full)="([^"]+)"/g)){
+  assert.ok(fs.existsSync('states/'+file),file);
  }
- for(const full of [false,true]) assert.ok(fs.existsSync('states/'+crestUrl(id,full)),id);
- assert.ok(orders.some(row=>row[0]===order),name+' / '+order);
 }
+assert.equal(mapped.size,countries.length);
+const charts=vm.runInNewContext(read('states/command-data.js')+'\n'+read('states/office-data.js')+'\n[taligCommand,taligOffices]');
+const calendar=vm.runInNewContext(read('states/calendar.js')+'\nserviceCalendar');
+const [army,offices]=charts;
+const termFor=(chart,role,who)=>chart.rows.filter(r=>r.role===role).flatMap(r=>r.terms).find(t=>t.who===who);
+const lapton=termFor(army,'Капитан королевской стражи','lapton');
+const tristram=termFor(army,'Комендант столицы','martin');
+assert.equal(calendar.day(lapton.from)-calendar.day('400-01-01'),14);
+assert.equal(lapton.from,termFor(army,'Командующий гвардией','martin').from);
+assert.equal(tristram.from,army.capital.council);
+assert.equal(tristram.to,army.capital.regency);
+assert.equal(lapton.to,tristram.to);
+assert.equal(termFor(offices,'Регент','katari').from,tristram.to);
+assert.equal(termFor(offices,'Регент','katari').to,termFor(offices,'Королева','katari').to);
+assert.equal(termFor(offices,'Кардинал','sylvester').to,'399-11-12');
+assert.equal(termFor(offices,'Король','karl').from,'400-06-01');
+const actingMarshal=termFor(army,'Первый маршал','emil');
+assert.ok(actingMarshal.acting);
+assert.equal(actingMarshal.from,termFor(army,'Первый маршал','alva').to);
+assert.equal(actingMarshal.to,termFor(army,'Первый маршал','wolf').from);
+assert.equal(termFor(army,'Южная армия','guy').to,termFor(army,'Командующий гвардией','guy').from);
+assert.equal(termFor(army,'Кадельская армия','zahl').from,'399-13-01');
+const kings=offices.rows.find(r=>r.role==='Король').terms;
+assert.ok(kings[1].captive && kings[0].to===kings[1].from && kings[1].to===kings[2].from);
+assert.equal(kings[1].from,army.capital.from);
+const [prison,occupation]=termFor(offices,'Королева','katari').periods;
+assert.ok(prison.captive && !occupation.captive);
+assert.equal(prison.from,'399-13-11');
+assert.equal(prison.to,'399-14-13');
+assert.equal(occupation.from,army.capital.from);
+assert.equal(occupation.to,army.capital.council);
+assert.equal(calendar.day(occupation.from)-calendar.day(prison.to),10);
+assert.ok(kings[2].minor);
+const robert=termFor(offices,'Проэмперадор','robert');
+assert.equal(robert.from,termFor(offices,'Королева','katari').to);
+assert.equal(calendar.day(robert.confirmed)-calendar.day(robert.from),5);
+for(const who of ['agny','credigny','rafiano','hohenlohe']){
+ const confirmed=offices.rows.flatMap(r=>r.terms).filter(t=>t.who===who)[1];
+ assert.equal(confirmed.from,'399-15-12',who);
+ if(who==='agny')assert.equal(confirmed.to,army.capital.regency);
+}
+assert.ok(!offices.rows.find(r=>r.role==='Супрем').terms.some(t=>t.who==='richard'));
+for(const command of charts){
+if(command.capital){
+ const {from,council,regency}=command.capital;
+ assert(from<council && calendar.day(regency)-calendar.day(council)===1);
+}else{
+ assert(command.glossary.length && command.rows.length===15);
+}
+for(const {role,terms} of command.rows){
+ const end=[0,0];
+ for(const term of terms){
+  const person=command.people[term.who];
+  const lanes=term.lane?[term.lane-1]:[0,1];
+  const start=calendar.day(term.from),stop=calendar.day(term.to);
+  assert(person && start>=0 && start<stop && stop<=calendar.end,role);
+  if(term.lane) assert(term.role && [1,2].includes(term.lane),role);
+  for(const lane of lanes){
+   assert(start>=end[lane],role+' / '+person.name);
+   end[lane]=stop;
+  }
+  if(person.id) assert(names.has(person.id),person.name);
+  assert(term.when && term.note && term.refs.length,person.name);
+  for(const [id,label] of term.refs) assert(sceneIds.has(id)&&label,role+' / '+id);
+ }
+}
+}
+for(const c of countries){
+ const html=articles[c.id](c);
+ assert.equal(html.includes('<div class="mast"><button class="enlarge"'),crestIds.has(c.name),c.id);
+ if(!c.brief) assert.ok(c.people?.length,c.name);
+ for(const [id,name] of c.people||[]) assert.equal(names.get(id),name,c.name+' / '+id);
+}
+const articleFor=id=>articles[id](countries.find(c=>c.id===id));
+const agaris=articleFor('agaris');
 const figures=vm.runInNewContext(read('states/order-icons.js')+'\norderFigures');
-assert.deepEqual(new Set(Object.keys(figures)),new Set(orders.map(row=>row[1])));
-for(const file of Object.values(figures)) assert.ok(fs.existsSync('states/'+file),file);
-assert.equal(orders.length,7);
-for(const column of [0,1,2]) assert.equal(new Set(orders.map(row=>row[column])).size,7);
-for(const [order,,,work,heads] of orders){
- assert.ok(work&&heads.length,order);
- for(const [name,dead,id] of heads){
-  assert.equal(typeof dead,'boolean');
-  if(id) assert.ok(names.get(id).includes(name),name);
- }
+const signs=Array.from(agaris.matchAll(/class="enlarge order-icon"[^>]*data-full="([^"]+)"/g),m=>m[1]);
+assert.equal(signs.length,7);
+assert.deepEqual(new Set(signs),new Set(Object.values(figures)));
+const driksen=articleFor('driksen');
+const houses=Array.from(driksen.matchAll(/<summary><b>([^<]+)<\/b><small>([^<]+)<\/small><\/summary><ul[^>]*>(.*?)<\/ul>/gs));
+assert.deepEqual(houses.map(m=>m[1]),['Зильбершванфлоссе','Штарквинд','Фельсенбург']);
+for(const [,name,order,members] of houses){
+ assert.ok(order && members.includes('<li'),name);
 }
+for(const name of ['Зигмунд','Бруно','Ольгерд Старший','Готфрид']) assert.ok(houses[0][3].includes(name),name);
 const kadana=countries.find(c=>c.id==='kadana');
 const scenes=rows.filter(r=>r.book===6 && kadana.places.includes(r.location));
 assert.equal(scenes.length,31);
 assert.equal(scenes.filter(r=>r.location==='Изонийское плоскогорье').length,26);
-console.log('Проверено мест:',places.length,'подглав:',i);
+console.log('Проверено статей:',mapped.size,'мест:',places.length,'подглав:',i);

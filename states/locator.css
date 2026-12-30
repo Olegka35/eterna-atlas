@@ -1,0 +1,37 @@
+aside dl.relations{
+ display:grid;grid-template-columns:100%;gap:9px;
+ border-top:1px solid #d7cbb9;padding-top:12px;margin-top:14px
+}
+aside dl.relations dt{margin:0;color:#625749;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.025em}
+aside dl.relations dd{margin:2px 0 0;font:15px/1.55 system-ui,sans-serif}
+.relations a{text-decoration-color:#b38b46;text-underline-offset:3px;white-space:nowrap}
+.relations a:is(:hover,:focus-visible){color:#842d3b}
+.relations .pact{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.relations .pact dd{
+ margin:0;border:1px solid #b9b6ac;border-radius:4px;padding:2px 8px;
+ color:#424849;background:#e0e2df;font:600 13px/1.45 system-ui,sans-serif
+}
+.relations .signed dd{color:#67460a;border-color:#c9a55a;background:#f7e4ae}
+.relations .unknown dd{color:#625749;border-style:dashed;background:#fffaf1}
+.locator{
+ display:flex;align-items:center;gap:6%;margin-top:16px;padding-top:15px;
+ border-top:1px solid #d7cbb9;color:var(--ink,#19363b);text-decoration:none;
+ font:21px/1.2 Georgia,serif;overflow-wrap:anywhere
+}
+.locator svg{
+ display:block;width:51%;max-width:162px;height:auto;flex:none;
+ background:#d5e7e6;border:1px solid #bdb595;border-radius:3px
+}
+.locator span span{
+ display:inline-block;margin-top:6px;color:#704722;
+ font:14px/1.4 system-ui,sans-serif;text-decoration:underline;
+ text-decoration-color:#b38b46;text-underline-offset:4px
+}
+.locator:is(:hover,:focus-visible) svg{outline:2px solid #a57d3e;outline-offset:2px}
+.locator:is(:hover,:focus-visible) span span{text-decoration-color:currentColor}
+.land.selected path{stroke:#6d1428;stroke-width:6}
+.names .selected text{fill:#7b1b29;stroke-width:6}
+@media(max-width:600px){
+ .locator{margin-top:12px;padding-top:12px;gap:5%}
+ .locator svg{max-width:142px}
+}
