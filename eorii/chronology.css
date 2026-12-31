@@ -1,0 +1,41 @@
+.eorii-chart{border-top:3px double var(--rule);padding-top:22px}
+.eorii-chart h2{font:normal 29px Georgia;margin:0}
+.chart-modes button{font:600 14px Georgia;padding:9px 14px}
+.eorii-chart .cm-scroll{max-height:76vh}
+.eorii-chart .cm-track{--bar:var(--tone);--paint:var(--wash)}
+.eorii-chart .cm-group{border-top-color:var(--tone)}
+.eorii-chart .cm-group .cm-label{background:var(--tone);color:white}
+.eorii-chart .cm-group .cm-label:is(:hover,:focus-visible){background:var(--tone)}
+.eorii-chart .cm-group .cm-label em{color:#fff3ce}
+.eorii-chart .cm-row{min-height:36px}
+.eorii-chart .cm-row .cm-label{padding:2px 9px;line-height:1.1}
+.eorii-chart .cm-row .cm-label em{margin-top:1px}
+.eorii-chart .cm-track .cm-bar{inset-block:3px}
+.eorii-chart .cm-years{height:29px}
+.eorii-chart .cm-seasons{height:23px}
+.eorii-chart .cm-group .cm-bar{--paint:var(--accent);--bar:#282018;--field:var(--tone)}
+.eorii-chart .stone{--accent:#d1ae80}
+.eorii-chart .wind{--accent:#77bafa}
+.eorii-chart .wave{--accent:#62d5a4}
+.eorii-chart .lilac{--accent:#c69aef}
+.eorii-chart .bolt{--accent:#ff8c83}
+.eorii-chart .cm-row:first-child{--tone:#835300;--accent:linear-gradient(#ffe492,#efb936 72%,#e8a720)}
+.eorii-chart .cm-group .cm-bar:is(.cm-lit,:focus-visible):before{background:var(--tone)}
+.eorii-chart .cm-bar.cm-short{line-height:1.04}
+.eorii-chart .cm-pin.cm-hatched:before{background-image:var(--hatch)}
+.eorii-chart .cm-bar.cm-hatched:not(.cm-pin):after{left:var(--hatch-start)}
+.eorii-chart .cm-hatched.cm-lit:after{opacity:.45}
+.eorii-chart .cm-row:nth-child(odd):not(.cm-group) .cm-bar{--paint:color-mix(in srgb,var(--wash) 65%,white)}
+.eorii-chart .cm-seasons button{overflow:hidden}
+.eorii-chart .cm-track:after{content:"";position:absolute;inset-block:0;left:var(--selected);border-left:2px solid #b67c26;pointer-events:none;z-index:1}
+.eorii-chart .outside .cm-track:after{display:none}
+.eorii-chart dialog{text-align:left}
+.eorii-chart .cm-body p{font:17px/1.4 Georgia;margin:10px 0}
+.eorii-chart .cm-body button{color:var(--ink);display:block;padding:8px 12px;background:#eee3cf;border-radius:5px;margin-top:15px}
+.eorii-chart .cm-row .cm-label em{font-size:13px}
+@container(max-width:560px){
+ .eorii-chart .cm-row{min-height:39px}
+ .eorii-chart .cm-row .cm-label{padding-inline:5px}
+ .chart-modes button{padding:9px 2px;font-size:13px}
+ .eorii-chart .cm-jump button{padding-inline:7px}
+}

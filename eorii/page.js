@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
-const modeButtons=all('.modes button');
+const modeButtons=all('header .modes button');
 const seasons=['Зимних','Весенних','Летних','Осенних'];
 const months=seasons.flatMap(s=>houses.map(h=>s+' '+h.name));
 let day=0, mode=0, zoom=false, windowStart=0, span=calendarEnd;
@@ -56,6 +56,7 @@ function setDay(d,center=false){
   }
   updateTime();
   renderHouses();
+  document.dispatchEvent(new Event('eorii-change'));
 }
 function stepEvent(direction){
   const next=direction<0?changes.findLast(d=>d<day):changes.find(d=>d>day);
@@ -71,7 +72,7 @@ window.addEventListener('scroll',syncDock,{passive:true});
 new ResizeObserver(syncDock).observe(document.body);
 document.addEventListener('keydown',e=>{
   if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
-     e.target.closest('input,select,textarea,[contenteditable]') || $('dialog[open]'))return;
+     e.target.closest('input,select,textarea,[contenteditable],.eorii-chart') || $('dialog[open]'))return;
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
   if(hierarchy.getBoundingClientRect().bottom<=0)return;
   e.preventDefault();
@@ -90,7 +91,7 @@ function jumpToBoundary(d){
 }
 $('#firstDay').onclick=$('#reset').onclick=()=>jumpToBoundary(0);
 $('#lastDay').onclick=$('#end').onclick=()=>jumpToBoundary(calendarEnd);
-const modeGroups=[modeButtons,all('.dock-modes button')];
+const modeGroups=[modeButtons,all('.dock-modes button'),all('.chart-modes button')];
 function selectMode(n){
   if(mode===n)return;
   mode=n;
@@ -147,18 +148,18 @@ $('#pick').onsubmit=e=>{
 };
 
 // Only the displayed date controls the succession. A returned incumbent loses the former-holder badge.
-function noteFor(id){
+function noteFor(id,at=day){
   const notes={
     I97:'Титул Шандора указан предположительно. В первых шести книгах он не подтверждён.',
     B106:'По старшинству место полагалось Жермону, старшему брату Ги. Жермона лишили титула и права наследования и выслали в Торку. Поэтому графом Ариго и Кровным Вассалом считается Ги.',
     B115:'Квентин старше Габриэля. Он отказался от графского титула в пользу брата и принял духовный сан. В схеме показан по старшинству.',
     B82:'Альдо пожаловал Удо титул графа Гонта при живом старшем брате Конраде.',
     B42:'Альдо пожаловал Мариусу графский титул при жизни его отца Герберта, отказавшегося от притязаний на титул и наследство.',
-    B63:day<628?'Борнов считают ближайшими прямыми потомками графов Гонт.':
-      day<811?'Титул графа Гонта вакантен. Помимо Конрада Борна, на него претендуют Бонавентур Гонт и Август Штанцлер.':
+    B63:at<628?'Борнов считают ближайшими прямыми потомками графов Гонт.':
+      at<811?'Титул графа Гонта вакантен. Помимо Конрада Борна, на него претендуют Бонавентур Гонт и Август Штанцлер.':
       'На вакантный титул графа Гонта претендуют Конрад Борн и Бонавентур Гонт. До своей гибели на него также претендовал Август Штанцлер.',
-    B7:day<624?'Права Карлионов оспаривает агарисская ветвь рода.':'',
-    B2:day>=749?'После гибели Альдо появились веские основания полагать, что в его жилах не текла кровь Раканов.':''
+    B7:at<624?'Права Карлионов оспаривает агарисская ветвь рода.':'',
+    B2:at>=749?'После гибели Альдо появились веские основания полагать, что в его жилах не текла кровь Раканов.':''
   };
   return notes[id] || '';
 }
@@ -203,7 +204,7 @@ function relatives(i,lines){
     if(family==='Давенпорты')note='У Чарльза четыре брата. Один из них, Эндрю, учился в Лаик. Имена остальных троих неизвестны.';
     if(family==='Карлионы' && day>=600)note='За Фердинандом закреплён титул виконта Давена, который прежде носил Чарльз Давенпорт.';
     if(family==='Придды · ветвь Вальтера')note='Вальтер — внебрачный сын Олафа Борна. Габриэла приходится Карлу Борну и вдовой, и племянницей.';
-    if(family==='Карои и Мекчеи')note='Гашпар — сын Шандора. Матильда Ракан, урождённая Мекчеи, принадлежит к Дому Молний.';
+    if(family==='Карои / Мекчеи')note='Гашпар — сын Шандора. Матильда Ракан, урождённая Мекчеи, принадлежит к Дому Молний.';
     if(family==='Придды')note='Штефан-Фердинанд считался братом Вальтера.';
     const names=list.map(id=>{
       const person=people[id];

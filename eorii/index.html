@@ -6,8 +6,11 @@
 <title>Эории Кэртианы · Атлас Кэртианы</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="eorii.css">
+<link rel="stylesheet" href="../states/command.css">
+<link rel="stylesheet" href="chronology.css">
 <script defer src="data.js"></script>
 <script defer src="page.js"></script>
+<script defer src="chronology.js"></script>
 </head>
 <body id="top">
 <script src="../assets/navigation.js" data-page="eorii"></script>
@@ -55,6 +58,33 @@
  <div><strong>Бывший Кровный Вассал</strong><b class="former">Бывший Повелитель</b><s>Умерший</s><em>Особый случай наследования</em><span class="female">Дочери эориев</span></div>
  <p>Розовым отмечены все дочери эориев. Согласно приложению к «Яду минувшего», сама дочь становится эорией, только если оба родителя — эории. По одной лишь материнской линии эорийность не передаётся.</p>
 </aside>
+<section class="eorii-chart" aria-labelledby="chronology-title">
+ <div class="cm-caption">
+  <h2 id="chronology-title">Хронология эориев</h2>
+  <div class="modes chart-modes" role="group" aria-label="Версия хронологии">
+   <button aria-pressed="true">Фактическая</button><button aria-pressed="false">Общепринятая</button>
+  </div>
+ </div>
+ <div class="cm-jump" role="group" aria-label="Масштаб хронологии">
+  <button data-year="0">Все годы</button>
+  <button data-year="398">398</button><button data-year="399">399</button><button data-year="400">400</button>
+  <span>Нажмите на сезон для увеличения или на название строки для списка имён.</span>
+ </div>
+ <div class="cm-scroll" role="region" aria-label="Смена Ракана, Повелителей и Кровных Вассалов" tabindex="0">
+  <div class="cm-plot">
+   <div class="cm-axis"><div class="cm-label">Дом и род</div><div class="cm-scale"></div></div>
+   <div class="cm-rows"></div>
+  </div>
+ </div>
+ <div class="cm-tip" hidden></div>
+ <div class="cm-key">
+  <span><b class="cm-hatch-key"></b> Есть примечание в таблице. Нажмите на штриховку, чтобы прочитать его.</span>
+  <span><b class="cm-sample"></b> Дата смены установлена приблизительно</span>
+  <span>◆ Краткий период</span><span>Вертикальная черта отмечает дату, выбранную в таблице.</span>
+ </div>
+ <div class="cm-note">Показан период с 1 Весенних Волн 398 года по 11 Летних Ветров 400 года. Полоса обрывается, если преемника нет.</div>
+ <dialog aria-labelledby="succession-title"></dialog>
+</section>
 <section class="learn">
  <small>По приложению к «Яду минувшего»</small>
  <h2>Эорийность и Повелительство</h2>

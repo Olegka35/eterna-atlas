@@ -1,9 +1,9 @@
-:is(talig-command,talig-offices){
+:is(talig-command,talig-offices,.eorii-chart){
  display:block;min-width:0;margin:24px 0 30px;container-type:inline-size;
  font:15px/1.4 system-ui,sans-serif;color:#19363b;--rule:#d5cbb7;--roles:174px
 }
 .cm-caption,.cm-jump,.cm-key{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
-:is(talig-command,talig-offices)[tabindex="-1"]:focus{outline:none}
+:is(talig-command,talig-offices,.eorii-chart)[tabindex="-1"]:focus{outline:none}
 .cm-caption{justify-content:space-between}
 .forces .cm-caption h3{width:auto;margin:0;font-size:27px}
 .cm-caption span{font:italic 18px Georgia,serif;color:#79542c}
@@ -138,12 +138,12 @@ talig-offices .cm-scale{position:relative;padding-bottom:5px}
  .cm-row{min-height:56px}
  .cm-key{display:grid}
 }
-:is(talig-command,talig-offices) dialog{
+:is(talig-command,talig-offices,.eorii-chart) dialog{
  width:min(94vw,510px);max-height:90dvh;margin:auto;padding:0;background:#faf8f1;color:#19363b;
  border:1px solid #b49a61;border-radius:6px;box-shadow:0 10px 50px #10212c44
 }
-:is(talig-command,talig-offices) dialog form{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 12px 6px 22px;background:#153c40;color:#fff8ea}
-:is(talig-command,talig-offices) dialog form button{font:26px/1 system-ui;background:none;color:inherit;border:none;padding:4px;text-decoration:none;width:40px;height:40px}
+:is(talig-command,talig-offices,.eorii-chart) dialog form{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 12px 6px 22px;background:#153c40;color:#fff8ea}
+:is(talig-command,talig-offices,.eorii-chart) dialog form button{font:26px/1 system-ui;background:none;color:inherit;border:none;padding:4px;text-decoration:none;width:40px;height:40px}
 .cm-body{padding:18px 22px 22px}
 .cm-body h4{color:#843240;font:normal 29px/1.15 Georgia,serif;margin:0}
 .cm-period{font-weight:600;font-size:14px;margin-top:8px;color:#765122}
