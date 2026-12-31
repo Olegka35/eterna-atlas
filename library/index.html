@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Книги · Атлас Кэртианы</title>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="statistics.css">
 <style>
 #volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
 .series{--ink:#8e1e2d;--rule:#dbb4b2;--paper:#fff6f4;--active:#951f30;--accent:#ffd4bd}
@@ -24,8 +25,11 @@
 @media(max-width:1100px){#volumes{grid-template-columns:1fr;gap:12px}}
 header{margin:30px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header a{color:#115761}
-#counts{display:flex;align-items:center;gap:16px;font-size:15px;margin:10px 0;flex-wrap:wrap}
-#reset{font:inherit;color:#115761;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#counts{display:flex;align-items:center;gap:10px 18px;font-size:15px;margin:22px 0 12px;padding:12px 0;border-block:1px solid #cfc5b2;flex-wrap:wrap}
+#counts button{font:inherit;color:#115761;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0}
+#counts label{font-weight:600}
+#location-filter{font:inherit;max-width:100%;min-width:0;padding:8px 12px;background:#fffdf7;color:inherit;border:1px solid #b69868;border-radius:6px}
+#toggle-parts{margin-left:auto}
 #filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:12px 24px;align-items:start}
 #filters table{border-collapse:collapse;width:100%;font-size:15px;background:#fffdf7}
 #filters th{background:#f1e9da;font-size:13px;text-align:left}
@@ -37,9 +41,16 @@ header a{color:#115761}
 #filters tr:has(:checked){background:#e2eeea}
 a.pov:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 a.pov:focus-visible{outline:2px solid #115761;outline-offset:3px}
-h3{margin:30px 0 12px}
+#entries details{border-bottom:1px solid #ded6c7}
+#entries summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:15px 4px;list-style:none}
+#entries summary::-webkit-details-marker{display:none}
+#entries summary::before{content:"";width:9px;height:9px;border:solid #986c32;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;margin:0 4px}
+#entries details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+#entries summary:hover{color:#115761;background:#f1e9da}
+#entries h3{margin:0}
+#entries summary span{margin-left:auto;color:#586965;font-size:14px;white-space:nowrap}
 .row{display:grid;grid-template-columns:1fr 2fr 3fr;gap:12px;padding:10px 6px;border-bottom:1px solid #dcd5c7;scroll-margin-top:12px}
-.row:target,tr:target{background:#f9e6ae}
+#entries [aria-current="location"]{background:#f9e6ae}
 .row a:last-child{color:#115761}
 .chapters{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;table-layout:fixed}
 .chapters th,.chapters td{padding:12px 10px;text-align:left;vertical-align:top}
@@ -82,6 +93,9 @@ h3{margin:30px 0 12px}
  .chapters td:last-child{grid-column:1/-1;padding-top:0}
 }
 @media(max-width:680px){
+ #location-filter{width:100%;font-size:16px}
+ #counts{gap:6px 12px}
+ #entries h3{font-size:22px}
  .series :is(a,button){font-size:14px;padding:6px 2px;overflow-wrap:anywhere}
  .series b{display:block;margin:0 0 2px}
  .waves div{grid-template-columns:.75fr 1.2fr 1.05fr}
@@ -93,14 +107,57 @@ h3{margin:30px 0 12px}
 <body id="top">
 <script src="../assets/navigation.js"></script>
 <main>
- <div class="lead"><h1>Книги</h1><p>Выберите роман. Номер подглавы даёт ссылку на неё, название локации открывает карту с выбранными частью и POV.</p></div>
+ <div class="lead">
+  <div class="books-title">
+   <h1>Книги</h1>
+   <button id="open-stats" aria-haspopup="dialog" aria-controls="book-stats">
+    <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 17V9M10 17V3M16 17V6"/></svg>
+    Статистика
+   </button>
+  </div>
+  <p>Выберите роман. Номер подглавы даёт ссылку на неё, название локации открывает карту с выбранными частью и POV.</p>
+ </div>
  <nav id="volumes" aria-label="Романы"></nav>
  <header><h2></h2><a id="map">Весь роман на карте →</a></header>
  <p>Отметьте один или несколько POV, чтобы отобрать подглавы.</p>
- <div id="counts"><span role="status"></span><button id="reset" hidden>Показать все</button></div>
  <div id="filters"></div>
+ <div id="counts">
+  <label for="location-filter">Локация</label>
+  <select id="location-filter" aria-controls="entries"></select>
+  <span role="status"></span>
+  <button id="reset" hidden>Сбросить фильтры</button>
+  <button id="toggle-parts" aria-controls="entries">Свернуть все</button>
+ </div>
  <div id="entries"></div>
 </main>
+<dialog id="book-stats" aria-labelledby="stats-title">
+ <div class="stats-title">
+  <h2 id="stats-title">Статистика книг</h2>
+  <button id="close-stats" aria-label="Закрыть статистику" autofocus>×</button>
+ </div>
+ <div class="stats-controls">
+  <div role="group" aria-label="Группировка">
+   <button id="by-book" aria-pressed="true">По книгам</button>
+   <button id="by-pov" aria-pressed="false">По POV</button>
+  </div>
+  <select id="stats-volume" aria-label="Книга для статистики POV" hidden>
+   <option value="">Все книги I–VI</option>
+  </select>
+ </div>
+ <dl id="stats-totals" aria-live="polite"></dl>
+ <div class="stats-scroll" tabindex="0" aria-label="Диаграммы">
+  <table id="stats-table">
+   <thead><tr>
+    <th scope="col"><button data-sort="name">Книга</button></th>
+    <th scope="col"><button data-sort="sections">Подглав</button></th>
+    <th scope="col"><button data-sort="words">Слов</button></th>
+   </tr></thead>
+   <tbody></tbody>
+  </table>
+  <p id="stats-extra"></p>
+  <p>Слова подсчитаны по тексту романов в EPUB без заголовков, эпиграфов и приложений. Слова через дефис считаются одним словом, отдельные числа не учитываются.</p>
+ </div>
+</dialog>
 <footer><span>Книги I–VI · В порядке чтения</span><a href="#volumes">К выбору книги ↑</a></footer>
 <script src="../assets/books.js"></script>
 <script src="../assets/povIndex.js"></script>
@@ -147,6 +204,31 @@ function chapterTable(title){
 }
 let current=-1;
 const filters=document.querySelector('#filters'),reset=document.querySelector('#reset');
+const locationFilter=document.querySelector('#location-filter'),toggleParts=document.querySelector('#toggle-parts');
+const collapsed=new Set();
+function updateToggle(){
+ toggleParts.hidden=!entries.querySelector('details');
+ toggleParts.textContent=entries.querySelector('details[open]')?'Свернуть все':'Развернуть все';
+}
+function addPart(key,title,count){
+ const panel=element('details'),heading=element('summary');
+ panel.open=!collapsed.has(key);
+ heading.append(element('h3',title));
+ if(count)heading.append(element('span','Подглав — '+count));
+ panel.append(heading);
+ panel.ontoggle=()=>{
+  if(!panel.isConnected)return;
+  if(panel.open)collapsed.delete(key);else collapsed.add(key);
+  updateToggle();
+ };
+ entries.append(panel);
+ return panel;
+}
+toggleParts.onclick=()=>{
+ const expand=!entries.querySelector('details[open]');
+ for(const panel of entries.querySelectorAll('details'))panel.open=expand;
+ updateToggle();
+};
 function povLabel(key,name){
  const {href,color}=povIndex[key];
  const label=href?link(href,name):element('span',name);
@@ -155,6 +237,8 @@ function povLabel(key,name){
  return label;
 }
 function renderFilters(book){
+ const places=[...new Set(book.entries.map(row=>row[6]))].sort((a,b)=>a.localeCompare(b,'ru'));
+ locationFilter.replaceChildren(new Option('Все локации',''),...places.map(name=>new Option(name,name)));
  const counts=new Map();
  for(const row of book.entries){
   const key=row[8];
@@ -185,15 +269,20 @@ function renderEntries(){
   const i=current,book=books[i],base='../maps/index.html#book='+(i+1);
   const details=bookDetails[i];
   const selected=new Set([...filters.querySelectorAll(':checked')].map(box=>box.value));
-  const rows=selected.size?book.entries.filter(row=>selected.has(row[8])):book.entries;
-  reset.hidden=!selected.size;
+  const locationNameFilter=locationFilter.value;
+  const rows=book.entries.filter(row=>(!selected.size||selected.has(row[8]))&&
+    (!locationNameFilter||row[6]===locationNameFilter));
+  reset.hidden=!selected.size&&!locationNameFilter;
   document.querySelector('#counts span').textContent='Показано подглав — '+rows.length+' из '+book.entries.length;
   entries.replaceChildren();
-  let prev=-1,table,group,lastChapter;
+  if(!rows.length)entries.append(element('p','Для выбранных POV в этой локации нет подглав.'));
+  const totals=new Map();
+  for(const [,part] of rows)totals.set(part,(totals.get(part)||0)+1);
+  let prev=-1,panel,table,group,lastChapter;
   for(const [id,part,title,chapter,section,pov,locationName,place,key] of rows){
    if(part!==prev){
-    const h=document.createElement('h3');h.textContent=title;entries.append(h);prev=part;
-    if(details){table=chapterTable(title);entries.append(table);lastChapter=null}
+    panel=addPart(part,title,totals.get(part));prev=part;
+    if(details){table=chapterTable(title);panel.append(table);lastChapter=null}
    }
    const mapLink=link(base+'&part='+part+'&pov='+encodeURIComponent(key)+'&place='+place,locationName+' ↗');
    if(details){
@@ -216,19 +305,28 @@ function renderEntries(){
    const row=document.createElement('div');row.className='row';row.id=id;
    const number=(chapter?'Гл. '+chapter+' · ':'')+'§ '+section;
    row.append(link('#'+id,number),key==='N'?povLabel(key,pov):pov,mapLink);
-   entries.append(row);
+   panel.append(row);
   }
-  if(details?.epilogue&&!selected.size){
+  if(details?.epilogue&&!selected.size&&!locationNameFilter){
    const text=element('p',details.epilogue);
    text.className='epilogue';
-   entries.append(element('h3','Эпилог'),text);
+   addPart('epilogue','Эпилог').append(text);
   }
+  markTarget();
+  updateToggle();
+}
+function markTarget(){
+ entries.querySelector('[aria-current="location"]')?.removeAttribute('aria-current');
+ const target=document.getElementById(decodeURI(location.hash.slice(1)));
+ if(target&&entries.contains(target))target.setAttribute('aria-current','location');
 }
 function clearFilters(){
+ locationFilter.value='';
  for(const box of filters.querySelectorAll(':checked'))box.checked=false;
  renderEntries();
 }
 filters.onchange=renderEntries;
+locationFilter.onchange=renderEntries;
 reset.onclick=clearFilters;
 function render(){
  let hash=decodeURI(location.hash.slice(1));
@@ -237,11 +335,12 @@ function render(){
   hash=hash.endsWith('а')?'03-02-11-02':'03-02-11-03';
   location.replace('#'+hash);
  }
- if(hash==='volumes'&&current>=0)return;
+ if(hash==='volumes'&&current>=0){markTarget();return}
  const index=books.findIndex((b,i)=>hash==='book-'+(i+1)||b.entries.some(e=>e[0]===hash));
  const i=Math.max(0,index);
  if(i!==current){
   current=i;
+  collapsed.clear();
   const book=books[i],base='../maps/index.html#book='+(i+1);
   volumes.querySelectorAll('a').forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   document.querySelector('header h2').textContent=book.title;
@@ -251,10 +350,17 @@ function render(){
  }else if(index>=0&&!hash.startsWith('book-')&&!document.getElementById(hash)){
   clearFilters();
  }
- if(index>=0&&!hash.startsWith('book-'))document.getElementById(hash).scrollIntoView();
+ markTarget();
+ if(index>=0&&!hash.startsWith('book-')){
+  const target=document.getElementById(hash);
+  target.closest('details').open=true;
+  target.scrollIntoView();
+ }
 }
 window.addEventListener('hashchange',render);
 render();
 </script>
+<script src="word-counts.js"></script>
+<script src="statistics.js"></script>
 </body>
 </html>
