@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+if ! git diff --cached --quiet --no-renames --diff-filter=AM -- 'characters/media/*.png'; then
+  node tools/portrait-previews.cjs --staged
+fi

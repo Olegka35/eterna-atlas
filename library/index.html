@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="statistics.css">
 <style>
+.lead p{max-width:98ch;text-wrap:pretty}
+.lead .note{margin-top:7px;color:#52605b;font-size:14px}
 #volumes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
 .series{--ink:#8e1e2d;--rule:#dbb4b2;--paper:#fff6f4;--active:#951f30;--accent:#ffd4bd}
 .gold{--ink:#30291c;--rule:#cfb57b;--paper:#fffaf0;--active:#25221f;--accent:#edc36a}
@@ -30,7 +32,12 @@ header a{color:#115761}
 #counts label{font-weight:600}
 #location-filter{font:inherit;max-width:100%;min-width:0;padding:8px 12px;background:#fffdf7;color:inherit;border:1px solid #b69868;border-radius:6px}
 #toggle-parts{margin-left:auto}
-#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:12px 24px;align-items:start}
+.book-overview{display:grid;grid-template-columns:clamp(110px,16vw,192px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px 24px;align-items:start}
+#full-cover{grid-row:1 / 3;cursor:zoom-in;font-size:13px;text-align:center;color:#115761}
+#full-cover span{display:block;margin-top:7px}
+#full-cover:hover img{outline:2px solid #b69868;outline-offset:2px}
+#cover{display:block;width:100%;box-shadow:0 3px 9px #24180e40}
+#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px 24px;align-items:start}
 #filters table{border-collapse:collapse;width:100%;font-size:15px;background:#fffdf7}
 #filters th{background:#f1e9da;font-size:13px;text-align:left}
 #filters :is(th,td){padding:6px 8px;border-bottom:1px solid #ded6c7}
@@ -97,6 +104,9 @@ a.pov:focus-visible{outline:2px solid #115761;outline-offset:3px}
  #counts{gap:6px 12px}
  #entries h3{font-size:22px}
  .series :is(a,button){font-size:14px;padding:6px 2px;overflow-wrap:anywhere}
+ .book-overview{grid-template-columns:23% minmax(0,1fr);gap:10px 12px;font-size:14px}
+ #filters :is(th,td){padding-inline:4px}
+ #filters .pov{overflow-wrap:anywhere}
  .series b{display:block;margin:0 0 2px}
  .waves div{grid-template-columns:.75fr 1.2fr 1.05fr}
  .row{grid-template-columns:6em 1fr;gap:4px;font-size:15px}
@@ -115,12 +125,19 @@ a.pov:focus-visible{outline:2px solid #115761;outline-offset:3px}
     Статистика
    </button>
   </div>
-  <p>Выберите роман. Номер подглавы даёт ссылку на неё, название локации открывает карту с выбранными частью и POV.</p>
+  <p>Выберите роман, чтобы открыть оглавление с кратким пересказом каждой подглавы. В таблице указано, где происходит действие и чьими глазами мы видим события (POV).</p>
+  <p class="note">Пересказы помогут освежить в памяти прочитанное. В них возможны упущения и неточности. Единственный достоверный источник — сами книги.</p>
  </div>
  <nav id="volumes" aria-label="Романы"></nav>
  <header><h2></h2><a id="map">Весь роман на карте →</a></header>
- <p>Отметьте один или несколько POV, чтобы отобрать подглавы.</p>
- <div id="filters"></div>
+ <div class="book-overview">
+  <a id="full-cover" target="_blank" rel="noopener">
+   <img id="cover" alt="">
+   <span>Увеличить ↗</span>
+  </a>
+  <p>Отметьте один или несколько POV, чтобы отобрать подглавы.</p>
+  <div id="filters"></div>
+ </div>
  <div id="counts">
   <label for="location-filter">Локация</label>
   <select id="location-filter" aria-controls="entries"></select>
@@ -344,6 +361,11 @@ function render(){
   const book=books[i],base='../maps/index.html#book='+(i+1);
   volumes.querySelectorAll('a').forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   document.querySelector('header h2').textContent=book.title;
+  const cover=String(i+1).padStart(2,'0')+'.webp';
+  const fullCover=document.querySelector('#full-cover');
+  fullCover.href='covers/full/'+cover;
+  fullCover.setAttribute('aria-label','Открыть обложку «'+book.title+'» в полном размере в новой вкладке');
+  document.querySelector('#cover').src='covers/'+cover;
   document.querySelector('#map').href=base;
   renderFilters(book);
   renderEntries();

@@ -163,9 +163,21 @@ function noteFor(id,at=day){
   };
   return notes[id] || '';
 }
+function fallbackPortrait(event){
+  const img=event.target;
+  if(img.dataset.shield) {
+    img.src=shieldPath(img.dataset.shield);
+    delete img.dataset.shield;
+    return;
+  }
+  const person=img.closest('[data-person]');
+  if(person && img.getAttribute('src')===imagePath(person.dataset.person))
+    img.src=imagePath(person.dataset.person,0);
+}
+$('#hierarchy').addEventListener('error',fallbackPortrait,true);
 function portrait(id,dead=false){
   const crest=shields[id]||crests[id];
-  return `<button class="picture ${crest?'crest':''} ${dead?'lost':''}" data-person="${id}" aria-label="Увеличить · ${people[id].name}"><img src="${imagePath(id)}" alt="${crest?'Герб':'Портрет'}"></button>`;
+  return `<button class="picture ${crest?'crest':''} ${dead?'lost':''}" data-person="${id}" aria-label="Увеличить · ${people[id].name}"><img loading="lazy" decoding="async" src="${imagePath(id)}" alt="${crest?'Герб':'Портрет'}"></button>`;
 }
 function personLink(id,label=people[id].name){
   const key=profileIds[id];
@@ -231,13 +243,13 @@ function renderHouses(){
   const crown=$('#crown');
   crown.className=(mode?'public':'actual')+(current?'':' ended');
   crown.innerHTML=`<div class="royal">
-    <div class="medallion">${portrait(id,!current)}${mode?`<img class="beast" src="${shieldPath('Раканы-древний-зверь')}" alt="Древний Зверь Раканов">`:''}</div>
+    <div class="medallion">${portrait(id,!current)}${mode?`<img class="beast" data-shield="Раканы-древний-зверь" src="${shieldPath('Раканы-древний-зверь',true)}" alt="Древний Зверь Раканов">`:''}</div>
     <div><small>Ракан</small>${caption(id,!current)}</div>
     </div><p>По одной из гипотез, Ракан может обращаться к силе любой из четырёх стихий или соединять их все.</p>`;
   $('#houses').innerHTML=houses.map(({name,shields,colors},i)=>{
     const lines=groups[i];
     return `<section class="house ${colors[mode]}">
-      <h2><span><img src="${shieldPath(shields[mode])}" alt="Герб · ${shields[mode]}"></span>Дом ${name}</h2>
+      <h2><span><img data-shield="${shields[mode]}" src="${shieldPath(shields[mode],true)}" alt="Герб · ${shields[mode]}"></span>Дом ${name}</h2>
       <h3>Повелитель ${name}</h3>${seat(lines[0],0)}
       <h3>Кровные Вассалы</h3><div class="retinue">${lines.slice(1).map((line,j)=>seat(line,j+1)).join('')}</div>
       ${relatives(i,lines)}</section>`;
@@ -251,7 +263,7 @@ $('#hierarchy').onclick=e=>{
   const target=e.target.closest('[data-person]');
   if(!target)return;
   const id=target.dataset.person;
-  $('#profile div').innerHTML=`<img src="${imagePath(id)}" alt=""><h3>${personLink(id)}</h3><p>${titleFor(id,day)}</p>${noteFor(id)?'<p>'+noteFor(id)+'</p>':''}`;
+  $('#profile div').innerHTML=`<img src="${imagePath(id,0)}" alt=""><h3>${personLink(id)}</h3><p>${titleFor(id,day)}</p>${noteFor(id)?'<p>'+noteFor(id)+'</p>':''}`;
   $('#profile').showModal();
 };
 $('#close').onclick=()=>$('#profile').close();

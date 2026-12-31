@@ -14,8 +14,10 @@ for(const [id,p] of Object.entries(people)){
   assert.equal(profileIds[id],match?.id,p.name);
 }
 const asset=file=>assert.ok(fs.existsSync(path.resolve('eorii',file)),file);
-for(const {shields} of houses)shields.forEach(name=>asset(shieldPath(name)));
-asset(shieldPath('Раканы-древний-зверь'));
+for(const name of [...houses.flatMap(h=>h.shields),'Раканы-древний-зверь']){
+  asset(shieldPath(name));
+  asset(shieldPath(name,true));
+}
 const dates=[...changes];
 assert.deepEqual(dates,[0,9,188,416,481,491,564,573,593,624,628,638,749,840]);
 assert.deepEqual(Array.from(books,b=>b[0]),[0,214,430,585,625,720]);
@@ -56,7 +58,9 @@ for(const [version,[rakan,...groups]] of rosters.entries()){
 }
 assert.equal(union.size,112);
 assert.equal(union.size,Object.keys(people).length);
-portraits.forEach(id=>asset(imagePath(id)));
+for(const id of portraits){
+  for(const width of [0,512])asset(imagePath(id,width));
+}
 const catalog=read('assets/books.js');
 for(const [,id] of read('eorii/index.html').matchAll(/library\/index\.html#([^"]+)/g))assert.ok(catalog.includes(id),id);
 console.log('Проверено персонажей:',union.size,'· дней:',calendarEnd+1,'· смен состава:',dates.length-1);

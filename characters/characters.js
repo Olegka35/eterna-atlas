@@ -27,6 +27,15 @@ function birth(p){
  if(p.estimate)return 'ок. '+p.estimate+' К.С.';
  return '';
 }
+const nearby=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue;
+  nearby.unobserve(target);
+  target.src=target.dataset.preview;
+  delete target.dataset.preview;
+ }
+},{rootMargin:'350px 0px'});
+
 function picture(p,large=false){
  if(!p.image){
   const panel=el('div','','placeholder');
@@ -35,9 +44,17 @@ function picture(p,large=false){
   return panel;
  }
  const photo=new Image();
- photo.loading=large||p.id<=5?'eager':'lazy';
  photo.alt=large?p.name:'';
- photo.src='media/'+p.image;
+ photo.decoding='async';
+ const preview='previews/'+(large?800:512)+'/'+p.image.replace(/\.png$/,'.webp');
+ photo.addEventListener('error',()=>{photo.src='media/'+p.image},{once:true});
+ if(large){
+  photo.fetchPriority='high';
+  photo.src=preview;
+ }else{
+  photo.dataset.preview=preview;
+  nearby.observe(photo);
+ }
  return photo;
 }
 function card(p){
@@ -187,7 +204,7 @@ function showPerson(p){
  get('direct').href=hash(p);
  const image=picture(p,true);
  if(p.image){
-  const full=link('',image.src);
+  const full=link('','media/'+p.image);
   full.target='_blank';
   full.rel='noopener';
   full.append(image,el('span','Портрет в полном размере ↗'));

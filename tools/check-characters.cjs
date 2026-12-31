@@ -14,7 +14,13 @@ const povs=new Set(books.flatMap(b=>b.entries.map(row=>row[5])));
 const checkLinks=list=>list.forEach(id=>assert(ids.has(id),'Unknown person '+id));
 for(const p of people){
  assert(p.role&&p.bio&&p.name&&p.group&&p.family,p.name);
- if(p.image)assert(files.has(p.image),p.image);
+ if(p.image){
+  assert(files.has(p.image),p.image);
+  for(const width of [512,800]){
+   const preview='characters/previews/'+width+'/'+p.image.replace(/\.png$/,'.webp');
+   assert(fs.existsSync(preview),preview);
+  }
+ }
  if(p.povName)assert(povs.has(p.povName),p.povName);
  checkLinks(p.links||[]);
  for(const id of [p.arms,p.also].filter(Boolean)){

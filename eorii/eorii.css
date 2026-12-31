@@ -67,7 +67,7 @@ button:disabled{opacity:.35;cursor:default}
 #hoverDate{position:absolute;bottom:calc(100% - 25px);transform:translateX(-50%);background:var(--ink);color:white;font:14px Georgia;white-space:nowrap;padding:5px 8px;pointer-events:none;z-index:3}
 #event{font:17px/1.38 Georgia;text-align:center;padding:0 10px 14px;text-wrap:balance}
 #event i{font-size:15px;color:#79431d}
-#crown{background:linear-gradient(90deg,#061f26df,#0a292de8 38%,#0a292de8 62%,#061f26df),url('../assets/galtara.png') center 48%/cover;color:#fff7df;text-align:center;outline:1px solid #dbbb794f;outline-offset:-7px;padding:19px 22px 22px;position:relative;margin-bottom:28px}
+#crown{background:linear-gradient(90deg,#061f26df,#0a292de8 38%,#0a292de8 62%,#061f26df),url('../assets/home/galtara-1920.webp') center 48%/cover;color:#fff7df;text-align:center;outline:1px solid #dbbb794f;outline-offset:-7px;padding:19px 22px 22px;position:relative;margin-bottom:28px}
 .royal{justify-content:center;flex-direction:column;gap:10px;text-align:center}
 .royal>div:last-child{max-width:680px;text-wrap:balance}
 .royal small{color:#efd590;letter-spacing:.32em}

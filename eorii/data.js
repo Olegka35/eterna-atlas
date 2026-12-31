@@ -172,11 +172,14 @@ const shields = {B7:'Карлион',B8:'Тристрам',B9:'Берхайм',B
   B68:'Придд-спрут',B63:'Борн',B102:'Эпинэ',B97:'Дорак'};
 const crests = {I49:'felsenburg',I97:'alat'};
 const portraits = {I104:'Эсперадор Адриан',I95:'Брат Пьетро',B115:'Сильвестр',B94:'Робер Эпинэ-1'};
-const shieldPath = name => '../heraldry/media/'+name+'-щит.'+(name==='Борраска'?'png':'jpg');
-function imagePath(id) {
-  if(shields[id]) return shieldPath(shields[id]);
-  if(crests[id]) return '../states/crests/'+crests[id]+'.webp';
-  return '../characters/media/'+(portraits[id] || people[id].name)+'.png';
+const shieldPath = (name,preview=false) => preview
+  ? '../heraldry/previews/'+name+'-щит.webp'
+  : '../heraldry/media/'+name+'-щит.'+(name==='Борраска'?'png':'jpg');
+function imagePath(id,width=512) {
+  if(shields[id]) return shieldPath(shields[id],width>0);
+  if(crests[id]) return '../states/crests/'+crests[id]+(width?'-small':'')+'.webp';
+  const name=portraits[id] || people[id].name;
+  return width ? `../characters/previews/${width}/${name}.webp` : `../characters/media/${name}.png`;
 }
 
 const titles = {

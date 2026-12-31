@@ -37,12 +37,21 @@ function syncSelection(){
  }
 }
 
+const visibleShields=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting||!catalog.contains(target))continue;
+  visibleShields.unobserve(target);
+  target.src=target.dataset.preview;
+ }
+},{root:catalog,rootMargin:'140px 0px'});
+
 function filter(){
  const words=normalize(query.value).split(' ');
  matches=leaves.filter((item,i)=>(!group.value||group.value===item.group)
    &&words.every(word=>index[i].includes(word)));
  get('total').textContent=matches.length?'Листов '+matches.length+' из '+leaves.length:'Ничего не найдено';
  get('clear').hidden=!query.value&&!group.value;
+ visibleShields.disconnect();
  catalog.replaceChildren();
  let lastGroup;
  for(const item of matches){
@@ -54,13 +63,15 @@ function filter(){
   const link=document.createElement('a'),img=new Image(),label=document.createElement('span');
   const name=document.createElement('b'),num=document.createElement('em');
   link.href=hash(item);
-  img.src='media/'+item.shield;
+  img.dataset.preview='previews/'+item.shield.replace(/\.(jpg|png)$/,'.webp');
+  img.addEventListener('error',()=>{img.src='media/'+item.shield},{once:true});
   img.alt='';
   name.textContent=item.listName||item.name;
   label.append(name,item.title);
   num.textContent=number(item.id);
   link.append(img,label,num);
   catalog.append(link);
+  visibleShields.observe(img);
  }
  catalog.scrollTop=0;
  syncSelection();
