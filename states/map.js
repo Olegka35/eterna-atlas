@@ -132,10 +132,101 @@ function stripes(key,colors){
   ${colors.map((id,i)=>`<rect x="${8*i}" width="8.2" height="8" fill="${beliefs[id][1]}"/>`).join('')}
  </pattern>`;
 }
-// Берег берём из контура Талига. На перешейке граница условна.
+// Участок внешней границы по часовой стрелке, включая обе крайние точки.
+const taligOutline=routes.talig.join(' ').split(' ');
+function taligEdge(from,to){
+ const start=taligOutline.indexOf(from),end=taligOutline.indexOf(to);
+ if(start<0 || end<=start) throw new Error('Не найден участок границы Талига '+from+' — '+to);
+ return taligOutline.slice(start,end+1).join(' ');
+}
 function peninsula(){
- const coast=routes.talig.join(' ');
- return 'M'+coast.slice(coast.indexOf('466,862'),coast.indexOf('454,829')+7)+'Z';
+ return 'M'+taligEdge('466,862','454,829')+'Z';
+}
+
+// Внутренние границы схематично по пунктиру и руслам рек на assets/map.jpg.
+// На перешейке Кэналлоа оставляем тот же условный срез, что на карте религий.
+const noyPridda='723,546 735,582 741,593 765,605 784,624 824,608 840,605 864,606 878,598 907,620';
+const noyNador='907,556 888,573 902,602 907,620';
+const priddaCentre='907,620 885,627 865,641 853,662 838,704 825,724 805,750 801,783';
+// У Рафиана граница Эпинэ уходит от Данара на запад до перешейка Кэналлоа.
+const priddaEpine='801,783 783,781 762,794 747,817 722,815 708,817 705,837 692,840 671,827 632,812 624,803 624,791 619,783 597,791 587,796 582,805 562,814 530,822 507,832 483,844';
+const rafianFiesko='481,851 491,855 522,844 552,834 567,834 580,837 593,845 614,862';
+const epineNador='972,681 1030,705 1124,726 1173,744';
+const nadorVarasta='1325,501 1292,506 1266,513 1238,532 1216,559 1208,611 1196,628 1192,661 1183,701 1171,728 1173,744';
+const epineVarasta='1173,744 1129,771 1079,810 1031,822 996,877 999,900 1020,911 1042,938 1068,962 1112,985';
+const taligRegions={
+ 'Кэналлоа':{path:peninsula(),label:[233,789],leader:'M233 810 H381 L361 906',location:'полуостров на юго-западе'},
+ 'Марикьяра':{path:marikyara,label:[419,1091],leader:'M408 1071 L374 1034',location:'остров к югу от Кэналлоа'},
+ 'Ноймаринен':{
+  path:`M${taligEdge('723,546','907,556')} ${noyNador} ${rev(noyPridda)}Z`,
+  label:[239,435],leader:'M239 460 H656 L813 557',location:'на севере королевства'
+ },
+ 'Придда':{
+  path:`M491,585 516,585 578,621 592,617 607,598 ${taligEdge('614,532','723,546')} ${noyPridda}
+   ${priddaCentre} ${priddaEpine}
+   ${taligEdge('478,830','491,585')}Z`,
+  label:[268,435],leader:'M268 460 H420 L550 639',location:'на западе королевства'
+ },
+ 'Надор':{
+  path:`M${taligEdge('907,556','1325,501')} ${nadorVarasta} ${rev(epineNador)} 969,654 958,638 917,619 ${rev(noyNador)}Z`,
+  label:[268,435],leader:'M268 460 H913 L1120 540',location:'на северо-востоке королевства'
+ },
+ 'Эпинэ':{
+  path:`M${epineVarasta} ${taligEdge('1112,985','578,880')} ${rev(rafianFiesko)}
+   ${rev(priddaEpine)} 832,752 904,767 933,768 943,748 965,732 972,702 ${epineNador}Z`,
+  label:[457,1066],leader:'M457 1005 H502 L594 875',location:'на юге королевства'
+ },
+ 'Вараста':{
+  path:`M${taligEdge('1325,501','1112,985')} ${rev(epineVarasta)} ${rev(nadorVarasta)}Z`,
+  label:[1046,1083],leader:'M1182 1035 H1087 L1120 845',location:'на востоке королевства, у Саграннских гор'
+ }
+};
+
+// Вдали от границы Талига видны ещё шесть стран. Их названия — в подсказках.
+const taligNeighbours=mapCountries.filter(c=>landNeighbours.get('talig').has(c.id));
+const taligNeighbourLabels={
+ driksen:[718,410],bergmark:[974,501,-56,140],kadana:[1186,399],
+ ardora:[323,574],ulapp:[367,717],urgot:[610,982],
+ agaria:[924,1083],alat:[970,1007,24],gayifa:[1300,1081],bakria:[1239,949,-42]
+};
+function taligSurroundings(){
+ const beyond=['gaunau','norueg','holta','kageta','bordon','felp'];
+ const countries=taligNeighbours.concat(mapCountries.filter(c=>beyond.includes(c.id)));
+ const lands=countries.map(c=>`<path d="${landPath(c.id)}"><title>${c.name}</title></path>`).join('');
+ return `<g fill="#d7d5bf" stroke="#a29e86" stroke-width="3">
+  ${lands}
+  <path fill="#c8beab" d="${landPath('sagranne')}"><title>Сагранна</title></path>
+ </g>`;
+}
+function taligNeighbourNames(){
+ return `<g text-anchor="middle" fill="#4a534c" stroke="#faf8f1" stroke-width="6" paint-order="stroke" font-size="38">
+  <path d="M395 563 L463 578 M433 704 L499 697 M668 973 L720 991" fill="none" stroke="#777760" stroke-width="3"/>
+  ${taligNeighbours.map(c=>{
+   const [x,y,angle=0,width]=taligNeighbourLabels[c.id];
+   const fit=width?` textLength="${width}" lengthAdjust="spacingAndGlyphs"`:'';
+   return `<text transform="translate(${x} ${y}) rotate(${angle})"${fit}>${c.name}</text>`;
+  }).join('')}
+ </g>`;
+}
+
+function regionLocator(name){
+ const {path,label:[x,y],leader,location}=taligRegions[name];
+ const [,,,cx,cy]=mapLabels.talig;
+ const capitalLeft=name==='Надор';
+ return `<svg class="region-map" viewBox="210 335 1180 780" role="img" aria-label="Талиг. ${name} — ${location}. Границы показаны схематично.">
+  <title>${name} на карте Талига. Границы показаны схематично.</title>
+  ${taligSurroundings()}
+  <path d="${landPath('talig')}" fill="#fbf3dd" stroke="#907d59" stroke-width="5"/>
+  <path d="${Object.values(taligRegions).map(r=>r.path).join('')}" fill="none" stroke="#b8a888" stroke-width="3"/>
+  <path d="${leader}" fill="none" stroke="#842d3b" stroke-width="4"/>
+  <path class="highlight" d="${path}" fill="#ab3044" stroke="#892637" stroke-width="6"/>
+  ${taligNeighbourNames()}
+  <text x="${x}" y="${y}" fill="#842d3b" font-size="48">${name}</text>
+  <circle cx="${cx}" cy="${cy}" r="15" fill="#fffaf1" stroke="currentColor" stroke-width="5"/>
+  <circle cx="${cx}" cy="${cy}" r="7" fill="currentColor"/>
+  <text x="${cx+(capitalLeft?-26:26)}" y="${cy+16}" text-anchor="${capitalLeft?'end':'start'}"
+   font-size="46" fill="currentColor" stroke="#fffaf1" stroke-width="10" paint-order="stroke">Оллария</text>
+ </svg>`;
 }
 function politicalMap(){
  const lands=mapCountries.map(c=>{

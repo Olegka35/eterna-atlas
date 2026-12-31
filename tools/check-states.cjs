@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const read = path => fs.readFileSync(path,'utf8');
 const countries = vm.runInNewContext(read('states/catalog.js')+'\nmapCountries');
 const political=vm.runInNewContext(read('states/borders.js')+'\n'+read('states/map.js')+
- '\n({mapCountries,signatories,routes,mapLabels,svg:politicalMap(),countryLocator,landPath,landNeighbours,relationRows,beliefs,faithById,peninsula})',{mapCountries:countries});
+ '\n({mapCountries,signatories,routes,mapLabels,svg:politicalMap(),countryLocator,regionLocator,landPath,landNeighbours,relationRows,beliefs,faithById,peninsula})',{mapCountries:countries});
 const mapped=new Set(political.mapCountries.map(c=>c.id));
 assert.equal(mapped.size,24);
 assert.deepEqual(new Set(political.faithById.keys()),mapped);
@@ -84,7 +84,7 @@ const sceneIds=new Set(rows.map(r=>r.id));
 const people=vm.runInNewContext(read('characters/people.js')+'\npeople');
 const names=new Map(people.map(p=>[p.id,p.name]));
 const articles=vm.runInNewContext(read('states/articles.js')+'\nstateArticles',{
- countryLocator:political.countryLocator,relationRows:political.relationRows
+ countryLocator:political.countryLocator,regionLocator:political.regionLocator,relationRows:political.relationRows
 });
 assert.deepEqual(new Set(Object.keys(articles)),mapped);
 for(const c of political.mapCountries){
@@ -186,6 +186,24 @@ for(const c of countries){
  for(const [id,name] of c.people||[]) assert.equal(names.get(id),name,c.name+' / '+id);
 }
 const articleFor=id=>articles[id](countries.find(c=>c.id===id));
+const talig=articleFor('talig');
+const regions=['Кэналлоа','Марикьяра','Ноймаринен','Придда','Надор','Эпинэ','Вараста'];
+const highlights=new Set();
+assert.equal(talig.match(/class="region-map"/g).length,regions.length);
+for(const name of regions){
+ const locator=political.regionLocator(name);
+ assert.ok(talig.includes(`<h3 id="${name.toLowerCase()}">${name}</h3>\n${locator}`),name);
+ assert.ok(locator.includes(`d="${political.landPath('talig')}"`),name);
+ for(const c of countries.filter(c=>borders.get('talig').has(c.id))){
+  assert.ok(locator.includes(`d="${political.landPath(c.id)}"`),name+' / '+c.name);
+  assert.ok(locator.includes('>'+c.name+'</text>'),name+' / '+c.name);
+ }
+ const [,path]=locator.match(/class="highlight" d="(M[^"]+Z)"/);
+ // На западе Эпинэ включает Рафиан вплоть до перешейка, огибая Фиеско.
+ if(name==='Эпинэ') assert.match(path,/552,834.*481,851.*582,805/s);
+ highlights.add(path);
+}
+assert.equal(highlights.size,regions.length);
 const agaris=articleFor('agaris');
 const figures=vm.runInNewContext(read('states/order-icons.js')+'\norderFigures');
 const signs=Array.from(agaris.matchAll(/class="enlarge order-icon"[^>]*data-full="([^"]+)"/g),m=>m[1]);

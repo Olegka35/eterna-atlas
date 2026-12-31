@@ -29,6 +29,15 @@ aside dl.relations dd{margin:2px 0 0;font:15px/1.55 system-ui,sans-serif}
 }
 .locator:is(:hover,:focus-visible) svg{outline:2px solid #a57d3e;outline-offset:2px}
 .locator:is(:hover,:focus-visible) span span{text-decoration-color:currentColor}
+.region-map{
+ display:block;float:right;width:clamp(300px,33%,365px);margin:5px 0 12px 3%;
+ background:#d5e7e6;border:1px solid #bdb595;border-radius:3px;
+ font-family:Georgia,serif;stroke-linejoin:round
+}
+.story h3:has(+ .region-map){clear:right}
+@media(max-width:760px){
+ .region-map{float:none;width:min(100%,365px);margin:14px auto}
+}
 .land.selected path{stroke:#6d1428;stroke-width:6}
 .names .selected text{fill:#7b1b29;stroke-width:6}
 @media(max-width:600px){
