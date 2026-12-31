@@ -157,19 +157,10 @@ s{text-decoration-thickness:1.5px}
 .lineage{text-align:center;display:grid;font:17px Georgia;background:var(--paper)}
 .lineage div{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px}
 .lineage>*+*:before{left:50%;width:1px;top:-29px;border:0;background:var(--gold);height:22px}
-.succession,#elements{position:relative;width:min(100%,380px);margin:auto}
-.succession{aspect-ratio:320/211}
-.succession svg{width:100%}
-.succession path{fill:none;stroke:#b1a589;stroke-width:1}
-#bond{stroke:#bd7a12;stroke-width:4}
-.succession button,.succession strong,#elements button{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
-.succession button,#elements button{font:16px Georgia;background-color:var(--paper);padding:8px}
+#elements{position:relative;width:min(100%,380px);margin:auto}
+#elements button{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+#elements button{font:16px Georgia;background-color:var(--paper);padding:8px}
 .learn button[aria-pressed=true],#elements button[aria-pressed=true]{background:var(--ink);color:white}
-.succession strong{top:13%;left:50%}
-.succession button:nth-of-type(1){left:25%;top:46%}
-.succession button:nth-of-type(2){left:75%;top:46%}
-.succession button:nth-of-type(3){left:18%;top:84%}
-.succession button:nth-of-type(4){left:65%;top:84%}
 #elements{height:278px}
 .orbit{width:120px;height:120px;position:absolute;top:110px;left:50%;transform:translate(-50%,-50%);padding:10px;border-radius:50%}
 .orbit span{display:grid;place-items:center;font:24px Georgia;height:100%;border-radius:50%;background:var(--paper)}
@@ -255,5 +246,5 @@ select{background:white;padding:6px 3px;border:1px solid var(--rule)}
  .medallion .picture{width:78px}
  .modes button{font-size:13px}
  .royal .caption b{font-size:23px}
- .succession button,#elements button{padding:6px;font-size:13px}
+ #elements button{padding:6px;font-size:13px}
 }
