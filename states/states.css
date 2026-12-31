@@ -9,11 +9,23 @@ header p{font:italic 19px/1.4 Georgia,serif;margin-top:10px}
 .map-tools button:is([data-action=in],[data-action=out]){font-size:22px;width:38px}
 .map-tools label{display:flex;align-items:center;gap:10px;cursor:pointer}
 .map-tools input{accent-color:#ebc15b;width:20px;height:20px;margin:0}
+.map-tools fieldset{margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:5px 22px;min-width:0}
+.map-tools fieldset label{min-height:32px;gap:7px}
+.map-tools label:has(:checked){color:#ffe2a0}
+.ancient-faith,.faith-key,.faith-notes,.religion+.map-key .normal-key{display:none}
+.religion .ancient-faith,.religion~.faith-notes{display:block}
+.religion+.map-key .faith-key{display:flex;flex-wrap:wrap;gap:9px 20px}
+.faith-key span{display:flex;align-items:center;gap:7px}
+.faith-key svg{flex:none;border:1px solid #7c7263}
+.faith-notes{background:#f1ecde;border-color:#bd8e34;padding:18px clamp(16px,3vw,32px);margin-bottom:12px}
+.faith-notes h2{font-size:25px}
+.faith-notes h3{margin:16px 0 0;color:#815328;font-size:21px}
+.faith-notes p{max-width:85ch;margin-top:8px;font:17px/1.5 Georgia,serif}
+.faith-notes cite{display:block;margin-top:8px;font-size:14px;color:#695736}
 .map-window{width:100%;aspect-ratio:1650/1310;overflow:auto;user-select:none;background:#d6e8e6;position:relative}
 .political{display:block;max-width:none;height:auto;cursor:grab}
 .political a{cursor:pointer;outline:none}
 .land path,.mountains{stroke:#534537;stroke-width:1.7;stroke-linejoin:round}
-.mountains{fill:#c9bca3}
 .islands{fill:#becfc4;stroke:#839c93;stroke-width:1.2}
 .treaty .islands{fill:#b7babc}
 .treaty .signed path,.gold-key i:first-child{fill:#edc054;background:#edc054}

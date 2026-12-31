@@ -99,9 +99,9 @@ function mapLabel(c){
  </a>`;
 }
 
+const marikyara='M341 1034L361 1027 372 1005 390 1014 411 1006 394 1036 403 1060 374 1055 364 1061 348 1051Z';
 function landPath(id){
- const island=id==='talig'?'M341 1034L361 1027 372 1005 390 1014 411 1006 394 1036 403 1060 374 1055 364 1061 348 1051Z':'';
- return 'M'+routes[id].join(' ')+'Z'+island;
+ return 'M'+routes[id].join(' ')+'Z'+(id==='talig'?marikyara:'');
 }
 
 function countryLocator(c,href='#map-'+c.id){
@@ -116,16 +116,44 @@ function countryLocator(c,href='#map-'+c.id){
  </a>`;
 }
 
+const beliefs={
+ espera:['Эсператизм','#679ad8','agaris agaria bordon gayifa gaunau driksen kageta urgot felp flavion yerna klavia'],
+ ollar:['Олларианство','#c3485c','talig'],
+ egid:['Эгидианство','#b599dd','norueg ardora ulapp'],
+ ancient:['Абвениатство','#efbe48','nuhu'],
+ steppe:['Духи Степи','#91ad70','holta'],
+ mountains:['Верования Сагранны','#cf8860','bakria'],
+ mixed:['Эсператизм и влиятельные эгидианские общины','url(#faith-mixed)','kadana bergmark kirriak gazarea'],
+ equal:['Три равноправных вероисповедания','url(#faith-equal)','alat']
+};
+const faithById=new Map(Object.entries(beliefs).flatMap(([key,[,,ids]])=>ids.split(' ').map(id=>[id,key])));
+function stripes(key,colors){
+ return `<pattern id="faith-${key}" patternUnits="userSpaceOnUse" width="${colors.length*8}" height="8" patternTransform="rotate(35)">
+  ${colors.map((id,i)=>`<rect x="${8*i}" width="8.2" height="8" fill="${beliefs[id][1]}"/>`).join('')}
+ </pattern>`;
+}
+// Берег берём из контура Талига. На перешейке граница условна.
+function peninsula(){
+ const coast=routes.talig.join(' ');
+ return 'M'+coast.slice(coast.indexOf('466,862'),coast.indexOf('454,829')+7)+'Z';
+}
 function politicalMap(){
  const lands=mapCountries.map(c=>{
   const [status]=pact(c);
   return `<a href="#${c.id}" aria-label="${c.name}" class="land ${status}">
    <title>${c.name}${c.capital&&c.capital!==c.name?' · '+c.capital:''} · ${treatyStatus(c)}</title>
    <path fill="${mapLabels[c.id][0]}" d="${landPath(c.id)}"/>
+   ${c.id==='talig'?`<g class="ancient-faith" fill="${beliefs.ancient[1]}">
+    <path class="kenalloa" d="${peninsula()}"><title>Кэналлоа · Абвениатство</title></path>
+    <path class="marikyara" d="${marikyara}"><title>Марикьяра · Абвениатство</title></path>
+   </g>`:''}
   </a>`;
  }).join('');
  return `<svg class="political" viewBox="170 70 1650 1310" xmlns="http://www.w3.org/2000/svg" aria-label="Политическая карта Золотых Земель">
- <defs><pattern id="sea" width="65" height="65" patternUnits="userSpaceOnUse">
+ <defs>
+ ${stripes('mixed',['espera','egid'])}
+ ${stripes('equal',['espera','ollar','egid'])}
+ <pattern id="sea" width="65" height="65" patternUnits="userSpaceOnUse">
   <path d="M65 0H0V65" stroke="#427474" stroke-opacity=".15" fill="none"/>
  </pattern>
  <linearGradient id="alat-field" x2="1" y2="1">
@@ -143,7 +171,7 @@ function politicalMap(){
  M532 1041l8 6-6 4Z M565 1036l17 3-5 12-10-3Z M545 1062l13 6-8 13-7-8Z M571 1085l27-3 7 16-16 1Z
  M614 1127l11-4 12 7-13 15-9-4Z M631 1094l11-9 10 10-10 10Z M646 1113l12 4 16 9-14 4 2 11-10-4Z
  M690 1133l13 6-9 8Z M718 1121l11 12 21 8-4 8-21 3-9-16Z M756 1153l14 2-3 14-12-2Z M780 1177l18-5 6 7-14 6Z"/>
- <path class="mountains" d="M${routes.sagranne.join(' ')}Z"/>
+ <path class="mountains" fill="#c9bca3" d="M${routes.sagranne.join(' ')}Z"/>
  ${lands}
  <g class="names">
   ${mapCountries.map(mapLabel).join('')}
@@ -161,10 +189,13 @@ function politicalMap(){
  </svg>`;
 }
 
-const mapView={zoom:1,x:0.5,y:0.5,treaty:false};
+const mapView={zoom:1,x:0.5,y:0.5,mode:'political'};
 function countryMap(){
  return `<div class="map-tools">
-  <label><input type="checkbox" id="treaty" ${mapView.treaty?'checked':''}>Государства Золотого договора</label>
+  <fieldset aria-label="Режим карты">
+   ${[['political','Политическая карта'],['treaty','Золотой договор'],['religion','Религии']].map(([id,label])=>
+    `<label><input type="radio" name="map-mode" id="${id}" value="${id}" ${mapView.mode===id?'checked':''}>${label}</label>`).join('')}
+  </fieldset>
   <div>
    <button type="button" data-action="out" aria-label="Уменьшить карту">−</button>
    <button type="button" data-action="in" aria-label="Увеличить карту">+</button>
@@ -177,8 +208,18 @@ function countryMap(){
  <div class="map-key">
   <span class="normal-key">◉ Столица &nbsp; ● Город &nbsp; <em>Курсивом обозначены области</em></span>
   <span class="gold-key"><i></i>Участники · 16 <i></i>Вне договора · 7 <i></i>Статус не указан · 1</span>
+  <div class="faith-key">${Object.values(beliefs).map(([label,fill])=>
+   `<span><svg width="23" height="17" viewBox="0 0 46 34" aria-hidden="true"><rect width="46" height="34" fill="${fill}"/></svg>${label}</span>`).join('')}</div>
   <a href="#list">К списку государств ↓</a>
  </div>
+ <aside class="faith-notes">
+  <h2>Религии Золотых Земель</h2>
+  <p>В Алате равноправны эсператизм, олларианство и эгидианство. В Кадане официальная религия — эсператизм, но большим влиянием пользуются эгидианские общины. В Бергмарк, Кир-Риаке и Газарее влияние эгидиан также велико. Для этих трёх стран, а также Флавиона, Йерны и Клавии преобладание эсператизма предположительно.</p>
+  <h3>Абвениатство</h3>
+  <p>В Нуху, Кэналлоа и на острове Марикьяра сохранилась вера в Четверых без жрецов и эориев. В Кэналлоа и на Марикьяре золотой цвет обозначает местную традицию. Официальная религия Талига — олларианство.</p>
+  <p>Официально «все жители Золотых Земель, кроме холтийцев, нуху, гоганов и саграннских племен, считаются эсператистами, олларианцами или эгидианами и при рождении проходят через соответствующие обряды, что не мешает им „радовать демонов“».</p>
+  <cite>«От войны до войны», приложение «Прочие верования Золотых Земель»</cite>
+ </aside>
  <details class="map-source"><summary>О карте и Золотом договоре</summary>
  <p>Состав участников дан на момент возобновления договора в 293 г. К.С. по приложению I к «Лику Победы». Границы показаны схематично по физической карте Золотых Земель с учётом появления Бакрии в 398 г. К.С. Её столица не установлена.</p>
  <p>Основные цвета взяты с полей щитов. Для стран без гербов в атласе цвета условны. У городов-государств и одноимённых столиц название указано один раз.</p></details>`;
@@ -186,7 +227,7 @@ function countryMap(){
 
 function mountMap(selectedHref){
  const frame=main.querySelector('.map-window'),paper=frame.firstElementChild;
- const buttons=main.querySelector('.map-tools div'),toggle=main.querySelector('#treaty');
+ const buttons=main.querySelector('.map-tools div'),modes=main.querySelector('.map-tools fieldset');
  const view=mapView;
  if(selectedHref){
   const links=[...paper.querySelectorAll('a')].filter(a=>a.getAttribute('href')===selectedHref);
@@ -210,11 +251,20 @@ function mountMap(selectedHref){
   view.x=(frame.scrollLeft+frame.clientWidth/2)/paper.clientWidth;
   view.y=(frame.scrollTop+frame.clientHeight/2)/paper.clientHeight;
  }
- toggle.onchange=()=>{
-  view.treaty=toggle.checked;
-  frame.classList.toggle('treaty',view.treaty);
+ modes.onchange=()=>{
+  view.mode=modes.querySelector(':checked').value;
+  const faith=view.mode==='religion';
+  frame.classList.toggle('treaty',view.mode==='treaty');
+  frame.classList.toggle('religion',faith);
+  for(const c of mapCountries){
+   const land=paper.querySelector('.land[href="#'+c.id+'"]');
+   const [name,fill]=beliefs[faithById.get(c.id)];
+   land.querySelector('path').setAttribute('fill',faith?fill:mapLabels[c.id][0]);
+   land.querySelector('title').textContent=c.name+(c.capital&&c.capital!==c.name?' · '+c.capital:'')+' · '+(faith?name:treatyStatus(c));
+  }
+  paper.querySelector('.mountains').setAttribute('fill',faith?beliefs.mountains[1]:'#c9bca3');
  };
- toggle.onchange();
+ modes.onchange();
  buttons.onclick=e=>{
   remember();
   switch(e.target.dataset.action){

@@ -5,9 +5,15 @@ const vm = require('node:vm');
 const read = path => fs.readFileSync(path,'utf8');
 const countries = vm.runInNewContext(read('states/catalog.js')+'\nmapCountries');
 const political=vm.runInNewContext(read('states/borders.js')+'\n'+read('states/map.js')+
- '\n({mapCountries,signatories,routes,mapLabels,svg:politicalMap(),countryLocator,landPath,landNeighbours,relationRows})',{mapCountries:countries});
+ '\n({mapCountries,signatories,routes,mapLabels,svg:politicalMap(),countryLocator,landPath,landNeighbours,relationRows,beliefs,faithById,peninsula})',{mapCountries:countries});
 const mapped=new Set(political.mapCountries.map(c=>c.id));
 assert.equal(mapped.size,24);
+assert.deepEqual(new Set(political.faithById.keys()),mapped);
+assert.equal(Object.values(political.beliefs).flatMap(([, ,ids])=>ids.split(' ')).length,mapped.size);
+for(const id of ['flavion','yerna','klavia'])assert.equal(political.faithById.get(id),'espera');
+assert.equal(political.faithById.get('talig'),'ollar');
+assert.match(political.peninsula(),/^M466,862 .*278,929 .*454,829Z$/);
+assert.ok(political.landPath('talig').includes(political.peninsula().slice(1,-1)));
 assert.deepEqual(new Set(Object.keys(political.mapLabels)),mapped);
 assert.deepEqual(new Set(Object.keys(political.routes)),new Set([...mapped,'sagranne']));
 assert.equal(political.signatories.size,16);
