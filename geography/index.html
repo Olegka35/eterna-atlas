@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Землеописание · Атлас Кэртианы</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+body{background:#102e26;color:#f2efdb}
+body:before{background:#bfa669}
+header{border-top:1px solid #baa37666;padding:24px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+h1{font-size:clamp(34px,4.5vw,64px)}
+nav{display:flex;gap:10px 22px;flex-wrap:wrap}
+nav a,section>a,footer a{color:#edd39c;text-decoration:none}
+a:hover{text-decoration:underline}
+section{position:relative;margin-bottom:48px;scroll-margin-top:12px}
+h2{display:flex;align-items:center;gap:18px;margin-bottom:20px;color:#f0d59e}
+h2:after{content:"";flex:1;height:1px;background:#baa37666}
+section>a{position:absolute;right:0;top:0;background:#102e26;padding-left:16px;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+article{display:flex;flex-direction:column;background:#193d33;box-shadow:inset 0 0 0 1px #d7c39726}
+.copy{flex:1;display:flex;flex-direction:column;padding:17px 20px 21px}
+h3{font-size:clamp(22px,2vw,29px);text-wrap:balance}
+p{margin-top:10px;line-height:1.55;color:#d7e2d7;text-wrap:pretty}
+button{display:block;background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0}
+article>button{width:100%;cursor:zoom-in}
+article>button:hover{outline:2px solid #ecc889;outline-offset:-2px}
+.references{margin-top:auto;padding-top:16px;font-size:14px;color:#bdcec6}
+button.references{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f0d59e;font-weight:600}
+button.references:after{content:'›';font:24px/1 Georgia,serif}
+button.references:hover{text-decoration:underline;text-underline-offset:4px}
+#reading{width:min(94%,620px);max-height:86vh;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+#reading h2{display:block;margin:0;font-size:clamp(22px,6vw,32px)}
+#reading h2:after{display:none}
+#reading header{position:sticky;top:0;background:#14392f;border:0;border-bottom:1px solid #baa37666;padding:12px 16px 12px 24px;display:grid;grid-template-columns:1fr auto;gap:10px}
+#reading header button{width:44px;height:44px;font-size:26px}
+#reading ol{list-style:none;margin:0;padding:0 24px}
+#reading li{padding:18px 0}
+#reading li+li{border-top:1px solid #baa37655}
+#reading .source{font-size:14px;color:#edce91}
+#reading .scene{font-size:14px;color:#b9cfc0}
+#reading h3{margin-top:6px;font-size:22px}
+#reading p{margin-top:5px}
+#reading .edition{font-size:14px;padding:0 24px 18px;color:#c3d4c8}
+body:has(dialog[open]){overflow:hidden}
+img{display:block;width:100%;aspect-ratio:508/337;object-fit:cover}
+.pair{grid-template-columns:1fr 1fr}
+.single{grid-template-columns:1fr}
+.single article,.pair article{display:grid;align-items:center;grid-template-columns:1fr 1fr}
+.single article{grid-template-columns:calc((100% - 44px)/3) minmax(0,620px)}
+.single .copy{padding:28px 36px}
+footer{color:#c3d4c8;border-color:#baa37666}
+dialog{padding:0;background:#14392f;color:inherit;border:1px solid #baa37688;width:min(94%,736px)}
+dialog::backdrop{background:#03120ee6}
+dialog img{max-height:60vh;object-fit:contain;background:#0c231d}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px}
+.controls button{font-size:24px;width:44px;height:44px;flex:none}
+.controls button:hover{color:#ecc889}
+.controls h3{margin-right:auto}
+@media(min-width:1100px){
+ #beasts .cards{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #beasts article{grid-column:span 4}
+ #beasts article:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:1099px){
+ .pair article{display:block}
+ .cards{gap:20px 16px}
+ .copy{padding:16px}
+ #beasts article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;align-items:center}
+}
+@media(max-width:940px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .single{grid-template-columns:1fr}
+ .single .copy{padding:16px}
+ .single article,#beasts article:last-child,#birds article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+}
+@media(max-width:620px){
+ #reading header{padding:8px 8px 8px 16px}
+ #reading ol{padding:0 16px}
+ #reading h3{font-size:20px}
+ header{padding:16px 0 22px}
+ nav{gap:7px 16px;font-size:15px}
+ section{margin-bottom:32px}
+ h2{margin-bottom:14px}
+ .cards{grid-template-columns:1fr}
+ .single article,#beasts article:last-child,#birds article:last-child{display:block}
+ .controls{gap:0;padding:6px}
+ .controls h3{font-size:19px}
+}
+</style>
+</head>
+<body id="top">
+<script src="../assets/navigation.js"></script>
+<main>
+<header id="contents">
+ <h1>Землеописание</h1>
+ <nav aria-label="Группы">
+  <a href="#beasts">Звери</a>
+  <a href="#birds">Птицы</a>
+  <a href="#fish">Речные рыбы</a>
+  <a href="#other">Другие животные</a>
+  <a href="#horses">Лошади</a>
+  <a href="#dogs">Собаки</a>
+  <a href="#plants">Растения</a>
+ </nav>
+</header>
+<section id="beasts">
+ <h2>Звери</h2>
+ <a href="#contents" aria-label="К списку групп">↑</a>
+ <div class="cards">
+  <article>
+   <button aria-label="Увеличить рисунок «Чёрный лев»"><img src="lion.webp" alt="Чёрный лев"></button>
+   <div class="copy">
+    <h3>Чёрный лев</h3>
+    <p>В Багряных Землях львы в полтора раза крупнее обычных. Пышной чёрной гривой щеголяют даже львицы.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Ызарг»"><img src="previews/512/yzarg.webp" data-full="yzarg.webp" alt="Ызарг"></button>
+   <div class="copy">
+    <h3>Ызарг</h3>
+    <p>Ызарг похож на мохнатую змею с четырьмя короткими кривыми лапами. Этот падальщик из Варасты и Багряных Земель вырастает до полутора метров. Самка откладывает яйца, а вылупившихся ызаржат кормит молоком.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Ежан»"><img src="hedgehog.webp" alt="Ежан"></button>
+   <div class="copy">
+    <h3>Ежан</h3>
+    <p>Степной обитатель Варасты с виду напоминает ежа величиной с собаку. Детёныши бегут за матерью цепочкой, ухватившись зубами за белую кисточку на хвосте того, кто впереди.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Тушкан»"><img loading="lazy" src="tushkan.webp" alt="Тушкан"></button>
+   <div class="copy">
+    <h3>Тушкан</h3>
+    <p>У этого грузного грызуна из Варасты мощные задние лапы. Завидев опасность, он с громким свистом уносится прочь огромными прыжками. Малыши ездят на матери, вцепившись в шерсть на холке.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Снежный барс»"><img loading="lazy" src="leopard.webp" alt="Снежный барс"></button>
+   <div class="copy">
+    <h3>Снежный барс</h3>
+    <p>В скалах и ущельях Сагранны встречаются снежные барсы величиной с тигра.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Саграннский горный козёл»"><img loading="lazy" src="goat.webp" alt="Саграннский горный козёл"></button>
+   <div class="copy">
+    <h3>Саграннский горный козёл</h3>
+    <p>Ростом с небольшую лошадь, с широкой спиной и на редкость понятливый, этот козёл легко привыкает к седлу. Бакраны ездят на нём верхом по горным тропам.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Гигантская выдра»"><img loading="lazy" src="previews/512/otter.webp" data-full="otter.webp" alt="Гигантская выдра"></button>
+   <div class="copy">
+    <h3>Гигантская выдра</h3>
+    <p>В холодных озёрах Сагранны выдры вырастают до двух метров. Своими огромными клыками они могут схватить даже козлёнка на водопое. Горцы верят, что обидчика выдры ждёт несчастье.</p>
+   </div>
+  </article>
+ </div>
+</section>
+<section id="birds">
+ <h2>Птицы</h2>
+ <a href="#contents" aria-label="К списку групп">↑</a>
+ <div class="cards">
+  <article>
+   <button aria-label="Увеличить рисунок «Удодий»"><img loading="lazy" src="hoopoe.webp" alt="Удодий"></button>
+   <div class="copy">
+    <h3>Удодий</h3>
+    <p>В южных предгорьях Сагранны живёт хохлатая птица величиной с ворона. Длинным клювом удодий достаёт мёд из пчелиных гнёзд, а в неволе учится повторять целые фразы.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Горный тергач»"><img loading="lazy" src="tergach.webp" alt="Горный тергач"></button>
+   <div class="copy">
+    <h3>Горный тергач</h3>
+    <p>На току пёстрые петухи сутками поют и танцуют на камнях. Бурые курочки с белыми щёчками наблюдают из кустов. Выбрав кавалера, самочка выталкивает его с площадки.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Нухутский петух»"><img loading="lazy" src="turkey.webp" alt="Нухутский петух"></button>
+   <div class="copy">
+    <h3>Нухутский петух</h3>
+    <p>Под этим именем в Кэртиане знают птицу, до мелочей похожую на индюка. Различия заметит разве что зоолог.</p>
+   </div>
+  </article>
+ </div>
+</section>
+<section id="fish">
+ <h2>Речные рыбы</h2>
+ <a href="#contents" aria-label="К списку групп">↑</a>
+ <div class="cards pair">
+  <article>
+   <button aria-label="Увеличить рисунок «Мирикийский крутолобик»"><img loading="lazy" src="carp.webp" alt="Мирикийский крутолобик"></button>
+   <div class="copy">
+    <h3>Мирикийский крутолобик</h3>
+    <p>Близкий родственник толстолобика водится в южном Рцуке. В Золотых Землях его особенно ценят гурманы.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Муксунец»"><img loading="lazy" src="whitefish.webp" alt="Муксунец"></button>
+   <div class="copy">
+    <h3>Муксунец</h3>
+    <p>Северная рыба из числа речных сигов. На столах знатоков муксунец ценится наравне с южным крутолобиком.</p>
+   </div>
+  </article>
+ </div>
+</section>
+<section id="other">
+ <h2>Другие животные</h2>
+ <a href="#contents" aria-label="К списку групп">↑</a>
+ <div class="cards pair">
+  <article>
+   <button aria-label="Увеличить рисунок «Алвасетский варан»"><img loading="lazy" src="monitor.webp" alt="Алвасетский варан"></button>
+   <div class="copy">
+    <h3>Алвасетский варан</h3>
+    <p>У этой крупной ящерицы необычная окраска. В чешуе алвасетского варана сочетаются бордовый и синий цвета.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Паукан-киркорелла»"><img loading="lazy" src="kirkorella.webp" alt="Паукан-киркорелла"></button>
+   <div class="copy">
+    <h3>Паукан-киркорелла</h3>
+    <p>В облике этого членистоногого сочетаются черты крупного паука и кузнечика.</p>
+   </div>
+  </article>
+ </div>
+</section>
+<section id="horses">
+ <h2>Лошади</h2>
+ <a href="#contents" aria-label="К списку групп">↑</a>
+ <div class="cards">
+  <article>
+   <button aria-label="Увеличить рисунок «Алатская лошадь»"><img loading="lazy" src="alat.webp" alt="Алатская лошадь"></button>
+   <div class="copy">
+    <h3>Алатская лошадь</h3>
+    <p>Рыжих, реже гнедых алатцев разводят для конницы. Мощных лошадей с густой гривой берут в тяжёлую кавалерию, а более лёгких, восточного типа, ценят за резвость и выносливость.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Варастийская лошадь»"><img loading="lazy" src="varasta.webp" alt="Варастийская лошадь"></button>
+   <div class="copy">
+    <h3>Варастийская лошадь</h3>
+    <p>Золотисто-рыжая степная лошадь уверенно идёт по любому грунту и выдерживает долгие переходы на скудном корме. К хозяину привязывается, чужого всадника принимает неохотно.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Дриксенская рысистая»"><img loading="lazy" src="trotter.webp" alt="Дриксенская рысистая"></button>
+   <div class="copy">
+    <h3>Дриксенская рысистая</h3>
+    <p>От линарских жеребцов рысакам достались кротость и высокий ход, от алатских кобыл — мощь и густые гривы. Экипаж они везут рысью почти со скоростью галопа.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Зильбер»"><img loading="lazy" src="zilber.webp" alt="Зильбер"></button>
+   <div class="copy">
+    <h3>Зильбер</h3>
+    <p>Рослая и стройная дриксенская лошадь под офицерское седло. Зильберы горячи, легко возбуждаются и требуют тщательного ухода.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Кагетская лошадь»"><img loading="lazy" src="kaget.webp" alt="Кагетская лошадь"></button>
+   <div class="copy">
+    <h3>Кагетская лошадь</h3>
+    <p>Горбоносую горскую лошадь с крепкими копытами узнают по осторожному, уверенному шагу. Чаще всего встречаются вороные, караковые и гнедые кагетцы без белых отметин.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Кэртианский пони»"><img loading="lazy" src="pony.webp" alt="Кэртианский пони"></button>
+   <div class="copy">
+    <h3>Кэртианский пони</h3>
+    <p>Коренастый пони на коротких ногах легко несёт взрослого всадника. В горах он перевозит вьюки, на рудниках тянет повозки, а дети на нём учатся ездить верхом.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Линарская лошадь»"><img loading="lazy" src="linar.webp" alt="Линарская лошадь"></button>
+   <div class="copy">
+    <h3>Линарская лошадь</h3>
+    <p>Кроткие линарцы легко осваивают выездку. За изящный ход их любят брать на парады и прогулки. В походах трудно обеспечить им нужный уход.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Мориск»"><img loading="lazy" src="morisk.webp" alt="Мориск"></button>
+   <div class="copy">
+    <h3>Мориск</h3>
+    <p>По преданию, эти лошади Багряных Земель ведут род от жеребца Астрапа. У мориска небольшая изящная голова, длинные сухие ноги и удивительно плавный ход. Лёгкого движения поводьев ему достаточно.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Роньяска»"><img loading="lazy" src="ronyaska.webp" alt="Роньяска"></button>
+   <div class="copy">
+    <h3>Роньяска</h3>
+    <p>Алваро Алва забрал вороного жеребёнка, у которого левая передняя нога была короче остальных. Роньяска сам научился прыгать и передал свою прыгучесть всем потомкам.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Полумориск»"><img loading="lazy" src="half-morisk.webp" alt="Полумориск"></button>
+   <div class="copy">
+    <h3>Полумориск</h3>
+    <p>Так называют помесь мориска с верховой лошадью любой золотоземельской породы. Уже в первом поколении потомки линарцев и зильберов становятся резвее и выносливее.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Ратный конь»"><img loading="lazy" src="warhorse.webp" alt="Ратный конь"></button>
+   <div class="copy">
+    <h3>Ратный конь</h3>
+    <p>Ратный конь мог нести галопом тяжеловооружённого всадника в доспехах. С уходом рыцарской конницы этим могучим лошадям нашлась работа в поле и на перевозке тяжестей.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Торская лошадь»"><img loading="lazy" src="tor.webp" alt="Торская лошадь"></button>
+   <div class="copy">
+    <h3>Торская лошадь</h3>
+    <p>У приземистой торской лошади широкая грудь, сильная шея и густая зимняя шерсть. Она упряма и с трудом поддаётся выездке, зато часами везёт груз по занесённым снегом дорогам Торки.</p>
+   </div>
+  </article>
+ </div>
+</section>
+<section id="dogs">
+ <h2>Собаки</h2>
+ <a href="#contents" aria-label="К списку групп">↑</a>
+ <div class="cards">
+  <article>
+   <button aria-label="Увеличить рисунок «Бакранская пастушья собака»"><img loading="lazy" src="bakran.webp" alt="Бакранская пастушья собака"></button>
+   <div class="copy">
+    <h3>Бакранская пастушья собака</h3>
+    <p>Сторожевые и пастушьи собаки бакранов дали начало варастийским волкодавам. Внешне от потомков они почти не отличаются, но меньше привязываются к одному человеку.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Варастийский волкодав»"><img loading="lazy" src="alabai.webp" alt="Варастийский волкодав"></button>
+   <div class="copy">
+    <h3>Варастийский волкодав</h3>
+    <p>Крупная светлая собака охраняет стада и дом. В Варасте волкодавов держат без привязи, поэтому особенно ценят их способность спокойно и бдительно следить за чужаками.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Дайта»"><img loading="lazy" src="dayta.webp" alt="Дайта"></button>
+   <div class="copy">
+    <h3>Дайта</h3>
+    <p>Короткошёрстная алатская легавая с отличным чутьём. На охоте она замирает в красивой стойке, а затем охотно приносит добычу даже из воды.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Дриксенский быкодер»"><img loading="lazy" src="bulldog.webp" alt="Дриксенский быкодер"></button>
+   <div class="copy">
+    <h3>Дриксенский быкодер</h3>
+    <p>Эту приземистую собаку с широкой грудью и короткими кривыми лапами вывели для травли быков. Особое строение челюстей позволяет ей намертво вцепиться в противника.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Кагетский волкодав»"><img loading="lazy" src="wolfhound.webp" alt="Кагетский волкодав"></button>
+   <div class="copy">
+    <h3>Кагетский волкодав</h3>
+    <p>Кагетскую овчарку ещё называют саймуром. Под густой шерстью скрывается недюжинная сила. Саймур предан одному хозяину и яростно защищает его дом и стадо.</p>
+   </div>
+  </article>
+  <article>
+   <button aria-label="Увеличить рисунок «Левретка»"><img loading="lazy" src="greyhound.webp" alt="Левретка"></button>
+   <div class="copy">
+    <h3>Левретка</h3>
+    <p>Миниатюрная борзая с тонкими лапами и изящно изогнутой спиной. Знатные дамы любят левреток за игривый нрав, ласковость и послушание.</p>
+   </div>
+  </article>
+ </div>
+</section>
+<section id="plants">
+ <h2>Растения</h2>
+ <a href="#contents" aria-label="К списку групп">↑</a>
+ <div class="cards single">
+  <article>
+   <button aria-label="Увеличить рисунок «Понсонья»"><img loading="lazy" src="ponsonia.webp" alt="Понсонья"></button>
+   <div class="copy">
+    <h3>Понсонья</h3>
+    <p>Эта лиана с тёмно-красными листьями и алыми цветками оплетает скалы и старые стены Кэналлоа. Свежие цветы безвредны. Высушенные используют при бальзамировании, а их пыль смертельно ядовита.</p>
+   </div>
+  </article>
+ </div>
+</section>
+</main>
+<dialog id="illustration" aria-labelledby="caption">
+ <img alt="">
+ <div class="controls">
+  <h3 id="caption"></h3>
+  <button id="prev" aria-label="Предыдущая иллюстрация">←</button>
+  <button id="next" aria-label="Следующая иллюстрация">→</button>
+  <button id="close" aria-label="Закрыть" autofocus>×</button>
+ </div>
+</dialog>
+<dialog id="reading" aria-labelledby="reading-title">
+ <header>
+  <h2 id="reading-title"></h2>
+  <button aria-label="Закрыть" autofocus>×</button>
+ </header>
+ <ol></ol>
+ <p class="edition" hidden>Для VII тома использована реконструкция «Заката».</p>
+</dialog>
+<footer><span>По приложению «Землеописание» к книге Веры Камши «Красное на красном» · Иллюстрации созданы с помощью ИИ</span><a href="#top">Наверх ↑</a></footer>
+<script src="../assets/books.js"></script>
+<script src="episodes.js"></script>
+<script>
+const pictures=[...document.querySelectorAll('article img')];
+const viewer=document.getElementById('illustration');
+let current=0;
+function showPicture(index){
+ current=(index+pictures.length)%pictures.length;
+ const picture=pictures[current];
+ viewer.querySelector('img').src=picture.dataset.full || picture.src;
+ viewer.querySelector('h3').textContent=picture.alt;
+ if(!viewer.open)viewer.showModal();
+}
+pictures.forEach((picture,index)=>picture.parentElement.onclick=()=>showPicture(index));
+viewer.querySelector('#close').onclick=()=>viewer.close();
+viewer.querySelector('#prev').onclick=()=>showPicture(current-1);
+viewer.querySelector('#next').onclick=()=>showPicture(current+1);
+viewer.onkeydown=event=>{
+ if(event.key==='ArrowLeft')showPicture(current-1);
+ if(event.key==='ArrowRight')showPicture(current+1);
+};
+
+const reading=document.getElementById('reading');
+const list=reading.querySelector('ol');
+const chapters=new Map();
+const roman=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+function chapterLabel(title,part,chapter,section){
+ const place=part ? 'ч. '+roman[part]+', гл. '+chapter : 'пролог';
+ return title+' · '+place+' · § '+section;
+}
+for(const book of books){
+ for(const [id,part,,chapter,section,pov,location] of book.entries){
+  chapters.set(id,{label:chapterLabel(book.number+' · '+book.title,part,chapter,section),pov,location});
+ }
+}
+function sourceTitle(id){
+ if(!id.startsWith('07-'))return chapters.get(id)?.label??id;
+ const [,part,chapter,section]=id.split('-');
+ return chapterLabel('VII · Закат',Number(part),Number(chapter),Number(section));
+}
+function showEpisodes(name,rows){
+ reading.querySelector('h2').textContent=name;
+ list.replaceChildren();
+ for(const [id,title,text] of rows){
+  const item=document.createElement('li');
+  const source=document.createElement('div');
+  source.className='source';
+  source.textContent=sourceTitle(id);
+  item.append(source);
+  if(chapters.has(id)){
+   const {pov,location}=chapters.get(id);
+   const scene=document.createElement('div');
+   scene.className='scene';
+   scene.textContent=location+' · POV '+pov;
+   item.append(scene);
+  }
+  const heading=document.createElement('h3');
+  heading.textContent=title;
+  const description=document.createElement('p');
+  description.textContent=text;
+  item.append(heading,description);
+  list.append(item);
+ }
+ reading.querySelector('.edition').hidden=!rows.some(([id])=>id.startsWith('07-'));
+ reading.showModal();
+ reading.scrollTop=0;
+}
+reading.querySelector('button').onclick=()=>reading.close();
+for(const picture of pictures){
+ const key=(picture.dataset.full || picture.getAttribute('src')).split('.')[0];
+ const rows=episodes[key];
+ if(rows===null)continue;
+ const control=document.createElement(rows.length?'button':'div');
+ control.className='references';
+ if(rows.length){
+  control.textContent='В книгах · '+rows.length;
+  control.setAttribute('aria-haspopup','dialog');
+  control.setAttribute('aria-label',picture.alt+' в книгах. Упоминаний в подборке — '+rows.length);
+  control.onclick=()=>showEpisodes(picture.alt,rows);
+ }else{
+  control.textContent='В романах I–VII прямых упоминаний не найдено';
+ }
+ picture.closest('article').querySelector('.copy').append(control);
+}
+</script>
+</body>
+</html>

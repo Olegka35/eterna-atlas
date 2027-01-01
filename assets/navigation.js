@@ -12,10 +12,10 @@
  #atlas-bar a:first-child{margin-right:auto;display:flex;align-items:center;gap:10px;font:22px Georgia,serif}
  #atlas-bar a:first-child:before{content:'✥';font-size:30px;color:#b38b46}
  #atlas-bar a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-color:#b38b46;text-underline-offset:6px}
- @media(max-width:1120px){#atlas-bar{justify-content:center;gap:9px 16px;font-size:14px}#atlas-bar a:first-child{width:100%;margin:0;justify-content:center}}
+ @media(max-width:1280px){#atlas-bar{justify-content:center;gap:9px 16px;font-size:14px}#atlas-bar a:first-child{width:100%;margin:0;justify-content:center}}
  @media print{#atlas-bar{display:none}}`;
  document.head.append(style);
- for(const [key,title] of Object.entries({home:'Атлас Кэртианы',library:'Книги',maps:'Карта POV',states:'Государства',characters:'Персонажи',eorii:'Эории',heraldry:'Дворянство Талига',abvenii:'Абвении',astronomy:'Звёздная система'})){
+ for(const [key,title] of Object.entries({home:'Атлас Кэртианы',library:'Книги',maps:'Карта POV',states:'Государства',characters:'Персонажи',eorii:'Эории',heraldry:'Дворянство Талига',abvenii:'Абвении',astronomy:'Звёздная система',geography:'Землеописание'})){
   const a=document.createElement('a');
   a.href=new URL((key==='home'?'':key+'/')+'index.html',root);
   a.textContent=title;
