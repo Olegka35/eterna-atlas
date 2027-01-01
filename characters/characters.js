@@ -5,6 +5,14 @@ const sections=[...new Set(people.map(person=>person.group))];
 const talig=sections.slice(0,sections.indexOf('Дриксен'));
 const count=items=>items.length+Number(items.some(p=>p.id===69));
 const hash=p=>'#person-'+p.id;
+// В подписи после фамилии могут стоять титул, прозвище или уточнение родства.
+function surname(p){
+ return p.sortName||p.name.replace(/\s*\([^)]*\)/g,'').replace(/-(младший|старший)$/,'').split(' ').at(-1);
+}
+const alphabet=new Intl.Collator('ru');
+function compareSurnames(a,b){
+ return alphabet.compare(surname(a),surname(b))||alphabet.compare(a.name,b.name);
+}
 const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g,' ').trim();
 const searchTerms=new Map(people.map(p=>[p.id,normalize([p.name,p.alias,p.role,p.group,p.family,
  p.image?.replace('.png',''),p.year,p.bio].join(' '))]));
@@ -108,14 +116,14 @@ function render(){
  const words=normalize(get('search').value).split(' '),alphabetical=get('alpha').checked;
  visible=people.filter(p=>(!section||p.group===section)&&(!family||p.family===family)&&(!tag||byDuty[tag].includes(p.id))
   &&(!status||Boolean(p.image)===(status==='ready'))&&words.every(w=>searchTerms.get(p.id).includes(w)));
- if(alphabetical)visible.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ if(alphabetical)visible.sort(compareSurnames);
  for(const b of get('sections').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===section));
  get('total').textContent='Карточек '+visible.length+' из '+people.length;
  get('reset').hidden=!(section||family||tag||status||alphabetical||get('search').value);
  const content=document.createDocumentFragment();
  let last,grid;
  for(const p of visible){
-  const heading=alphabetical?p.name[0]:p.group;
+  const heading=alphabetical?surname(p)[0]:p.group;
   if(heading!==last){
    const h=el('h2',heading);
    grid=el('div','','cards');
